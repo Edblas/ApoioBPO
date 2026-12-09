@@ -4254,6 +4254,13 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
             let siteConfig = Object.assign({}, (typeof DEFAULT_SITE_CONFIG !== 'undefined' ? DEFAULT_SITE_CONFIG : {}));
             let adminActiveTab = 'devolucoes';
 
+            // Publicação automática no repositório (função serverless da Vercel em /api/save-config).
+            const ADMIN_HASH_KEY = 'apoioBpoAdminHash';
+            const PUBLISH_ENDPOINT = '/api/save-config';
+            const PUBLISH_DELAY = 4000;
+            let adminPasswordHash = sessionStorage.getItem(ADMIN_HASH_KEY) || null;
+            let publishTimer = null;
+
             function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
             async function sha256Hex(text) {
@@ -4394,6 +4401,49 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 saveAppConfig();
                 applyAppConfig(appConfig);
                 refreshCurrentModule();
+                schedulePublish();
+            }
+
+            // ---- Publicação automática no repositório (GitHub via função serverless da Vercel) ----
+            function nowHHMM() {
+                const n = new Date();
+                return String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
+            }
+
+            function setAdminStatus(text) {
+                const header = document.getElementById('admin-header-status');
+                const el = header || document.getElementById('admin-autosave-status');
+                if (el) el.textContent = text;
+            }
+
+            function schedulePublish() {
+                if (!adminPasswordHash || !isAdmin) return;
+                clearTimeout(publishTimer);
+                publishTimer = setTimeout(publishConfigNow, PUBLISH_DELAY);
+            }
+
+            async function publishConfigNow() {
+                if (!adminPasswordHash || !appConfig) return;
+                setAdminStatus('Publicando…');
+                try {
+                    const res = await fetch(PUBLISH_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ passwordHash: adminPasswordHash, config: appConfig })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.ok) throw new Error(data.error || ('status ' + res.status));
+                    const short = (data.commit || '').slice(0, 7);
+                    setAdminStatus(`Publicado para todos${short ? ' · ' + short : ''} às ${nowHHMM()}`);
+                } catch (e) {
+                    setAdminStatus('Salvo localmente (publicação indisponível)');
+                    console.warn('Publicação automática indisponível:', e);
+                }
+            }
+
+            function cancelPendingPublish() {
+                clearTimeout(publishTimer);
+                publishTimer = null;
             }
 
             function syncAdminButton() {
@@ -4474,7 +4524,9 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                     const hash = await sha256Hex(input.value);
                     if (hash === ADMIN_PASSWORD_HASH) {
                         isAdmin = true;
+                        adminPasswordHash = hash;
                         sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+                        sessionStorage.setItem(ADMIN_HASH_KEY, hash);
                         syncAdminButton();
                         renderAdmin();
                     } else {
@@ -4489,7 +4541,10 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
 
             function adminLogout() {
                 isAdmin = false;
+                adminPasswordHash = null;
+                cancelPendingPublish();
                 sessionStorage.removeItem(ADMIN_SESSION_KEY);
+                sessionStorage.removeItem(ADMIN_HASH_KEY);
                 syncAdminButton();
                 renderAdmin();
             }
@@ -5274,10 +5329,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 const header = document.getElementById('admin-header-status');
                 const el = header || (elementId ? document.getElementById(elementId) : null);
                 if (!el) return;
-                const now = new Date();
-                const hh = String(now.getHours()).padStart(2, '0');
-                const mm = String(now.getMinutes()).padStart(2, '0');
-                el.textContent = `Salvo automaticamente às ${hh}:${mm}`;
+                el.textContent = `Salvo automaticamente às ${nowHHMM()}`;
             }
 
             // Filtro de busca reutilizável por aba do painel.
