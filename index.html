@@ -32,6 +32,7 @@
 
 
     <!-- Carregando os arquivos de dados externos -->
+    <script src="data/config.js" defer></script>
     <script src="data/pareceres.js" defer></script>
     <script src="data/regras.js" defer></script>
     <script src="data/juntas.js" defer></script>
@@ -387,12 +388,12 @@
     <div id="terms-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
         <div class="absolute inset-0 bg-[var(--bg-color)] opacity-90"></div>
         <div class="relative w-full max-w-2xl p-6 sm:p-8 rounded-2xl neumorphic-outset animate-fade-in">
-            <h2 class="text-2xl font-bold mb-2 text-[var(--accent-color)]">Termos e Condições de Uso — ApoioBPO</h2>
-            <p class="text-xs text-[var(--text-secondary)] mb-4">Versão 1.7.0 — Setembro de 2025</p>
+            <h2 class="text-2xl font-bold mb-2 text-[var(--accent-color)]" data-content-key="terms.title" data-content-group="Termos de uso">Termos e Condições de Uso — ApoioBPO</h2>
+            <p class="text-xs text-[var(--text-secondary)] mb-4" data-content-key="terms.version" data-content-group="Termos de uso">Versão 1.7.0 — Setembro de 2025</p>
 
             <div
                 class="max-h-[60vh] overflow-y-auto custom-scrollbar pr-4 text-sm space-y-4 text-[var(--text-secondary)]">
-                <p>Bem-vindo ao ApoioBPO. Antes de utilizar o sistema, leia atentamente estes termos. Ao clicar em
+                <p data-content-key="terms.intro" data-content-group="Termos de uso">Bem-vindo ao ApoioBPO. Antes de utilizar o sistema, leia atentamente estes termos. Ao clicar em
                     “Aceitar e Continuar”, você declara estar de acordo com as condições estabelecidas.</p>
 
                 <div>
@@ -470,11 +471,11 @@
                     class="flex items-center justify-center gap-2 text-sm cursor-pointer text-[var(--text-primary)]">
                     <input type="checkbox" id="terms-checkbox"
                         class="h-4 w-4 rounded border-gray-300 text-[var(--accent-color)] focus:ring-[var(--accent-color)]">
-                    <span>Declaro que li, compreendi e aceito todos os termos e condições de uso descritos acima</span>
+                    <span data-content-key="terms.acceptLabel" data-content-group="Termos de uso">Declaro que li, compreendi e aceito todos os termos e condições de uso descritos acima</span>
                 </label>
                 <button id="accept-terms-btn"
                     class="w-full px-8 py-3 rounded-2xl neumorphic-outset-sm font-semibold tracking-wider uppercase transition-all duration-200 active:scale-95 text-[var(--accent-color)]"
-                    disabled>
+                    disabled data-content-key="terms.acceptButton" data-content-group="Termos de uso">
                     Aceitar e Continuar
                 </button>
             </div>
@@ -488,9 +489,14 @@
             <div class="flex items-center gap-3">
                 <img src="./images/logo/logo_apoiobpo_solo_semfundo.png" alt="ApoioBPO Logo"
                     class="w-8 h-8 sm:w-10 sm:h-10 ">
-                <span class="font-bold text-xl hidden sm:block">ApoioBPO</span>
+                <span id="site-name" class="font-bold text-xl hidden sm:block">ApoioBPO</span>
             </div>
             <div class="flex items-center gap-3">
+                <!-- BOTÃO DO MODO ADMINISTRADOR -->
+                <button id="admin-btn" title="Modo Administrador"
+                    class="p-3 rounded-full secondary-btn flex flex-shrink-0">
+                    <i data-lucide="lock" id="admin-btn-icon" class="w-5 h-5"></i>
+                </button>
                 <!-- BOTÃO PARA ALTERNAR POSIÇÃO DO DOCK -->
                 <button id="dock-toggle-btn" title="Mudar Posição do Dock"
                     class="p-3 rounded-full secondary-btn flex flex-shrink-0">
@@ -537,59 +543,59 @@
         <!-- DOCK DE NAVEGAÇÃO -->
         <nav id="main-dock" class="fixed bottom-0 left-0 right-0 z-40 dock-bottom">
             <div id="dock-inner-container" class="bottom-dock-container">
-                <button class="dock-item" data-target="faturamento-module" data-title="Cálculo Renda PJ">
+                <button class="dock-item" data-target="faturamento-module" data-title="Cálculo Renda PJ" data-content-key="dock.faturamento.title" data-content-attr="data-title" data-content-group="Menu inferior">
                     <div class="icon-bg" style="background: linear-gradient(135deg, #6dd5ed, #2193b0);">
                         <i data-lucide="building-2" class="icon"></i>
                     </div>
-                    <span class="label">Renda PJ</span>
+                    <span class="label" data-content-key="dock.faturamento.label" data-content-group="Menu inferior">Renda PJ</span>
                 </button>
-                <button class="dock-item" data-target="renda-pf-module" data-title="Cálculo Renda PF">
+                <button class="dock-item" data-target="renda-pf-module" data-title="Cálculo Renda PF" data-content-key="dock.rendaPf.title" data-content-attr="data-title" data-content-group="Menu inferior">
                     <div class="icon-bg" style="background: linear-gradient(135deg, #ff9966, #ff5e62);">
                         <i data-lucide="user" class="icon"></i>
                     </div>
-                    <span class="label">Renda PF</span>
+                    <span class="label" data-content-key="dock.rendaPf.label" data-content-group="Menu inferior">Renda PF</span>
                 </button>
-                <button class="dock-item" data-target="renda-agro-module" data-title="Cálculo Renda Agro">
+                <button class="dock-item" data-target="renda-agro-module" data-title="Cálculo Renda Agro" data-content-key="dock.rendaAgro.title" data-content-attr="data-title" data-content-group="Menu inferior">
                     <div class="icon-bg" style="background: linear-gradient(135deg, #76b852, #8dc26f);">
                         <i data-lucide="tractor" class="icon"></i>
                     </div>
-                    <span class="label">Renda Agro</span>
+                    <span class="label" data-content-key="dock.rendaAgro.label" data-content-group="Menu inferior">Renda Agro</span>
                 </button>
-                <button class="dock-item" data-target="links-module" data-title="Links Úteis">
+                <button class="dock-item" data-target="links-module" data-title="Links Úteis" data-content-key="dock.links.title" data-content-attr="data-title" data-content-group="Menu inferior">
                     <div class="icon-bg" style="background: linear-gradient(135deg, #89f7fe, #66a6ff);">
                         <i data-lucide="link" class="icon"></i>
                     </div>
-                    <span class="label">Links</span>
+                    <span class="label" data-content-key="dock.links.label" data-content-group="Menu inferior">Links</span>
                 </button>
-                <button class="dock-item" data-target="contador-module" data-title="Contador">
+                <button class="dock-item" data-target="contador-module" data-title="Contador" data-content-key="dock.contador.title" data-content-attr="data-title" data-content-group="Menu inferior">
                     <div class="icon-bg" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
                         <i data-lucide="plus-circle" class="icon"></i>
                     </div>
-                    <span class="label">Contador</span>
+                    <span class="label" data-content-key="dock.contador.label" data-content-group="Menu inferior">Contador</span>
                 </button>
-                <button class="dock-item" data-target="regras-module" data-title="Regras IRPF">
+                <button class="dock-item" data-target="regras-module" data-title="Regras IRPF" data-content-key="dock.regras.title" data-content-attr="data-title" data-content-group="Menu inferior">
                     <div class="icon-bg" style="background: linear-gradient(135deg, #f6d365, #fda085);">
                         <i data-lucide="book-marked" class="icon"></i>
                     </div>
-                    <span class="label">Regras</span>
+                    <span class="label" data-content-key="dock.regras.label" data-content-group="Menu inferior">Regras</span>
                 </button>
-                <button class="dock-item" data-target="parecer-module" data-title="Pareceres">
+                <button class="dock-item" data-target="parecer-module" data-title="Pareceres" data-content-key="dock.parecer.title" data-content-attr="data-title" data-content-group="Menu inferior">
                     <div class="icon-bg" style="background: linear-gradient(135deg, #a9c9ff, #ffbbec);">
                         <i data-lucide="message-square-quote" class="icon"></i>
                     </div>
-                    <span class="label">Pareceres</span>
+                    <span class="label" data-content-key="dock.parecer.label" data-content-group="Menu inferior">Pareceres</span>
                 </button>
-                <button class="dock-item" data-target="juntas-module" data-title="Juntas Comerciais">
+                <button class="dock-item" data-target="juntas-module" data-title="Juntas Comerciais" data-content-key="dock.juntas.title" data-content-attr="data-title" data-content-group="Menu inferior">
                     <div class="icon-bg" style="background: linear-gradient(135deg, #d4fc79, #96e6a1);">
                         <i data-lucide="globe" class="icon"></i>
                     </div>
-                    <span class="label">Juntas C.</span>
+                    <span class="label" data-content-key="dock.juntas.label" data-content-group="Menu inferior">Juntas C.</span>
                 </button>
-                <button class="dock-item" data-target="verificador-module" data-title="Verificador de Assinaturas">
+                <button class="dock-item" data-target="verificador-module" data-title="Verificador de Assinaturas" data-content-key="dock.verificador.title" data-content-attr="data-title" data-content-group="Menu inferior">
                     <div class="icon-bg" style="background: linear-gradient(135deg, #a855f7, #3b82f6);">
                         <i data-lucide="file-signature" class="icon"></i>
                     </div>
-                    <span class="label">Assinaturas</span>
+                    <span class="label" data-content-key="dock.verificador.label" data-content-group="Menu inferior">Assinaturas</span>
                 </button>
             </div>
         </nav>
@@ -623,7 +629,7 @@
             <button id="info-modal-close" class="absolute top-4 right-4 p-2 rounded-full secondary-btn">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
-            <h2 class="text-2xl font-bold mb-4 text-[var(--accent-color)]">Créditos e Uso</h2>
+            <h2 class="text-2xl font-bold mb-4 text-[var(--accent-color)]" data-content-key="info.title" data-content-group="Créditos">Créditos e Uso</h2>
             <div class="text-sm space-y-3">
                 <p><strong>Desenvolvido por:</strong> Wellington Juan Dutra Oliveira</p>
                 <p><strong>Com colaboração de:</strong></p>
@@ -634,13 +640,22 @@
                     <li>Bruno Corrêa Alves (Assistente de BPO)</li>
                 </ul>
                 <p><strong>Lembrete de Uso:</strong></p>
-                <p class="text-[var(--text-secondary)]">Esta ferramenta é de uso exclusivo para colaboradores da Meta
+                <p class="text-[var(--text-secondary)]" data-content-key="info.reminder" data-content-group="Créditos">Esta ferramenta é de uso exclusivo para colaboradores da Meta
                     Serviços em Informática S.A. a serviço do Sicoob. É proibida a cópia, distribuição ou uso fora do
                     âmbito profissional designado.</p>
                 <p
-                    class="text-xs text-center text-[var(--text-secondary)] pt-4 mt-4 border-t border-[var(--border-color)]">
+                    class="text-xs text-center text-[var(--text-secondary)] pt-4 mt-4 border-t border-[var(--border-color)]"
+                    data-content-key="info.copyright" data-content-group="Créditos">
                     © 2025 Wellington Juan Dutra Oliveira e colaboradores. Todos os direitos reservados.</p>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL DO MODO ADMINISTRADOR -->
+    <div id="admin-modal" class="fixed inset-0 z-[70] flex items-center justify-center p-4 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="admin-modal-overlay"></div>
+        <div id="admin-modal-content"
+            class="relative w-full max-w-md max-h-[90vh] flex flex-col p-6 rounded-2xl bg-[var(--card-bg-color)] shadow-xl animate-fade-in overflow-hidden">
         </div>
     </div>
 
@@ -880,10 +895,16 @@
                 setupEventListeners();
                 setupProfilePic();
                 setupHistoryEditModal(); // Configura o novo modal de edição
-                updateTheme(localStorage.getItem('apoioBpoTheme') === 'dark');
-                if (dockButtons.length > 0) {
-                    requestAnimationFrame(() => dockButtons[0].click());
-                }
+                setupAdmin();
+                loadAppConfig().then(() => {
+                    if (dockButtons.length > 0) {
+                        requestAnimationFrame(() => dockButtons[0].click());
+                    } else {
+                        refreshCurrentModule();
+                    }
+                });
+                const savedTheme = localStorage.getItem('apoioBpoTheme');
+                updateTheme(savedTheme ? savedTheme === 'dark' : (siteConfig.defaultTheme === 'dark'));
             }
 
             // --- GERENCIAMENTO DO VISUALIZADOR DE IMAGEM (MODAL) ---
@@ -2642,14 +2663,6 @@
             }
 
             function initParecerModule(container) {
-                // MÓDULO TEMPORARIAMENTE EM MANUTENÇÃO (remova este bloco para reativar)
-                container.innerHTML = `
-                    <div class="flex items-center justify-center text-center w-full" style="min-height: calc(60vh - 120px);">
-                        <p class="text-xl font-semibold text-[var(--text-secondary)]">Módulo em manutenção</p>
-                    </div>
-                `;
-                return;
-
                 container.innerHTML = `
                     <div class="flex flex-col sm:flex-row items-center mb-6 gap-4 flex-shrink-0">
                         <div class="relative flex-grow w-full">
@@ -4229,6 +4242,1064 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                     infoModalOverlay.addEventListener('click', closeInfoModal);
                     infoModalClose.addEventListener('click', closeInfoModal);
                 }
+            }
+
+            // ===================== MODO ADMINISTRADOR =====================
+            const ADMIN_SESSION_KEY = 'apoioBpoAdminSession';
+            const APP_CONFIG_KEY = 'apoioBpoAppConfig';
+            const CONFIG_VERSION = 1;
+
+            let isAdmin = false;
+            let appConfig = null;
+            let siteConfig = Object.assign({}, (typeof DEFAULT_SITE_CONFIG !== 'undefined' ? DEFAULT_SITE_CONFIG : {}));
+            let adminActiveTab = 'devolucoes';
+
+            function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+            async function sha256Hex(text) {
+                if (!(window.crypto && window.crypto.subtle)) {
+                    throw new Error('Recurso de criptografia indisponível. Abra o site em localhost ou https.');
+                }
+                const data = new TextEncoder().encode(text);
+                const buffer = await window.crypto.subtle.digest('SHA-256', data);
+                return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+
+            function getDefaultConfig() {
+                return {
+                    version: CONFIG_VERSION,
+                    site: deepClone(typeof DEFAULT_SITE_CONFIG !== 'undefined' ? DEFAULT_SITE_CONFIG : {}),
+                    content: {},
+                    pareceres: typeof pareceresDataCorrigido !== 'undefined' ? deepClone(pareceresDataCorrigido) : {},
+                    links: typeof linksData !== 'undefined' ? deepClone(linksData) : [],
+                    regras: typeof regrasData !== 'undefined' ? deepClone(regrasData) : [],
+                    juntas: typeof juntasData !== 'undefined' ? deepClone(juntasData) : []
+                };
+            }
+
+            // Aplica as edições de texto por cima do HTML (atributo data-content-key).
+            function applyContentConfig() {
+                const map = (appConfig && appConfig.content) || {};
+                document.querySelectorAll('[data-content-key]').forEach(el => {
+                    const key = el.dataset.contentKey;
+                    if (!key || typeof map[key] !== 'string') return;
+                    const attr = el.dataset.contentAttr;
+                    if (attr) el.setAttribute(attr, map[key]);
+                    else el.textContent = map[key];
+                });
+                if (currentModuleId) {
+                    const activeBtn = document.querySelector(`.dock-item[data-target="${currentModuleId}"]`);
+                    if (activeBtn && moduleTitle) moduleTitle.textContent = activeBtn.dataset.title;
+                }
+            }
+
+            function applySiteConfig() {
+                const nameEl = document.getElementById('site-name');
+                if (nameEl && siteConfig.siteName) nameEl.textContent = siteConfig.siteName;
+                if (siteConfig.accentColor) {
+                    document.documentElement.style.setProperty('--accent-color', siteConfig.accentColor);
+                    document.documentElement.style.setProperty('--accent-color-dark', siteConfig.accentColor);
+                }
+                if (siteConfig.siteName) document.title = `${siteConfig.siteName} - Sistema de Apoio BPO`;
+            }
+
+            function applyAppConfig(cfg) {
+                if (!cfg || typeof cfg !== 'object') return;
+                appConfig = cfg;
+                siteConfig = Object.assign({}, (typeof DEFAULT_SITE_CONFIG !== 'undefined' ? DEFAULT_SITE_CONFIG : {}), cfg.site || {});
+                if (cfg.pareceres && typeof pareceresDataCorrigido !== 'undefined') {
+                    for (const key in pareceresDataCorrigido) delete pareceresDataCorrigido[key];
+                    Object.assign(pareceresDataCorrigido, deepClone(cfg.pareceres));
+                }
+                const replaceArray = (globalArr, newArr) => {
+                    if (Array.isArray(globalArr) && Array.isArray(newArr)) {
+                        globalArr.length = 0;
+                        newArr.forEach(item => globalArr.push(deepClone(item)));
+                    }
+                };
+                if (typeof linksData !== 'undefined') replaceArray(linksData, cfg.links);
+                if (typeof regrasData !== 'undefined') replaceArray(regrasData, cfg.regras);
+                if (typeof juntasData !== 'undefined') replaceArray(juntasData, cfg.juntas);
+                applySiteConfig();
+                applyContentConfig();
+            }
+
+            function saveAppConfig() {
+                if (!appConfig) return;
+                try { localStorage.setItem(APP_CONFIG_KEY, JSON.stringify(appConfig)); }
+                catch (e) { console.warn('Não foi possível salvar a configuração:', e); }
+            }
+
+            async function loadAppConfig() {
+                const effective = getDefaultConfig();
+                if (typeof REMOTE_CONFIG_URL === 'string' && REMOTE_CONFIG_URL.trim()) {
+                    try {
+                        const res = await fetch(REMOTE_CONFIG_URL, { cache: 'no-store' });
+                        if (res.ok) Object.assign(effective, await res.json());
+                        else console.warn('Config remota retornou status', res.status);
+                    } catch (e) { console.warn('Falha ao carregar a configuração remota:', e); }
+                }
+                let storedCfg = null;
+                try { storedCfg = JSON.parse(localStorage.getItem(APP_CONFIG_KEY) || 'null'); } catch (e) {}
+                if (storedCfg) Object.assign(effective, storedCfg);
+                applyAppConfig(effective);
+            }
+
+            function resetAppConfig() {
+                localStorage.removeItem(APP_CONFIG_KEY);
+                appConfig = getDefaultConfig();
+                applyAppConfig(appConfig);
+                refreshCurrentModule();
+            }
+
+            function exportAppConfig() {
+                if (!appConfig) appConfig = getDefaultConfig();
+                const blob = new Blob([JSON.stringify(appConfig, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'app-config.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            function importAppConfigFile(file) {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        const parsed = JSON.parse(reader.result);
+                        applyAppConfig(parsed);
+                        saveAppConfig();
+                        refreshCurrentModule();
+                        renderAdmin();
+                    } catch (e) {
+                        alert('Arquivo JSON inválido: ' + e.message);
+                    }
+                };
+                reader.readAsText(file);
+            }
+
+            function refreshCurrentModule() {
+                if (!currentModuleId) return;
+                const container = document.getElementById(currentModuleId);
+                if (container) {
+                    container.innerHTML = '';
+                    loadModuleContent(currentModuleId);
+                }
+            }
+
+            function persistAndApply() {
+                saveAppConfig();
+                applyAppConfig(appConfig);
+                refreshCurrentModule();
+            }
+
+            function syncAdminButton() {
+                const btn = document.getElementById('admin-btn');
+                if (!btn) return;
+                btn.innerHTML = `<i data-lucide="${isAdmin ? 'lock-open' : 'lock'}" class="w-5 h-5"></i>`;
+                btn.title = isAdmin ? 'Modo Administrador (ativo)' : 'Modo Administrador';
+                btn.style.color = isAdmin ? 'var(--accent-color)' : '';
+                safeCreateIcons();
+            }
+
+            function setupAdmin() {
+                const btn = document.getElementById('admin-btn');
+                if (btn) btn.addEventListener('click', openAdminModal);
+                const overlay = document.getElementById('admin-modal-overlay');
+                if (overlay) overlay.addEventListener('click', closeAdminModal);
+                isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+                syncAdminButton();
+            }
+
+            function openAdminModal() {
+                if (!appConfig) appConfig = getDefaultConfig();
+                adminActiveTab = 'devolucoes';
+                const modal = document.getElementById('admin-modal');
+                if (modal) modal.classList.remove('hidden');
+                renderAdmin();
+            }
+
+            function closeAdminModal() {
+                const modal = document.getElementById('admin-modal');
+                if (modal) modal.classList.add('hidden');
+            }
+
+            function renderAdmin() {
+                const content = document.getElementById('admin-modal-content');
+                if (!content) return;
+                if (!isAdmin) {
+                    content.className = 'relative w-full max-w-md max-h-[90vh] flex flex-col p-6 rounded-2xl bg-[var(--card-bg-color)] shadow-xl animate-fade-in overflow-hidden';
+                    content.innerHTML = `
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-2xl font-bold text-[var(--accent-color)] flex items-center gap-2">
+                                <i data-lucide="shield"></i> Modo Administrador
+                            </h2>
+                            <button id="admin-close-btn" class="p-2 rounded-full secondary-btn">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                        <p class="text-sm text-[var(--text-secondary)] mb-4">
+                            Informe a senha de administrador para editar os dados e as configurações do site.
+                        </p>
+                        <form id="admin-login-form" class="space-y-4">
+                            <input type="password" id="admin-password-input" autocomplete="current-password"
+                                class="w-full p-3 form-input" placeholder="Senha de administrador">
+                            <p id="admin-login-error" class="text-sm text-red-500 hidden"></p>
+                            <button type="submit" class="w-full p-3 primary-btn">Entrar</button>
+                        </form>
+                        <p class="text-xs text-[var(--text-secondary)] mt-4">
+                            A senha padrão é definida em <code>data/config.js</code> (armazenada como hash SHA-256).
+                        </p>`;
+                    const closeBtn = document.getElementById('admin-close-btn');
+                    if (closeBtn) closeBtn.addEventListener('click', closeAdminModal);
+                    const form = document.getElementById('admin-login-form');
+                    if (form) form.addEventListener('submit', handleAdminLogin);
+                    const pwd = document.getElementById('admin-password-input');
+                    if (pwd) pwd.focus();
+                    safeCreateIcons();
+                    return;
+                }
+                renderAdminDashboard();
+            }
+
+            async function handleAdminLogin(event) {
+                event.preventDefault();
+                const input = document.getElementById('admin-password-input');
+                const errorEl = document.getElementById('admin-login-error');
+                if (errorEl) errorEl.classList.add('hidden');
+                try {
+                    const hash = await sha256Hex(input.value);
+                    if (hash === ADMIN_PASSWORD_HASH) {
+                        isAdmin = true;
+                        sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+                        syncAdminButton();
+                        renderAdmin();
+                    } else {
+                        if (errorEl) { errorEl.textContent = 'Senha incorreta.'; errorEl.classList.remove('hidden'); }
+                        input.value = '';
+                        input.focus();
+                    }
+                } catch (e) {
+                    if (errorEl) { errorEl.textContent = e.message; errorEl.classList.remove('hidden'); }
+                }
+            }
+
+            function adminLogout() {
+                isAdmin = false;
+                sessionStorage.removeItem(ADMIN_SESSION_KEY);
+                syncAdminButton();
+                renderAdmin();
+            }
+
+            const ADMIN_NAV = [
+                { group: 'Conteúdo', items: [
+                    { id: 'devolucoes', label: 'Devoluções', icon: 'message-square-quote' },
+                    { id: 'links', label: 'Links', icon: 'link' },
+                    { id: 'regras', label: 'Regras', icon: 'book-marked' },
+                    { id: 'juntas', label: 'Juntas', icon: 'globe' },
+                    { id: 'textos', label: 'Textos do site', icon: 'type' }
+                ] },
+                { group: 'Configuração', items: [
+                    { id: 'aparencia', label: 'Aparência', icon: 'palette' },
+                    { id: 'backup', label: 'Backup / Repositório', icon: 'database' }
+                ] }
+            ];
+
+            function adminNavCounts() {
+                const cfg = appConfig || {};
+                const links = cfg.links || [];
+                return {
+                    devolucoes: Object.keys(cfg.pareceres || {}).length,
+                    links: links.reduce((acc, c) => acc + ((c.items || []).length), 0),
+                    regras: (cfg.regras || []).length,
+                    juntas: (cfg.juntas || []).length,
+                    textos: document.querySelectorAll('[data-content-key]').length
+                };
+            }
+
+            function renderAdminDashboard() {
+                const content = document.getElementById('admin-modal-content');
+                content.className = 'relative w-full max-w-6xl h-[90vh] flex flex-col p-6 rounded-2xl bg-[var(--card-bg-color)] shadow-xl animate-fade-in overflow-hidden';
+                const counts = adminNavCounts();
+                let navHtml = '';
+                ADMIN_NAV.forEach(group => {
+                    navHtml += `<p class="admin-nav-group-title hidden sm:block">${escapeHtml(group.group)}</p>`;
+                    group.items.forEach(item => {
+                        const count = counts[item.id];
+                        const badge = (typeof count === 'number') ? `<span class="admin-nav-badge">${count}</span>` : '';
+                        navHtml += `
+                            <button class="admin-nav-item" data-admin-tab="${item.id}">
+                                <i data-lucide="${item.icon}" class="w-4 h-4 flex-shrink-0"></i>
+                                <span>${escapeHtml(item.label)}</span>
+                                ${badge}
+                            </button>`;
+                    });
+                });
+
+                content.innerHTML = `
+                    <div class="flex items-start justify-between pb-4 mb-4 border-b border-[var(--border-color)] flex-shrink-0 gap-3">
+                        <div class="min-w-0">
+                            <h2 class="text-2xl font-bold text-[var(--accent-color)] flex items-center gap-2">
+                                <i data-lucide="shield-check"></i> Painel Administrativo
+                            </h2>
+                            <p id="admin-header-status" class="text-xs text-[var(--text-secondary)] mt-1 h-4">Alterações são salvas automaticamente</p>
+                        </div>
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                            <button id="admin-logout-btn" class="p-2 px-3 rounded-full secondary-btn text-sm flex items-center gap-2">
+                                <i data-lucide="log-out" class="w-4 h-4"></i> Sair
+                            </button>
+                            <button id="admin-close-btn" class="p-2 rounded-full secondary-btn">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-6 flex-grow min-h-0">
+                        <aside class="sm:w-56 flex-shrink-0 flex flex-row sm:flex-col gap-1 overflow-x-auto sm:overflow-x-hidden sm:overflow-y-auto custom-scrollbar pb-2">
+                            ${navHtml}
+                        </aside>
+                        <div id="admin-tab-content" class="flex-grow min-w-0 min-h-0 overflow-auto custom-scrollbar pr-1"></div>
+                    </div>`;
+
+                const closeBtn = document.getElementById('admin-close-btn');
+                if (closeBtn) closeBtn.addEventListener('click', closeAdminModal);
+                const logoutBtn = document.getElementById('admin-logout-btn');
+                if (logoutBtn) logoutBtn.addEventListener('click', adminLogout);
+
+                content.querySelectorAll('[data-admin-tab]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        adminActiveTab = btn.dataset.adminTab;
+                        renderAdminDashboard();
+                    });
+                });
+
+                content.querySelectorAll('[data-admin-tab]').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.adminTab === adminActiveTab);
+                });
+
+                renderActiveAdminTab();
+                safeCreateIcons();
+            }
+
+            function renderActiveAdminTab() {
+                if (adminActiveTab === 'links') return renderLinksTab();
+                if (adminActiveTab === 'regras') return renderRegrasTab();
+                if (adminActiveTab === 'juntas') return renderJuntasTab();
+                if (adminActiveTab === 'textos') return renderTextosTab();
+                if (adminActiveTab === 'aparencia') return renderAparenciaTab();
+                if (adminActiveTab === 'backup') return renderBackupTab();
+                return renderDevolucoesTab();
+            }
+
+            // ---- Aba: Devoluções (pareceres) ----
+            function renderDevolucoesTab() {
+                const container = document.getElementById('admin-tab-content');
+                container.innerHTML = `
+                    <div class="admin-section-head">
+                        <h3>Devoluções (Pareceres)</h3>
+                        <p>Gerencie categorias, subcategorias e os textos dos pareceres de devolução.</p>
+                    </div>
+                    ${adminSearchHtml('Buscar parecer por texto...')}
+                    <div id="admin-pareceres-editor" class="space-y-4"></div>
+                    <div class="mt-6">
+                        <button id="admin-add-category" class="p-3 secondary-btn w-full">+ Categoria</button>
+                    </div>`;
+                renderDevolucoesEditor((appConfig && appConfig.pareceres) || {});
+
+                const addCatBtn = document.getElementById('admin-add-category');
+                if (addCatBtn) addCatBtn.addEventListener('click', () => {
+                    const model = collectPareceresFromEditor();
+                    model[uniqueKey('Nova Categoria', model)] = {};
+                    applyParecerStructure(model);
+                });
+
+                const editor = document.getElementById('admin-pareceres-editor');
+                if (editor) {
+                    editor.addEventListener('click', handleParecerEditorClick);
+                    editor.addEventListener('input', debounce(() => {
+                        savePareceres(collectPareceresFromEditor());
+                    }, 700));
+                }
+                setupAdminSearch('#admin-pareceres-editor', '[data-cat]');
+                safeCreateIcons();
+            }
+
+            function applyParecerStructure(model) {
+                renderDevolucoesEditor(model);
+                savePareceres(model);
+            }
+
+            function savePareceres(model) {
+                appConfig.pareceres = model;
+                persistAndApply();
+                showAutosaveStatus('admin-autosave-status');
+            }
+
+            function uniqueKey(base, obj) {
+                if (!(base in obj)) return base;
+                let i = 2;
+                while (`${base} ${i}` in obj) i++;
+                return `${base} ${i}`;
+            }
+
+            function renderDevolucoesEditor(model) {
+                const editor = document.getElementById('admin-pareceres-editor');
+                if (!editor) return;
+                const catKeys = Object.keys(model || {});
+                if (catKeys.length === 0) {
+                    editor.innerHTML = `<p class="text-center py-8 text-[var(--text-secondary)]">Nenhuma categoria. Use "+ Categoria" para começar.</p>`;
+                    return;
+                }
+                let html = '';
+                catKeys.forEach((catName, ci) => {
+                    const subs = model[catName] || {};
+                    const subKeys = Object.keys(subs);
+                    let subsHtml = '';
+                    subKeys.forEach((subName, si) => {
+                        const value = subs[subName];
+                        const isObject = value && typeof value === 'object';
+                        if (isObject) {
+                            let itemsHtml = '';
+                            Object.keys(value).forEach((itemKey, ii) => {
+                                itemsHtml += `
+                                    <div class="flex flex-col sm:flex-row gap-2" data-item="${ii}">
+                                        <input class="pe-key p-2 form-input sm:w-1/3" value="${escapeHtml(itemKey)}" placeholder="Chave">
+                                        <textarea class="pe-val p-2 form-input flex-grow custom-scrollbar" rows="2" placeholder="Texto do parecer">${escapeHtml(value[itemKey])}</textarea>
+                                        <button type="button" class="pe-del-item p-2 secondary-btn self-start" title="Remover item">
+                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>`;
+                            });
+                            subsHtml += `
+                                <div class="content-card p-3" data-sub="${si}" data-type="object">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <input class="pe-sub-name flex-grow p-2 form-input font-semibold" value="${escapeHtml(subName)}">
+                                        <button type="button" class="pe-del-sub p-2 secondary-btn" title="Remover subcategoria">
+                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                    <div class="pe-items space-y-2">${itemsHtml}</div>
+                                    <button type="button" class="pe-add-item mt-2 w-full p-2 secondary-btn text-sm">+ Item</button>
+                                </div>`;
+                        } else {
+                            subsHtml += `
+                                <div class="content-card p-3" data-sub="${si}" data-type="string">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <input class="pe-sub-name flex-grow p-2 form-input font-semibold" value="${escapeHtml(subName)}">
+                                        <button type="button" class="pe-del-sub p-2 secondary-btn" title="Remover item">
+                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                    <textarea class="pe-strval w-full p-2 form-input custom-scrollbar" rows="2" placeholder="Texto do parecer">${escapeHtml(value)}</textarea>
+                                </div>`;
+                        }
+                    });
+                    html += `
+                        <div class="content-card p-4" data-cat="${ci}">
+                            <div class="flex items-center gap-2 mb-3">
+                                <input class="pe-cat-name flex-grow p-2 form-input font-bold" value="${escapeHtml(catName)}">
+                                <button type="button" class="pe-del-cat p-2 secondary-btn" title="Remover categoria">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="pe-subs space-y-3">${subsHtml}</div>
+                            <button type="button" class="pe-add-sub mt-3 w-full p-2 secondary-btn text-sm">+ Subcategoria</button>
+                        </div>`;
+                });
+                editor.innerHTML = html;
+                applyAdminSearch('#admin-pareceres-editor', '[data-cat]');
+                safeCreateIcons();
+            }
+
+            function collectPareceresFromEditor() {
+                const editor = document.getElementById('admin-pareceres-editor');
+                const result = {};
+                if (!editor) return result;
+                editor.querySelectorAll(':scope > [data-cat]').forEach(catEl => {
+                    const catName = (catEl.querySelector('.pe-cat-name').value || '').trim();
+                    if (!catName) return;
+                    const subs = {};
+                    catEl.querySelectorAll(':scope > .pe-subs > [data-sub]').forEach(subEl => {
+                        const subName = (subEl.querySelector('.pe-sub-name').value || '').trim();
+                        if (!subName) return;
+                        if (subEl.dataset.type === 'object') {
+                            const items = {};
+                            subEl.querySelectorAll(':scope > .pe-items > [data-item]').forEach(itemEl => {
+                                const k = (itemEl.querySelector('.pe-key').value || '').trim();
+                                if (!k) return;
+                                items[k] = itemEl.querySelector('.pe-val').value;
+                            });
+                            subs[subName] = items;
+                        } else {
+                            subs[subName] = subEl.querySelector('.pe-strval').value;
+                        }
+                    });
+                    result[catName] = subs;
+                });
+                return result;
+            }
+
+            function handleParecerEditorClick(event) {
+                const target = event.target;
+                const model = collectPareceresFromEditor();
+                const catKeys = Object.keys(model);
+
+                const delCat = target.closest('.pe-del-cat');
+                if (delCat) {
+                    const ci = Number(delCat.closest('[data-cat]').dataset.cat);
+                    delete model[catKeys[ci]];
+                    return applyParecerStructure(model);
+                }
+
+                const delSub = target.closest('.pe-del-sub');
+                if (delSub) {
+                    const subEl = delSub.closest('[data-sub]');
+                    const ci = Number(delSub.closest('[data-cat]').dataset.cat);
+                    const si = Number(subEl.dataset.sub);
+                    const catKey = catKeys[ci];
+                    delete model[catKey][Object.keys(model[catKey])[si]];
+                    return applyParecerStructure(model);
+                }
+
+                const addSub = target.closest('.pe-add-sub');
+                if (addSub) {
+                    const ci = Number(addSub.closest('[data-cat]').dataset.cat);
+                    const catKey = catKeys[ci];
+                    model[catKey][uniqueKey('Novo item', model[catKey])] = '';
+                    return applyParecerStructure(model);
+                }
+
+                const addItem = target.closest('.pe-add-item');
+                if (addItem) {
+                    const subEl = addItem.closest('[data-sub]');
+                    const ci = Number(addItem.closest('[data-cat]').dataset.cat);
+                    const si = Number(subEl.dataset.sub);
+                    const catKey = catKeys[ci];
+                    const subKey = Object.keys(model[catKey])[si];
+                    if (typeof model[catKey][subKey] !== 'object') {
+                        model[catKey][subKey] = { 'Novo item': String(model[catKey][subKey] || '') };
+                    }
+                    model[catKey][subKey][uniqueKey('Novo item', model[catKey][subKey])] = '';
+                    return applyParecerStructure(model);
+                }
+
+                const delItem = target.closest('.pe-del-item');
+                if (delItem) {
+                    const subEl = delItem.closest('[data-sub]');
+                    const ci = Number(delItem.closest('[data-cat]').dataset.cat);
+                    const si = Number(subEl.dataset.sub);
+                    const ii = Number(delItem.closest('[data-item]').dataset.item);
+                    const catKey = catKeys[ci];
+                    const subKey = Object.keys(model[catKey])[si];
+                    delete model[catKey][subKey][Object.keys(model[catKey][subKey])[ii]];
+                    return applyParecerStructure(model);
+                }
+            }
+
+            // ---- Aba: Textos do site (campos por chave) ----
+            function renderTextosTab() {
+                const container = document.getElementById('admin-tab-content');
+                const map = (appConfig && appConfig.content) || {};
+                const els = Array.from(document.querySelectorAll('[data-content-key]'));
+                if (els.length === 0) {
+                    container.innerHTML = `<p class="text-center py-8 text-[var(--text-secondary)]">Nenhum texto editável marcado no site.</p>`;
+                    return;
+                }
+                const groups = {};
+                const order = [];
+                els.forEach(el => {
+                    const key = el.dataset.contentKey;
+                    if (!key) return;
+                    const group = el.dataset.contentGroup || 'Geral';
+                    if (!groups[group]) { groups[group] = []; order.push(group); }
+                    let current;
+                    if (typeof map[key] === 'string') current = map[key];
+                    else current = el.dataset.contentAttr ? (el.getAttribute(el.dataset.contentAttr) || '') : el.textContent;
+                    groups[group].push({ key, value: (current || '').trim() });
+                });
+
+                let html = `<div class="admin-section-head">
+                        <h3>Textos do site</h3>
+                        <p>Edite os textos da interface (menu, termos e créditos).</p>
+                    </div>
+                    ${adminSearchHtml('Buscar texto por chave ou conteúdo...')}
+                    <div id="admin-textos-editor" class="space-y-4">`;
+                order.forEach(group => {
+                    html += `<div class="content-card p-4">
+                        <h3 class="font-bold mb-3">${escapeHtml(group)}</h3>
+                        <div class="space-y-3">`;
+                    groups[group].forEach(f => {
+                        const fieldId = 'ct-' + f.key.replace(/[^a-zA-Z0-9]/g, '-');
+                        html += `<div class="ct-field flex flex-col gap-1">
+                            <label class="text-xs text-[var(--text-secondary)]" for="${fieldId}">${escapeHtml(f.key)}</label>
+                            <input id="${fieldId}" class="ct-input p-2 form-input" data-ct-key="${escapeHtml(f.key)}" value="${escapeHtml(f.value)}">
+                        </div>`;
+                    });
+                    html += `</div></div>`;
+                });
+                html += `</div>`;
+                container.innerHTML = html;
+
+                const editor = document.getElementById('admin-textos-editor');
+                editor.addEventListener('input', debounce(() => {
+                    const next = {};
+                    editor.querySelectorAll('.ct-input').forEach(inp => { next[inp.dataset.ctKey] = inp.value; });
+                    appConfig.content = next;
+                    persistAndApply();
+                    showAutosaveStatus('admin-autosave-status');
+                }, 500));
+                setupAdminSearch('#admin-textos-editor', '.ct-field');
+                safeCreateIcons();
+            }
+
+            // ---- Aba: Links ----
+            let pendingLinksModel = null;
+
+            function renderLinksTab() {
+                const container = document.getElementById('admin-tab-content');
+                container.innerHTML = `
+                    <div class="admin-section-head">
+                        <h3>Links Úteis</h3>
+                        <p>Edite as categorias, descrições e os endereços dos links.</p>
+                    </div>
+                    ${adminSearchHtml('Buscar link por nome ou URL...')}
+                    <div id="admin-links-editor" class="space-y-4"></div>
+                    <div class="mt-6">
+                        <button id="admin-add-link-cat" class="p-3 secondary-btn w-full">+ Categoria</button>
+                    </div>`;
+                pendingLinksModel = deepClone((appConfig && appConfig.links) || []);
+                renderLinksEditor(pendingLinksModel);
+
+                document.getElementById('admin-add-link-cat').addEventListener('click', () => {
+                    const model = collectLinksFromEditor();
+                    model.push({ category: 'Nova Categoria', icon: 'link', description: '', items: [] });
+                    applyLinksStructure(model);
+                });
+                const editor = document.getElementById('admin-links-editor');
+                editor.addEventListener('click', handleLinksEditorClick);
+                editor.addEventListener('input', debounce(() => {
+                    saveLinks(collectLinksFromEditor());
+                }, 700));
+                setupAdminSearch('#admin-links-editor', '[data-cat]');
+                safeCreateIcons();
+            }
+
+            function applyLinksStructure(model) {
+                pendingLinksModel = deepClone(model);
+                renderLinksEditor(pendingLinksModel);
+                saveLinks(pendingLinksModel);
+            }
+
+            function saveLinks(model) {
+                appConfig.links = model;
+                persistAndApply();
+                showAutosaveStatus('admin-autosave-status');
+            }
+
+            function renderLinksEditor(model) {
+                const editor = document.getElementById('admin-links-editor');
+                if (!editor) return;
+                const list = model || [];
+                if (list.length === 0) {
+                    editor.innerHTML = `<p class="text-center py-8 text-[var(--text-secondary)]">Nenhuma categoria. Use "+ Categoria" para começar.</p>`;
+                    return;
+                }
+                let html = '';
+                list.forEach((cat, ci) => {
+                    let itemsHtml = '';
+                    (cat.items || []).forEach((item, ii) => {
+                        itemsHtml += `
+                            <div class="flex flex-col sm:flex-row gap-2" data-item="${ii}">
+                                <input class="le-item-name p-2 form-input sm:w-1/3" value="${escapeHtml(item.name || '')}" placeholder="Nome do link">
+                                <input class="le-item-url p-2 form-input flex-grow" value="${escapeHtml(item.url || '')}" placeholder="https://...">
+                                <button type="button" class="le-del-item p-2 secondary-btn self-start" title="Remover link">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>`;
+                    });
+                    html += `
+                        <div class="content-card p-4" data-cat="${ci}">
+                            <div class="flex flex-col sm:flex-row gap-2 mb-2">
+                                <input class="le-cat-category flex-grow p-2 form-input font-bold" value="${escapeHtml(cat.category || '')}" placeholder="Nome da categoria">
+                                <input class="le-cat-icon p-2 form-input sm:w-32" value="${escapeHtml(cat.icon || '')}" placeholder="Ícone (ex: link)">
+                                <button type="button" class="le-del-cat p-2 secondary-btn self-start" title="Remover categoria">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <input class="le-cat-desc w-full p-2 form-input mb-3" value="${escapeHtml(cat.description || '')}" placeholder="Descrição da categoria">
+                            <div class="le-items space-y-2">${itemsHtml}</div>
+                            <button type="button" class="le-add-item mt-2 w-full p-2 secondary-btn text-sm">+ Link</button>
+                        </div>`;
+                });
+                editor.innerHTML = html;
+                applyAdminSearch('#admin-links-editor', '[data-cat]');
+                safeCreateIcons();
+            }
+
+            function collectLinksFromEditor() {
+                const editor = document.getElementById('admin-links-editor');
+                const base = pendingLinksModel || [];
+                const result = [];
+                if (!editor) return result;
+                editor.querySelectorAll(':scope > [data-cat]').forEach((catEl, ci) => {
+                    const src = base[ci] || {};
+                    const cat = Object.assign({}, src);
+                    cat.category = catEl.querySelector('.le-cat-category').value;
+                    cat.icon = catEl.querySelector('.le-cat-icon').value;
+                    cat.description = catEl.querySelector('.le-cat-desc').value;
+                    const items = [];
+                    catEl.querySelectorAll(':scope > .le-items > [data-item]').forEach((itemEl, ii) => {
+                        const itemSrc = (src.items && src.items[ii]) ? src.items[ii] : {};
+                        const it = Object.assign({}, itemSrc);
+                        it.name = itemEl.querySelector('.le-item-name').value;
+                        it.url = itemEl.querySelector('.le-item-url').value;
+                        items.push(it);
+                    });
+                    cat.items = items;
+                    result.push(cat);
+                });
+                return result;
+            }
+
+            function handleLinksEditorClick(event) {
+                const target = event.target;
+                const model = collectLinksFromEditor();
+
+                const delCat = target.closest('.le-del-cat');
+                if (delCat) {
+                    model.splice(Number(delCat.closest('[data-cat]').dataset.cat), 1);
+                    return applyLinksStructure(model);
+                }
+                const addItem = target.closest('.le-add-item');
+                if (addItem) {
+                    const ci = Number(addItem.closest('[data-cat]').dataset.cat);
+                    model[ci].items.push({ name: 'Novo link', url: '' });
+                    return applyLinksStructure(model);
+                }
+                const delItem = target.closest('.le-del-item');
+                if (delItem) {
+                    const ci = Number(delItem.closest('[data-cat]').dataset.cat);
+                    const ii = Number(delItem.closest('[data-item]').dataset.item);
+                    model[ci].items.splice(ii, 1);
+                    return applyLinksStructure(model);
+                }
+            }
+
+            // ---- Aba: Regras ----
+            function renderRegrasTab() {
+                const container = document.getElementById('admin-tab-content');
+                container.innerHTML = `
+                    <div class="admin-section-head">
+                        <h3>Regras de IRPF</h3>
+                        <p>Edite item, referência e tipos de rendimento aceitos. Separe vários tipos por vírgula.</p>
+                    </div>
+                    ${adminSearchHtml('Buscar regra por descrição...')}
+                    <div id="admin-regras-editor" class="space-y-2"></div>
+                    <div class="mt-6">
+                        <button id="admin-add-regra" class="p-3 secondary-btn w-full">+ Regra</button>
+                    </div>`;
+                renderRegrasEditor((appConfig && appConfig.regras) || []);
+
+                document.getElementById('admin-add-regra').addEventListener('click', () => {
+                    const model = collectRegrasFromEditor();
+                    model.push({ item: '', ref: '', type: [] });
+                    applyRegrasStructure(model);
+                });
+                const editor = document.getElementById('admin-regras-editor');
+                editor.addEventListener('click', (e) => {
+                    const del = e.target.closest('.re-del');
+                    if (!del) return;
+                    const model = collectRegrasFromEditor();
+                    model.splice(Number(del.closest('[data-row]').dataset.row), 1);
+                    applyRegrasStructure(model);
+                });
+                editor.addEventListener('input', debounce(() => {
+                    saveRegras(collectRegrasFromEditor());
+                }, 700));
+                setupAdminSearch('#admin-regras-editor', '[data-row]');
+                safeCreateIcons();
+            }
+
+            function applyRegrasStructure(model) {
+                renderRegrasEditor(model);
+                saveRegras(model);
+            }
+
+            function saveRegras(model) {
+                appConfig.regras = model;
+                persistAndApply();
+                showAutosaveStatus('admin-autosave-status');
+            }
+
+            function renderRegrasEditor(model) {
+                const editor = document.getElementById('admin-regras-editor');
+                if (!editor) return;
+                if (!model || model.length === 0) {
+                    editor.innerHTML = `<p class="text-center py-8 text-[var(--text-secondary)]">Nenhuma regra. Use "+ Regra" para começar.</p>`;
+                    return;
+                }
+                let html = '';
+                model.forEach((row, ri) => {
+                    html += `
+                        <div class="flex flex-col sm:flex-row gap-2 items-start" data-row="${ri}">
+                            <input class="rg-item p-2 form-input sm:w-20" value="${escapeHtml(row.item || '')}" placeholder="Item">
+                            <input class="rg-ref p-2 form-input flex-grow" value="${escapeHtml(row.ref || '')}" placeholder="Descrição / referência">
+                            <input class="rg-type p-2 form-input sm:w-48" value="${escapeHtml((row.type || []).join(', '))}" placeholder="Tipos (vírgula)">
+                            <button type="button" class="re-del p-2 secondary-btn self-start" title="Remover regra">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>`;
+                });
+                editor.innerHTML = html;
+                applyAdminSearch('#admin-regras-editor', '[data-row]');
+                safeCreateIcons();
+            }
+
+            function collectRegrasFromEditor() {
+                const editor = document.getElementById('admin-regras-editor');
+                const result = [];
+                if (!editor) return result;
+                editor.querySelectorAll(':scope > [data-row]').forEach(rowEl => {
+                    result.push({
+                        item: (rowEl.querySelector('.rg-item').value || '').trim(),
+                        ref: rowEl.querySelector('.rg-ref').value,
+                        type: rowEl.querySelector('.rg-type').value.split(',').map(s => s.trim()).filter(Boolean)
+                    });
+                });
+                return result;
+            }
+
+            // ---- Aba: Juntas ----
+            function renderJuntasTab() {
+                const container = document.getElementById('admin-tab-content');
+                container.innerHTML = `
+                    <div class="admin-section-head">
+                        <h3>Juntas Comerciais</h3>
+                        <p>Edite o estado, a sigla e o link de consulta de cada junta.</p>
+                    </div>
+                    ${adminSearchHtml('Buscar estado ou link...')}
+                    <div id="admin-juntas-editor" class="space-y-2"></div>
+                    <div class="mt-6">
+                        <button id="admin-add-junta" class="p-3 secondary-btn w-full">+ Estado</button>
+                    </div>`;
+                renderJuntasEditor((appConfig && appConfig.juntas) || []);
+
+                document.getElementById('admin-add-junta').addEventListener('click', () => {
+                    const model = collectJuntasFromEditor();
+                    model.push({ estado: '', sigla: '', link: '' });
+                    applyJuntasStructure(model);
+                });
+                const editor = document.getElementById('admin-juntas-editor');
+                editor.addEventListener('click', (e) => {
+                    const del = e.target.closest('.ju-del');
+                    if (!del) return;
+                    const model = collectJuntasFromEditor();
+                    model.splice(Number(del.closest('[data-row]').dataset.row), 1);
+                    applyJuntasStructure(model);
+                });
+                editor.addEventListener('input', debounce(() => {
+                    saveJuntas(collectJuntasFromEditor());
+                }, 700));
+                setupAdminSearch('#admin-juntas-editor', '[data-row]');
+                safeCreateIcons();
+            }
+
+            function applyJuntasStructure(model) {
+                renderJuntasEditor(model);
+                saveJuntas(model);
+            }
+
+            function saveJuntas(model) {
+                appConfig.juntas = model;
+                persistAndApply();
+                showAutosaveStatus('admin-autosave-status');
+            }
+
+            function renderJuntasEditor(model) {
+                const editor = document.getElementById('admin-juntas-editor');
+                if (!editor) return;
+                if (!model || model.length === 0) {
+                    editor.innerHTML = `<p class="text-center py-8 text-[var(--text-secondary)]">Nenhum estado. Use "+ Estado" para começar.</p>`;
+                    return;
+                }
+                let html = '';
+                model.forEach((row, ri) => {
+                    html += `
+                        <div class="flex flex-col sm:flex-row gap-2 items-start" data-row="${ri}">
+                            <input class="ju-estado p-2 form-input sm:w-48" value="${escapeHtml(row.estado || '')}" placeholder="Estado">
+                            <input class="ju-sigla p-2 form-input sm:w-20" value="${escapeHtml(row.sigla || '')}" placeholder="UF">
+                            <input class="ju-link p-2 form-input flex-grow" value="${escapeHtml(row.link || '')}" placeholder="https://...">
+                            <button type="button" class="ju-del p-2 secondary-btn self-start" title="Remover estado">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>`;
+                });
+                editor.innerHTML = html;
+                applyAdminSearch('#admin-juntas-editor', '[data-row]');
+                safeCreateIcons();
+            }
+
+            function collectJuntasFromEditor() {
+                const editor = document.getElementById('admin-juntas-editor');
+                const result = [];
+                if (!editor) return result;
+                editor.querySelectorAll(':scope > [data-row]').forEach(rowEl => {
+                    result.push({
+                        estado: (rowEl.querySelector('.ju-estado').value || '').trim(),
+                        sigla: (rowEl.querySelector('.ju-sigla').value || '').trim(),
+                        link: rowEl.querySelector('.ju-link').value
+                    });
+                });
+                return result;
+            }
+
+            // ---- Aba: Aparência ----
+            function renderAparenciaTab() {
+                const container = document.getElementById('admin-tab-content');
+                const accent = siteConfig.accentColor || '#0ea5e9';
+                container.innerHTML = `
+                    <div class="space-y-5">
+                        <div class="admin-section-head">
+                            <h3>Aparência</h3>
+                            <p>Nome do site, cor de destaque e tema padrão.</p>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-medium text-[var(--text-secondary)]">Nome do site (cabeçalho)</label>
+                            <input id="cfg-site-name" class="w-full p-3 form-input" value="${escapeHtml(siteConfig.siteName || '')}">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-medium text-[var(--text-secondary)]">Cor de destaque (accent)</label>
+                            <div class="flex gap-3 items-center">
+                                <input type="color" id="cfg-accent-color" class="w-14 h-14 rounded-lg form-input p-1" value="${escapeHtml(accent)}">
+                                <input id="cfg-accent-hex" class="flex-grow p-3 form-input" value="${escapeHtml(accent)}">
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-medium text-[var(--text-secondary)]">Tema padrão (primeira visita)</label>
+                            <select id="cfg-default-theme" class="w-full p-3 form-input">
+                                <option value="light" ${siteConfig.defaultTheme !== 'dark' ? 'selected' : ''}>Claro</option>
+                                <option value="dark" ${siteConfig.defaultTheme === 'dark' ? 'selected' : ''}>Escuro</option>
+                            </select>
+                        </div>
+                    </div>`;
+
+                const colorInput = document.getElementById('cfg-accent-color');
+                const hexInput = document.getElementById('cfg-accent-hex');
+                const siteNameInput = document.getElementById('cfg-site-name');
+                const themeSelect = document.getElementById('cfg-default-theme');
+
+                const saveAppearance = debounce(() => {
+                    appConfig.site = {
+                        siteName: siteNameInput.value.trim() || 'ApoioBPO',
+                        accentColor: hexInput.value.trim() || '#0ea5e9',
+                        defaultTheme: themeSelect.value
+                    };
+                    persistAndApply();
+                    showAutosaveStatus('admin-autosave-status');
+                }, 500);
+
+                colorInput.addEventListener('input', () => { hexInput.value = colorInput.value; saveAppearance(); });
+                hexInput.addEventListener('input', () => {
+                    if (/^#[0-9a-fA-F]{6}$/.test(hexInput.value.trim())) colorInput.value = hexInput.value.trim();
+                    saveAppearance();
+                });
+                siteNameInput.addEventListener('input', saveAppearance);
+                themeSelect.addEventListener('change', saveAppearance);
+            }
+
+            // ---- Aba: Backup / Repositório ----
+            function renderBackupTab() {
+                const container = document.getElementById('admin-tab-content');
+                const remoteUrl = (typeof REMOTE_CONFIG_URL === 'string' && REMOTE_CONFIG_URL.trim()) ? REMOTE_CONFIG_URL : '';
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        <div class="admin-section-head">
+                            <h3>Backup / Repositório</h3>
+                            <p>Exporte, importe ou restaure a configuração do site.</p>
+                        </div>
+                        <div class="content-card p-4">
+                            <h3 class="font-bold mb-2">Exportar</h3>
+                            <p class="text-sm text-[var(--text-secondary)] mb-3">
+                                Baixe o JSON com todos os dados e configurações atuais. Commite este arquivo no repositório do GitHub.
+                            </p>
+                            <button id="cfg-export" class="p-3 primary-btn w-full">Baixar app-config.json</button>
+                        </div>
+                        <div class="content-card p-4">
+                            <h3 class="font-bold mb-2">Importar</h3>
+                            <p class="text-sm text-[var(--text-secondary)] mb-3">
+                                Selecione um JSON exportado anteriormente para aplicar neste navegador.
+                            </p>
+                            <input type="file" id="cfg-import" accept="application/json,.json" class="w-full p-2 form-input">
+                        </div>
+                        <div class="content-card p-4">
+                            <h3 class="font-bold mb-2">Repositório remoto</h3>
+                            <p class="text-sm text-[var(--text-secondary)] mb-2">
+                                O site busca o conteúdo nesta URL (definida em <code>data/config.js</code>):
+                            </p>
+                            <code class="block p-2 rounded-lg bg-[var(--bg-color)] text-xs break-all">${remoteUrl ? escapeHtml(remoteUrl) : 'Não configurada (usando dados locais)'}</code>
+                        </div>
+                        <div class="content-card p-4 border border-red-500/40">
+                            <h3 class="font-bold mb-2 text-red-500">Restaurar padrão</h3>
+                            <p class="text-sm text-[var(--text-secondary)] mb-3">
+                                Remove os ajustes salvos neste navegador e volta aos valores dos arquivos originais.
+                            </p>
+                            <button id="cfg-reset" class="p-3 secondary-btn w-full">Restaurar padrão</button>
+                        </div>
+                    </div>`;
+
+                document.getElementById('cfg-export').addEventListener('click', exportAppConfig);
+                document.getElementById('cfg-import').addEventListener('change', (e) => {
+                    if (e.target.files && e.target.files[0]) importAppConfigFile(e.target.files[0]);
+                });
+                document.getElementById('cfg-reset').addEventListener('click', () => {
+                    if (confirm('Restaurar os valores padrão e descartar os ajustes locais?')) {
+                        resetAppConfig();
+                        renderAdmin();
+                    }
+                });
+            }
+
+            function debounce(fn, wait) {
+                let timer;
+                return function () {
+                    const args = arguments;
+                    clearTimeout(timer);
+                    timer = setTimeout(() => fn.apply(this, args), wait);
+                };
+            }
+
+            function showAutosaveStatus(elementId) {
+                const header = document.getElementById('admin-header-status');
+                const el = header || (elementId ? document.getElementById(elementId) : null);
+                if (!el) return;
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                el.textContent = `Salvo automaticamente às ${hh}:${mm}`;
+            }
+
+            // Filtro de busca reutilizável por aba do painel.
+            function applyAdminSearch(scopeSelector, itemSelector) {
+                const input = document.getElementById('admin-search');
+                const scope = document.querySelector(scopeSelector);
+                if (!input || !scope) return;
+                const q = input.value.trim().toLowerCase();
+                scope.querySelectorAll(itemSelector).forEach(el => {
+                    el.classList.toggle('hidden', !!q && !el.textContent.toLowerCase().includes(q));
+                });
+            }
+
+            function setupAdminSearch(scopeSelector, itemSelector) {
+                const input = document.getElementById('admin-search');
+                if (!input) return;
+                input.addEventListener('input', () => applyAdminSearch(scopeSelector, itemSelector));
+                applyAdminSearch(scopeSelector, itemSelector);
+            }
+
+            function adminSearchHtml(placeholder) {
+                return `<input id="admin-search" class="admin-search p-2 form-input w-full" placeholder="${escapeHtml(placeholder)}">`;
             }
 
             // --- CONFIGURAÇÃO DE EVENT LISTENERS GERAIS ---
