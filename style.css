@@ -293,3 +293,32 @@ html.dark .checklist-list-item:has(.checklist-item-checkbox:checked) { backgroun
     margin-top: 0.15rem;
 }
 .admin-search { margin-bottom: 1rem; }
+
+.admin-toast-container {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+}
+.admin-toast {
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    background: var(--card-bg-color);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.admin-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}

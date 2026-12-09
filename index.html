@@ -4254,12 +4254,12 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
             let siteConfig = Object.assign({}, (typeof DEFAULT_SITE_CONFIG !== 'undefined' ? DEFAULT_SITE_CONFIG : {}));
             let adminActiveTab = 'devolucoes';
 
-            // Publicação automática no repositório (função serverless da Vercel em /api/save-config).
+            // Publicação no repositório (função serverless da Vercel em /api/save-config).
+            // A publicação acontece quando o painel é fechado.
             const ADMIN_HASH_KEY = 'apoioBpoAdminHash';
             const PUBLISH_ENDPOINT = '/api/save-config';
-            const PUBLISH_DELAY = 4000;
             let adminPasswordHash = sessionStorage.getItem(ADMIN_HASH_KEY) || null;
-            let publishTimer = null;
+            let publishDirty = false;
 
             function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
@@ -4401,10 +4401,10 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 saveAppConfig();
                 applyAppConfig(appConfig);
                 refreshCurrentModule();
-                schedulePublish();
+                publishDirty = true;
             }
 
-            // ---- Publicação automática no repositório (GitHub via função serverless da Vercel) ----
+            // ---- Publicação no repositório (GitHub via função serverless da Vercel) ----
             function nowHHMM() {
                 const n = new Date();
                 return String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
@@ -4416,34 +4416,54 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 if (el) el.textContent = text;
             }
 
-            function schedulePublish() {
-                if (!adminPasswordHash || !isAdmin) return;
-                clearTimeout(publishTimer);
-                publishTimer = setTimeout(publishConfigNow, PUBLISH_DELAY);
+            function showToast(message) {
+                let container = document.getElementById('admin-toast-container');
+                if (!container) {
+                    container = document.createElement('div');
+                    container.id = 'admin-toast-container';
+                    container.className = 'admin-toast-container';
+                    document.body.appendChild(container);
+                }
+                const el = document.createElement('div');
+                el.className = 'admin-toast';
+                el.textContent = message;
+                container.appendChild(el);
+                requestAnimationFrame(() => el.classList.add('show'));
+                setTimeout(() => {
+                    el.classList.remove('show');
+                    setTimeout(() => el.remove(), 250);
+                }, 4000);
+            }
+
+            // Publica ao fechar o painel, se houver alterações pendentes.
+            function flushPublish() {
+                if (!publishDirty || !adminPasswordHash) return;
+                publishDirty = false;
+                publishConfigNow();
             }
 
             async function publishConfigNow() {
-                if (!adminPasswordHash || !appConfig) return;
+                const hash = adminPasswordHash;
+                const cfg = appConfig;
+                if (!hash || !cfg) return;
                 setAdminStatus('Publicando…');
                 try {
                     const res = await fetch(PUBLISH_ENDPOINT, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ passwordHash: adminPasswordHash, config: appConfig })
+                        body: JSON.stringify({ passwordHash: hash, config: cfg })
                     });
                     const data = await res.json().catch(() => ({}));
                     if (!res.ok || !data.ok) throw new Error(data.error || ('status ' + res.status));
                     const short = (data.commit || '').slice(0, 7);
-                    setAdminStatus(`Publicado para todos${short ? ' · ' + short : ''} às ${nowHHMM()}`);
+                    const msg = `Publicado para todos${short ? ' · ' + short : ''} às ${nowHHMM()}`;
+                    setAdminStatus(msg);
+                    showToast(msg);
                 } catch (e) {
                     setAdminStatus('Salvo localmente (publicação indisponível)');
-                    console.warn('Publicação automática indisponível:', e);
+                    showToast('Salvo localmente (publicação indisponível)');
+                    console.warn('Publicação indisponível:', e);
                 }
-            }
-
-            function cancelPendingPublish() {
-                clearTimeout(publishTimer);
-                publishTimer = null;
             }
 
             function syncAdminButton() {
@@ -4475,6 +4495,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
             function closeAdminModal() {
                 const modal = document.getElementById('admin-modal');
                 if (modal) modal.classList.add('hidden');
+                flushPublish();
             }
 
             function renderAdmin() {
@@ -4540,9 +4561,9 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
             }
 
             function adminLogout() {
+                flushPublish();
                 isAdmin = false;
                 adminPasswordHash = null;
-                cancelPendingPublish();
                 sessionStorage.removeItem(ADMIN_SESSION_KEY);
                 sessionStorage.removeItem(ADMIN_HASH_KEY);
                 syncAdminButton();
