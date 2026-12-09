@@ -6,10 +6,10 @@
 // exportados em JSON para o repositório de conteúdo no GitHub.
 // ==========================================================================
 
-// URL do JSON de conteúdo no novo repositório do GitHub (padrão GitHub-as-a-CMS).
-// Ex.: "https://raw.githubusercontent.com/SEU_USUARIO/ApoioBPO-Data/main/app-config.json"
+// URL do JSON de conteúdo no repositório do GitHub (padrão GitHub-as-a-CMS).
+// Ao preencher, o site passa a ler o conteúdo deste arquivo (sobrepõe os padrões).
 // Deixe vazio ("") para usar apenas os valores padrão locais.
-const REMOTE_CONFIG_URL = "";
+const REMOTE_CONFIG_URL = "https://raw.githubusercontent.com/Edblas/ApoioBPO/main/app-config.json";
 
 // Configurações visuais padrão (editáveis pelo modo admin)
 const DEFAULT_SITE_CONFIG = {

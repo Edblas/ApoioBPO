@@ -1,0 +1,724 @@
+{
+  "version": 1,
+  "site": {
+    "siteName": "ApoioBPO",
+    "accentColor": "#0ea5e9",
+    "defaultTheme": "light"
+  },
+  "content": {},
+  "pareceres": {
+    "Pareceres Gerais": {
+      "APROVAÇÃO SEM VALIDAÇÃO": "Não havia documentos na aba 'novo'. Aprovado conforme documentos vigentes.",
+      "ERRO": "(Colar o erro apresentado no Sisbr).",
+      "CHAVES INCORRETAS": "Solicitamos ajuste ... (preencher conforme o fluxo).",
+      "FALTA DE DOCUMENTO COMPROBATÓRIO": "Solicitamos o envio de .....(modificar conforme o fluxo).",
+      "PRAZO DE VALIDADE": "O documento anexado está fora do prazo de validade. Solicitamos que seja enviado um documento atualizado.",
+      "DOCUMENTO INVÁLIDO": "O documento anexado se refere a uma... (preencher conforme o fluxo) Solicitamos o ajuste da documentação anexada.",
+      "ASSINATURA DIGITAL VALIDADA": "Foi anexado a validação da assinatura.",
+      "DESCRIÇÃO DIVERGENTE": "Solicitamos o ajuste na descrição informada no fluxo, pois não condiz com os comprovantes.",
+      "ASSINATURAS": "Solicitamos o ajuste das assinaturas pois .....(modificar conforme o fluxo).",
+      "VÍNCULO NÃO ENCONTRADO": "Não foi possível encontrar vínculo entre o associado e o terceiro informado no comprovante em anexo. Solicitamos que seja anexado um comprovante em nome do associado ou a comprovação do vínculo."
+    },
+    "Fluxos de Fontes de Renda": {
+      "Pareceres de Renda - Pessoa Jurídica": {
+        "CONSULTA DE OPÇÃO PELO SIMPLES": "Solicitamos que seja anexada a consulta de opção pelo Simples Nacional, em sua devida chave.",
+        "CAMPO DE OPTANTE DO SIMPLES": "Solicitamos que seja ajustada a opção pelo simples para 'sim' ou 'não'. (seguir conforme o fluxo)",
+        "TIPO DE RENDA": "Solicitamos a correção do tipo de renda para... (preencher conforme o fluxo).",
+        "COMPROVANTE DO SIMPLES NACIONAL": "Solicitamos que seja anexado o recibo de entrega na apuração do PGDAS-D, juntamente com o referido documento.",
+        "CÁLCULO DO SIMPLES": "Solicitamos a correção da renda mensal para R$ xxx RBT12/12 ou R$ xxx RBT12 + RPA - xx/2024 dividido por 12. (preencher conforme o fluxo)",
+        "FALTA DE CONSULTA DO CRC": "Solicitamos que seja anexada .... (preencher conforme o fluxo)."
+      },
+      "Pareceres de Renda - Pessoa Física": {
+        "TIPO DE RENDA": "Solicitamos a correção do tipo de renda para... (preencher conforme o fluxo).",
+        "FALTA DE INFORMAÇÃO COMPROBATÓRIA": "Solicitamos a informação ... (preencher conforme o fluxo).",
+        "RENDA INVÁLIDA": "Solicitamos ajuste ... (preencher conforme o fluxo). (Motivos: Valor incorreto/Fontes divergentes/Não recorrente/Terceiro/Fonte pagadora IRPF/CNPJ Baixado/Pró-labore acima do limite)"
+      },
+      "Pareceres de Renda Agropecuária": {
+        "TIPO DE RENDA": "Solicitamos a correção do tipo de renda para ...(preencher conforme o fluxo)",
+        "RENDA INVÁLIDA": "Solicitamos ajuste ... (preencher conforme o fluxo). (Motivos: Não rural/Divisão incorreta/Efetiva somada com previsão)"
+      }
+    },
+    "Fluxos de Pessoa": {
+      "Pareceres de Pessoa Jurídica": {
+        "DATA DE CONSTITUIÇÃO": "Solicitamos a correção da data de constituição para..., conforme consta no documento anexado.",
+        "NÚMERO DE REGISTRO NO ÓRGÃO COMPETENTE": "Solicitamos a correção do número de registro no órgão competente para..., conforme consta no documento anexado.",
+        "NÚMERO DA ÚLTIMA ALTERAÇÃO DO CONTRATO SOCIAL": "Solicitamos a correção do número da última alteração do contrato social para..., conforme consta no documento anexado.",
+        "DATA DA ÚLTIMA ALTERAÇÃO DO CONTRATO SOCIAL": "Solicitamos a correção da data da última alteração do contrato social para..., conforme consta no documento anexado.",
+        "NÚMERO DE REGISTRO DE REPRESENTAÇÃO": "Solicitamos a correção do número de registro de representação para..., conforme consta no documento anexado.",
+        "OPÇÃO MEI": "Solicitamos a correção da Opção mei para..., conforme consta no documento anexado.",
+        "NÚMERO DO CONTRATO SOCIAL": "Solicitamos a correção do número do contrato social para..., conforme consta no documento anexado.",
+        "CAPITAL SOCIAL": "Solicitamos a correção do capital social para..., conforme consta no documento anexado.",
+        "INSCRIÇÃO ESTADUAL": "Solicitamos a correção do número da Inscrição Estadual para..., conforme consta no documento anexado.",
+        "INSCRIÇÃO MUNICIPAL": "Solicitamos a correção do número da Inscrição Municipal para..., conforme consta no documento anexado.",
+        "FICHA CADASTRAL": "Solicitamos ajustes no documento da ficha cadastral pois ... (preencher conforme o fluxo)."
+      },
+      "Pareceres de Pessoa Física": {
+        "TIPO DE DOCUMENTO": "Solicitamos a correção do tipo do documento para... (preencher conforme o fluxo)",
+        "ÓRGÃO EXPEDIDOR": "Solicitamos a correção do órgão expedidor para... (preencher conforme o fluxo)",
+        "UF DO ÓRGÃO EXPEDIDOR": "Solicitamos a correção da UF do órgão expedidor para... (preencher conforme o fluxo)",
+        "NATURALIDADE": "Solicitamos a correção da naturalidade para..., conforme documento anexado.",
+        "NÚMERO DO DOCUMENTO": "Solicitamos a correção do número do documento para... (preencher conforme o fluxo)",
+        "DATA DE EMISSÃO": "Solicitamos a correção da data de emissão para... (preencher conforme o fluxo)",
+        "FICHA CADASTRAL": "Solicitamos ajustes no documento da ficha cadastral pois ... (preencher conforme o fluxo).",
+        "FICHA PEP": "Solicitamos ajustes no documento da ficha cadastral pois ... (preencher conforme o fluxo).",
+        "ESTADO CIVIL": "Solicitamos que seja anexado documento para atualizar o ajuste do estado civil.",
+        "DOCUMENTAÇÃO": "Foram identificadas inconsistências no documento apresentado, o que impossibilita a conclusão da validação. Favor anexar documento válido.",
+        "DATA DE NASCIMENTO": "DATA DE NASCIMENTO ESTÁ INCORRETA, SEGUE PASSO A PASSO: Página inicial Atendimento à Cooperativa CAPES (Cadastro de Pessoas) Informações Cadastrais Alteração de Data de Nascimento, Estado Civil e Nome – CAPES."
+      }
+    },
+    "Fluxos de Endereço": {
+      "TIPO DE ENDEREÇO": "Solicitamos o ajuste do tipo de endereço para... (preencher conforme o fluxo).",
+      "LOGRADOURO": "Conforme o documento, solicitamos o ajuste do logradouro para... (preencher conforme o fluxo)",
+      "NÚMERO": "Conforme o documento, solicitamos o ajuste para ... (preencher conforme o fluxo)"
+    },
+    "Fluxos de Relacionamento": {
+      "Pareceres de Relacionamento - Pessoa Jurídica": {
+        "NÚMERO DE REGISTRO": "Solicitamos a correção do número de registro para..., conforme consta no documento anexado.",
+        "NÚMERO DO LIVRO": "Solicitamos que seja preenchido o número de registro no órgão competente para..., conforme consta no documento anexado.",
+        "PERCENTUAL DO CAPITAL SOCIAL": "Solicitamos a correção do percentual do capital social para..., conforme consta no documento anexado.",
+        "TIPO DE RELACIONAMENTO": "Solicitamos a correção do tipo de relacionamento para..., conforme consta no documento anexado.",
+        "DATA DE INÍCIO DE MANDATO": "Solicitamos a correção da data de início de mandato para..., conforme consta no documento anexado.",
+        "DATA DE FIM DE MANDATO": "Solicitamos a correção da data de fim de mandato para..., conforme consta no documento anexado."
+      },
+      "Pareceres de Relacionamento - Pessoa Física": {
+        "DATA DE INÍCIO DE MANDATO": "Solicitamos a correção da data de início de mandato para..., conforme consta no documento anexado.",
+        "DATA DE FIM DE MANDATO": "Solicitamos a correção da data de fim de mandato para..., conforme consta no documento anexado.",
+        "TIPO DE RELACIONAMENTO": "Solicitamos a correção do tipo de relacionamento para..., conforme consta no documento anexado."
+      }
+    },
+    "Fluxos de Bem": {
+      "Pareceres Gerais de Bem": {
+        "TIPO DO BEM": "Solicitamos a correção do tipo do bem para... (preencher conforme o fluxo)",
+        "EMPREENDIMENTO NÃO É VÁLIDO": "Empreendimentos só serão aceitos em fluxo de produtividade.",
+        "CADASTRO EM CONJUNTO": "Solicitamos que os bens sejam cadastrados separadamente.",
+        "PERCENTUAL DE PROPRIEDADE": "Solicitamos a correção do percentual de propriedade para....(modificar conforme o fluxo).",
+        "BEM EM PROCESSO DE AQUISIÇÃO": "Solicitamos a correção do campo 'processo de aquisição' para..., conforme documento anexado.",
+        "VALOR DO BEM": "Solicitamos a correção do valor do bem para..., conforme laudo de avaliação.",
+        "VALOR DE AVALIAÇÃO": "Solicitamos a correção do valor de avaliação para..., conforme laudo de avaliação.",
+        "DATA DE AVALIAÇÃO": "Solicitamos a correção da data de avaliação para..., conforme documento anexado.",
+        "BEM NÃO COMPROVADO COMO PATRIMÔNIO": "O bem não está comprovado como patrimônio do associado, Solicitamos que seja anexado comprovante de propriedade do bem."
+      },
+      "Pareceres de Bens Móveis": {
+        "NÚMERO DO CHASSI": "O número do chassi está divergente do documento, solicitamos a correção para...(preencher conforme o fluxo)",
+        "TIPO DO CHASSI": "O tipo do chassi está divergente do documento, solicitamos a correção para...(preencher conforme o fluxo)",
+        "RENAVAM": "O número do Renavam está divergente do documento, solicitamos a correção para...(preencher conforme o fluxo)",
+        "PLACA": "A placa está divergente do documento, solicitamos a correção para...(preencher conforme o fluxo)",
+        "UF": "A UF está divergente, ajustar para .... (preencher conforme o fluxo)",
+        "ANO DE FABRICAÇÃO": "O ano de fabricação está incorreto, solicitamos a correção para... (preencher conforme o fluxo)",
+        "ANO MODELO": "O ano modelo está incorreto, solicitamos a correção para... (preencher conforme o fluxo)",
+        "TIPO COR AUTOMÓVEL": "Solicitamos a correção do tipo cor para ....(preencher conforme o fluxo)"
+      },
+      "Pareceres de Bens Imóveis": {
+        "ÁREA DIVERGENTE": "Solicitamos a correção da área total para..., conforme documento anexado.",
+        "LOGRADOURO": "Conforme o documento, solicitamos o ajuste do logradouro para... (preencher conforme o fluxo)",
+        "NÚMERO": "Conforme o documento, solicitamos o ajuste para ... (preencher conforme o fluxo)",
+        "MUNICÍPIO": "Solicitamos a correção do município para ..., conforme documento anexado."
+      }
+    },
+    "Fluxos de Certidão": {
+      "Pareceres Gerais de Certidão": {
+        "DATA DE EMISSÃO": "Solicitamos a correção da data de emissão para...(modificar conforme o fluxo).",
+        "NÚMERO DA CERTIDÃO": "Solicitamos a correção do número da certidão para...(modificar conforme o fluxo).",
+        "TIPO DE CERTIDÃO": "Solicitamos a correção do tipo de certidão para ....(modificar conforme o fluxo)."
+      }
+    },
+    "Fluxos de Produtor": {
+      "Pareceres Gerais de Produtor": {
+        "CÓDIGO DE INSCRIÇÃO": "Solicitamos a correção do código de inscrição para ...(modificar conforme o fluxo).",
+        "CATEGORIA DO PRODUTOR": "Solicitamos a correção da categoria do produtor para...(modificar conforme o fluxo).",
+        "APROVAÇÃO RENDAS VIGENTES": "Aprovado conforme as rendas vigentes visto que as rendas pendentes ultrapassaram o prazo de 8h.",
+        "REPROVAÇÃO RENDAS VIGENTES": "De acordo com as rendas vigentes do cadastro o porte do produtor deve ser ajustado para xxxx visto que as rendas pendentes ultrapassaram o prazo de 8h."
+      }
+    },
+    "Fluxos da 300": {
+      "Pareceres Gerais da 0300": {
+        "NÚMERO": "O NÚMERO DO IMOVEL FALTANDO OU INCORRETO.",
+        "DATA DE EMISSÃO": "DATA DE EMISSÃO DIVERGE DO DOCUMENTO ANEXADO.",
+        "TIPO DE RENDA": "JÁ EXISTE UMA RENDA SIMILAR CADASTRADA.",
+        "DOCUMENTO INVÁLIDO": "COMPROVANTE NÃO ACEITO SOLICITO O ENVIO DE UM NOVO COMPROVANTE.",
+        "PRAZO DE VALIDADE": "FORA DO PRAZO DOCUMENTO ANEXADO FORA DO PRAZO.",
+        "DOCUMENTO INCOMPLETO": "SOLICITO O ENVIO DO COMPROVANTE COMPLETO, SEM CORTES",
+        "CAPTURA DE TELA": "O DOCUMENTO ANEXADO É UM PRINT NÃO PODE SER ACEITO.",
+        "VÍNCULO NÃO ENCONTRADO": "O NOME DO ASSOCIADO DIVERGENTE DO COMPROVANTE E NENHUM VÍNCULO FAMILIAR FOI ENCONTRADO.",
+        "DOCUMENTO ILEGÍVEL": "DOCUMENTO ANEXADO ESTA ILEGÍVEL.",
+        "ÓRGÃO EXPEDIDOR": "O ÓRGÃO EMISSOR NO DOCUMENTO DIVERGE DO CADASTRO.",
+        "LOGRADOURO": "O ENDEREÇO INFORMADO DIVERGENTE: DO COMPROVANTE.",
+        "NÚMERO DO DOCUMENTO": "NÚMERO DO DOCUMENTO INCORRETO OU NÃO REGISTRADO CORRETAMENTE.",
+        "FICHA CADASTRAL": "O DOCUMENTO ANEXADO (FICHA CADASTRAL) NÃO É ACEITO.",
+        "TIPO DE DOCUMENTO": "O TIPO DE DOCUMENTO ANEXADO DIVERGE DO CADASTRO. ",
+        "RENDA MENSAL INVÁLIDA": "VALOR INFORMADO ESTÁ DIVERGENTE. GENTILEZA CORRIGIR PARA O VALOR BRUTO.",
+        "APROVAÇÃO SEM VALIDAÇÃO": "NÃO HAVIA DOCUMENTOS NA ABA 'NOVO'. APROVADO CONFORME DOCUMENTAÇÃO VIGENTE.",
+        "DOCUMENTAÇÃO": "Foram identificadas inconsistências no documento apresentado, o que impossibilita a conclusão da validação. Favor solicitar novo envio.",
+        "CHAVES INCORRETAS": "Documentos em chaves trocadas ou erradas se aplicam aqui.",
+        "FALTA DE DOCUMENTO COMPROBATÓRIO": "SOLICITO ANEXO DE UM COMPROVANTE DE RENDA.",
+        "ERRO": "Não foi possível consultar dados com os parametros informados"
+      }
+    }
+  },
+  "links": [
+    {
+      "category": "Insi",
+      "icon": "building-2",
+      "description": "Ferramentas corporativas e RH",
+      "items": [
+        {
+          "name": "InsiX (TeamCulture)",
+          "url": "https://beta.teamculture.com.br/engagement/survey/",
+          "icon": "bar-chart-3"
+        },
+        {
+          "name": "Sênior X",
+          "url": "https://platform.senior.com.br/senior-x/#/",
+          "icon": "briefcase"
+        },
+        {
+          "name": "Udemy Business",
+          "url": "https://meta.udemy.com/organization/home/",
+          "icon": "graduation-cap"
+        },
+        {
+          "name": "Outlook Web",
+          "url": "https://outlook.office365.com/mail/",
+          "icon": "mail"
+        },
+        {
+          "name": "Site da Meta",
+          "url": "https://meta.com.br/",
+          "icon": "globe"
+        },
+        {
+          "name": "Insi Hub (Vagas)",
+          "url": "https://meta.jobs.recrut.ai/vagas",
+          "icon": "user-plus"
+        }
+      ]
+    },
+    {
+      "category": "Regramento",
+      "icon": "album",
+      "description": "Links do regramento de cada segmento",
+      "items": [
+        {
+          "name": "Renda PF",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgChT0I6tbVrT6romTqABUCZAUifqxZoL4tRMXpCaU1HPDI?e=wNsJeo",
+          "icon": "Wallet"
+        },
+        {
+          "name": "Renda PJ",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgAkqU0L57UETIiaFQjsP6U3AT7XA76o4MezrA9fgkEt7ac?e=bvYreP",
+          "icon": "Briefcase"
+        },
+        {
+          "name": "Renda AGRO",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgAMviYoI5vSTaJx0jSdqMzHAWfz3LCKRJHL18TlZ99xygk?e=czYpUK",
+          "icon": "Sprout"
+        },
+        {
+          "name": "Relacionamento PF",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgAVvdvp-12nSbBTUJOQCjmkAS4u6e8FhEPAeEee_x7yuh4?e=QSM3ly",
+          "icon": "Contact2"
+        },
+        {
+          "name": "Relacionamento PJ",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgACT-IPrcqGRYKD1LKa5lEbAXNshtvdloR_LINLwMD2z3w?e=JEsDgG",
+          "icon": "Handshake"
+        },
+        {
+          "name": "Recursos Gerais",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgDED5ZvrU-mQ6LqbZYpkymhAXohsy3UpSigObIVQ7U4WAg?e=jK1oMH",
+          "icon": "Package"
+        },
+        {
+          "name": "Produtor",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgDTXbIoQSuZT6stbpJzjM6mAZ6Uaxp1xQ8mDA0UQCO1UUk?e=8vImCT",
+          "icon": "Wheat"
+        },
+        {
+          "name": "Produtividade",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgDMv_xCUsInTIG0v5IzHYOiAS4bLhCmwly1tvFSZW7AuRw?e=36qM9Y",
+          "icon": "Zap"
+        },
+        {
+          "name": "Pessoa PF",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgANWWVb1AY5So2tb2pN1u5qAS1rRYaRkgUTixdwbx-THOY?e=K1reoT",
+          "icon": "User"
+        },
+        {
+          "name": "Pessoa PJ",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgAjlqoGgY8fQ7bOV4jKOF4oActjJc-AETggHqOogsBKYy0?e=oN1VHr",
+          "icon": "Building2"
+        },
+        {
+          "name": "Imposto de Renda",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgBPKfiZz5psT421ICPnfcWjARRsuGKgvCdAhqI-IpUEkIM?e=qhtz4Q",
+          "icon": "Landmark"
+        },
+        {
+          "name": "Endereço",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgDpRR3GJSqFSoyIb3SXMt7jARnEuj8Z0xIHU2tByCY42lA?e=P8DDr9",
+          "icon": "Signpost"
+        },
+        {
+          "name": "Certidão",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgCZJXDmNvZaRJlgWSnJuJAMAWp0UlNgcel8nKfhkuhvjZA?e=iWzBqj",
+          "icon": "Scroll"
+        },
+        {
+          "name": "Bem Novo",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgCwJJoVlhqMT7k4-jys_QzIAW_B0_9zpNHZj3Lkw-h-EOo?e=AnuQSu",
+          "icon": "Home"
+        },
+        {
+          "name": "Tributação",
+          "url": "https://grupometa.sharepoint.com/sites/Sicoob-BPO/_layouts/15/Doc.aspx?sourcedoc={e60964ae-e338-4a4d-b1c0-3d40131ca345}&action=view&wd=target%28TRIBUTA%C3%87%C3%83O.one%7Cf0f5f848-dddc-4dc9-9c9e-eac5823f7d43%2FRegras%7Cbd6e377c-1281-4adf-a0b5-0b9e6d55df34%2F%29&wdorigin=NavigationUrl",
+          "icon": "Receipt"
+        }
+      ]
+    },
+    {
+      "category": "SICOOB / Operacional",
+      "icon": "landmark",
+      "description": "Links úteis para análise e validação",
+      "items": [
+        {
+          "name": "Consulta CNPJ (Receita)",
+          "url": "https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/Cnpjreva_Solicitacao.asp?",
+          "icon": "search-check"
+        },
+        {
+          "name": "Simples Nacional",
+          "url": "https://www8.receita.fazenda.gov.br/simplesnacional/aplicacoes.aspx?id=21",
+          "icon": "calculator"
+        },
+        {
+          "name": "Validar Assinaturas (ITI)",
+          "url": "https://validar.iti.gov.br/",
+          "icon": "pen-tool"
+        },
+        {
+          "name": "Validador de Conformidade",
+          "url": "https://pbad.labsec.ufsc.br/verifier-hom/",
+          "icon": "file-signature"
+        },
+        {
+          "name": "Portal NFe (Consulta)",
+          "url": "https://www.nfe.fazenda.gov.br/portal/consultaRecaptcha.aspx?tipoConsulta=resumo&tipoConteudo=7PhJ+gAVw2g=",
+          "icon": "file-text"
+        },
+        {
+          "name": "Regramento (SharePoint)",
+          "url": "https://grupometa.sharepoint.com/sites/Sicoob-BPO/Documentos%20Compartilhados/Forms/AllItems.aspx?id=%2Fsites%2FSicoob%2DBPO%2FDocumentos%20Compartilhados%2F01%2E%20Opera%C3%A7%C3%A3o%2F07%2E%20One%20Note&viewid=a3c98474%2D18b8%2D4bc7%2Db0f5%2D99c954f6c693&p=true&ct=1775498000138&or=Teams%2DHL",
+          "icon": "book-open"
+        }
+      ]
+    },
+    {
+      "category": "Suporte & Infraestrutura",
+      "icon": "headset",
+      "description": "Abertura de chamados, senhas e contatos",
+      "items": [
+        {
+          "name": "Central de Suporte (Telefones)",
+          "url": null,
+          "icon": "phone",
+          "customHtml": "\n                    <div class=\"mt-3 space-y-3 font-mono text-sm\">\n                        <div class=\"flex flex-col\">\n                            <span class=\"font-bold text-[var(--accent-color)] uppercase text-xs\">VIVO</span>\n                            <span>015 61 32178080</span>\n                        </div>\n                        <div class=\"flex flex-col\">\n                            <span class=\"font-bold text-[var(--accent-color)] uppercase text-xs\">CLARO</span>\n                            <span>021 61 32178080</span>\n                        </div>\n                        <div class=\"flex flex-col\">\n                            <span class=\"font-bold text-[var(--accent-color)] uppercase text-xs\">TIM</span>\n                            <span>041 61 32178080</span>\n                        </div>\n                    </div>\n                "
+        },
+        {
+          "name": "Senha e VPN (Microsoft)",
+          "url": "https://passwordreset.microsoftonline.com/passwordreset#!/",
+          "icon": "key-round",
+          "description": "Resetar senha e desbloquear VPN"
+        },
+        {
+          "name": "Central de Serviços (Zoho)",
+          "url": "https://accounts.zoho.com/signin?servicename=SDPOnDemand&hide_title=true&hideyahoosignin=true&hidefbconnect=true&hide_secure=true&serviceurl=https%3A%2F%2Fcentrocooperativosicoob.sdpondemand.manageengine.com%2Fapp%2F868994518%2FHomePage.do&signupurl=https://sdpondemand.manageengine.com/AccountCreation.do&portal_id=868994518&org_logo=true&hide_signup=true",
+          "icon": "life-buoy",
+          "warning": "ATENÇÃO: Apenas liderança autorizada. Colaboradores sem acesso não conseguirão abrir o site. Se precisar, chame seu líder."
+        }
+      ]
+    }
+  ],
+  "regras": [
+    {
+      "item": "01",
+      "ref": "Bolsa de estudo e de pesquisa",
+      "type": [
+        "Outros",
+        "Bolsa de estudo",
+        "Bolsa do governo"
+      ]
+    },
+    {
+      "item": "01",
+      "ref": "13º salário",
+      "type": [
+        "Outros"
+      ]
+    },
+    {
+      "item": "02",
+      "ref": "Ganho de capital na alienação de bens",
+      "type": [
+        "Não é aceito"
+      ]
+    },
+    {
+      "item": "03",
+      "ref": "Capital das apólices de seguro",
+      "type": [
+        "Não é aceito"
+      ]
+    },
+    {
+      "item": "04",
+      "ref": "Indenizações por rescisão",
+      "type": [
+        "Não é aceito"
+      ]
+    },
+    {
+      "item": "05",
+      "ref": "ganho de capital na alienação de bens, direito ou conjunto de bens",
+      "type": [
+        "Não é aceito"
+      ]
+    },
+    {
+      "item": "06",
+      "ref": "Ganho de capital na alienação do único imóvel",
+      "type": [
+        "Não é aceito"
+      ]
+    },
+    {
+      "item": "06",
+      "ref": "Rendimentos de aplicações financeiras",
+      "type": [
+        "Outros",
+        "Aplicação"
+      ]
+    },
+    {
+      "item": "07",
+      "ref": "Ganho de capital na venda de imóveis residenciais",
+      "type": [
+        "Não é aceito"
+      ]
+    },
+    {
+      "item": "08",
+      "ref": "Ganho de capital na alienação de moeda estrangeira",
+      "type": [
+        "Não é aceito"
+      ]
+    },
+    {
+      "item": "09",
+      "ref": "Lucros e dividendos recebidos",
+      "type": [
+        "Outros",
+        "Pró-labore"
+      ]
+    },
+    {
+      "item": "10",
+      "ref": "Parcela isenta de proventos de aposentadoria",
+      "type": [
+        "Aposentadoria"
+      ]
+    },
+    {
+      "item": "10",
+      "ref": "Parcela isenta de proventos de aposentadoria (apenas 13º salário)",
+      "type": [
+        "Outros"
+      ]
+    },
+    {
+      "item": "10",
+      "ref": "Juros sobre capital próprio",
+      "type": [
+        "Outros"
+      ]
+    },
+    {
+      "item": "11",
+      "ref": "Participação nos lucros e dividendos",
+      "type": [
+        "Outros"
+      ]
+    },
+    {
+      "item": "11",
+      "ref": "Pensão, proventos de aposentadoria por moléstia grave",
+      "type": [
+        "Aposentadoria",
+        "Pensão alimentícia",
+        "Pensão"
+      ]
+    },
+    {
+      "item": "12",
+      "ref": "Rendimentos de caderneta de poupança (LCA, LCI)",
+      "type": [
+        "Outros",
+        "Aplicação"
+      ]
+    },
+    {
+      "item": "13",
+      "ref": "Outros",
+      "type": [
+        "Outros"
+      ]
+    },
+    {
+      "item": "13",
+      "ref": "Rendimento de sócio ou titular de microempresa",
+      "type": [
+        "Outros"
+      ]
+    },
+    {
+      "item": "14",
+      "ref": "Transferências patrimoniais - doações e heranças",
+      "type": [
+        "Não é aceito"
+      ]
+    },
+    {
+      "item": "15",
+      "ref": "Parcelas não tributáveis (atividade rural)",
+      "type": [
+        "Agropecuária"
+      ]
+    },
+    {
+      "item": "16",
+      "ref": "Imposto sobre a renda de anos anteriores",
+      "type": [
+        "Não é aceito"
+      ]
+    },
+    {
+      "item": "17",
+      "ref": "Rendimento assalariado em moeda estrangeira",
+      "type": [
+        "Salário",
+        "Outros"
+      ]
+    },
+    {
+      "item": "18",
+      "ref": "Incorporações de reserva ao capital",
+      "type": [
+        "Não é aceito"
+      ]
+    },
+    {
+      "item": "19",
+      "ref": "Transferências patrimoniais",
+      "type": [
+        "Não é aceito"
+      ]
+    },
+    {
+      "item": "20",
+      "ref": "Ganhos líquidos de operações no mercado à vista",
+      "type": [
+        "Outros",
+        "Aplicação"
+      ]
+    },
+    {
+      "item": "21",
+      "ref": "Ganhos com operações com ouro",
+      "type": [
+        "Outros",
+        "Aplicação"
+      ]
+    },
+    {
+      "item": "22",
+      "ref": "Recuperação de prejuízos em renda variável",
+      "type": [
+        "Não é aceito"
+      ]
+    },
+    {
+      "item": "23",
+      "ref": "Rendimento bruto, transporte de carga",
+      "type": [
+        "Outros",
+        "Prestação de serviço"
+      ]
+    },
+    {
+      "item": "24",
+      "ref": "Rendimento bruto, transporte de passageiros",
+      "type": [
+        "Outros",
+        "Prestação de serviço"
+      ]
+    },
+    {
+      "item": "25",
+      "ref": "Restituição do imposto de renda",
+      "type": [
+        "Outros"
+      ]
+    },
+    {
+      "item": "28",
+      "ref": "Pensão alimentícia",
+      "type": [
+        "Outros",
+        "Pensão alimentícia"
+      ]
+    },
+    {
+      "item": "99",
+      "ref": "Outros",
+      "type": [
+        "Outros"
+      ]
+    }
+  ],
+  "juntas": [
+    {
+      "estado": "Acre",
+      "sigla": "AC",
+      "link": "https://integrar.ac.gov.br/certidaoweb/pesquisaEmpresas.seam?tipoCertidao=inteiro_teor"
+    },
+    {
+      "estado": "Alagoas",
+      "sigla": "AL",
+      "link": "https://www.facilita.al.gov.br/certidao-online/inteiro-teor?tipo_evento=cs&evento[]=655"
+    },
+    {
+      "estado": "Amapá",
+      "sigla": "AP",
+      "link": "https://portalservicos.jucap.ap.gov.br/certidaoweb/pesquisaEmpresas.seam?tipoCertidao=inteiro_teor"
+    },
+    {
+      "estado": "Amazonas",
+      "sigla": "AM",
+      "link": "Sem contrato para verificação do link (envie para a liderança quando encontrar o contrato desse estado)"
+    },
+    {
+      "estado": "Bahia",
+      "sigla": "BA",
+      "link": "https://regin.juceb.ba.gov.br/RequerimentoUniversal/NovaCertidaoUnificadaAux.aspx"
+    },
+    {
+      "estado": "Ceará",
+      "sigla": "CE",
+      "link": "https://portalservicos.jucec.ce.gov.br/certidaoweb/pesquisaEmpresas.seam?tipoCertidao=inteiro_teor"
+    },
+    {
+      "estado": "Distrito Federal",
+      "sigla": "DF",
+      "link": "https://portalservicos.jucis.df.gov.br/certidaoweb/pesquisaEmpresas.seam?tipoCertidao=inteiro_teor"
+    },
+    {
+      "estado": "Espírito Santo",
+      "sigla": "ES",
+      "link": "https://www.simplifica.es.gov.br/s/consultar-empresa"
+    },
+    {
+      "estado": "Goiás",
+      "sigla": "GO",
+      "link": "https://www.portaldoempreendedorgoiano.go.gov.br/certidao-online/inteiro-teor?evento%5B0%5D=655&tipo_evento=cs"
+    },
+    {
+      "estado": "Maranhão",
+      "sigla": "MA",
+      "link": "Consulta paga / Site fora do ar "
+    },
+    {
+      "estado": "Mato Grosso",
+      "sigla": "MT",
+      "link": "https://portalservicos.jucemat.mt.gov.br/certidaoweb/pesquisaEmpresas.seam?tipoCertidao=inteiro_teor"
+    },
+    {
+      "estado": "Mato Grosso do Sul",
+      "sigla": "MS",
+      "link": "https://portalservicos.jucems.ms.gov.br/certidaoweb/pesquisaEmpresas.seam?tipoCertidao=inteiro_teor"
+    },
+    {
+      "estado": "Minas Gerais",
+      "sigla": "MG",
+      "link": "https://portalservicos.jucemg.mg.gov.br/certidaoweb/selecionarCertidao.seam"
+    },
+    {
+      "estado": "Pará",
+      "sigla": "PA",
+      "link": "https://regin.jucepa.pa.gov.br/requerimentoUniversal/NovaCertidaoUnificadaAux.aspx"
+    },
+    {
+      "estado": "Paraíba",
+      "sigla": "PB",
+      "link": "https://www.redesim.pb.gov.br/certidao-online/inteiro-teor?evento%5B0%5D=655&tipo_evento=cs"
+    },
+    {
+      "estado": "Paraná",
+      "sigla": "PR",
+      "link": "https://www.empresafacil.pr.gov.br/certidao-online/inteiro-teor?evento%5B0%5D=655&tipo_evento=cs"
+    },
+    {
+      "estado": "Pernambuco",
+      "sigla": "PE",
+      "link": "https://redesim.jucepe.pe.gov.br/requerimentouniversal/NovaCertidaoUnificadaAux.aspx"
+    },
+    {
+      "estado": "Piauí",
+      "sigla": "PI",
+      "link": "Sem contrato para verificação do link (envie para a liderança quando encontrar o contrato desse estado)"
+    },
+    {
+      "estado": "Rio de Janeiro",
+      "sigla": "RJ",
+      "link": "Consulta paga"
+    },
+    {
+      "estado": "Rio Grande do Norte",
+      "sigla": "RN",
+      "link": "https://www.redesim.rn.gov.br/certidao-online/inteiro-teor?evento%5B0%5D=655&tipo_evento=cs"
+    },
+    {
+      "estado": "Rio Grande do Sul",
+      "sigla": "RS",
+      "link": "https://portalservicos.jucisrs.rs.gov.br/certidaoweb/pesquisaEmpresas.seam?conversationId=46286"
+    },
+    {
+      "estado": "Rondônia",
+      "sigla": "RO",
+      "link": "https://www.empresafacil.ro.gov.br/certidao-online/inteiro-teor?tipo_evento=cs&evento%5B%5D=655"
+    },
+    {
+      "estado": "Roraima",
+      "sigla": "RR",
+      "link": "Sem contrato para verificação do link (envie para a liderança quando encontrar o contrato desse estado)"
+    },
+    {
+      "estado": "Santa Catarina",
+      "sigla": "SC",
+      "link": "https://regin.jucesc.sc.gov.br/requerimentoUniversal/NovaCertidaoUnificadaAux.aspx"
+    },
+    {
+      "estado": "São Paulo",
+      "sigla": "SP",
+      "link": "https://www.jucesponline.sp.gov.br/Pesquisa.aspx?IDProduto=2"
+    },
+    {
+      "estado": "Sergipe",
+      "sigla": "SE",
+      "link": "Sem contrato para verificação do link (envie para a liderança quando encontrar o contrato desse estado)"
+    },
+    {
+      "estado": "Tocantins",
+      "sigla": "TO",
+      "link": "https://www.simplifica.to.gov.br/certidao-online/inteiro-teor?tipo_evento=cs&evento%5B%5D=655"
+    }
+  ]
+}
