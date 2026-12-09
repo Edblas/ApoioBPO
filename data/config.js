@@ -9,7 +9,9 @@
 // URL do JSON de conteúdo no repositório do GitHub (padrão GitHub-as-a-CMS).
 // Ao preencher, o site passa a ler o conteúdo deste arquivo (sobrepõe os padrões).
 // Deixe vazio ("") para usar apenas os valores padrão locais.
-const REMOTE_CONFIG_URL = "https://raw.githubusercontent.com/Edblas/ApoioBPO/main/app-config.json";
+// Usamos o CDN jsDelivr (cache curto e purga automática em branches) para que as
+// publicações apareçam em segundos, em vez dos ~5 min de cache do raw.githubusercontent.
+const REMOTE_CONFIG_URL = "https://cdn.jsdelivr.net/gh/Edblas/ApoioBPO@main/app-config.json";
 
 // Configurações visuais padrão (editáveis pelo modo admin)
 const DEFAULT_SITE_CONFIG = {
