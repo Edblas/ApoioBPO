@@ -2,7 +2,7 @@
   "version": 1,
   "site": {
     "siteName": "ApoioBPO",
-    "accentColor": "#0ea5e9",
+    "accentColor": "#0d6ce7",
     "defaultTheme": "light"
   },
   "content": {},
@@ -182,8 +182,8 @@
           "icon": "mail"
         },
         {
-          "name": "Site da Meta",
-          "url": "https://meta.com.br/",
+          "name": "Site da Insi",
+          "url": "https://insi.com/br",
           "icon": "globe"
         },
         {
@@ -200,17 +200,17 @@
       "items": [
         {
           "name": "Renda PF",
-          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgChT0I6tbVrT6romTqABUCZAUifqxZoL4tRMXpCaU1HPDI?e=wNsJeo",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgChT0I6tbVrT6romTqABUCZAUifqxZoL4tRMXpCaU1HPDI?e=x4PNqg",
           "icon": "Wallet"
         },
         {
           "name": "Renda PJ",
-          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgAkqU0L57UETIiaFQjsP6U3AT7XA76o4MezrA9fgkEt7ac?e=bvYreP",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgAkqU0L57UETIiaFQjsP6U3AT7XA76o4MezrA9fgkEt7ac?e=VdX6Jq",
           "icon": "Briefcase"
         },
         {
           "name": "Renda AGRO",
-          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgAMviYoI5vSTaJx0jSdqMzHAWfz3LCKRJHL18TlZ99xygk?e=czYpUK",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgAMviYoI5vSTaJx0jSdqMzHAWfz3LCKRJHL18TlZ99xygk?e=Ut3Sdv",
           "icon": "Sprout"
         },
         {
@@ -220,58 +220,62 @@
         },
         {
           "name": "Relacionamento PJ",
-          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgACT-IPrcqGRYKD1LKa5lEbAXNshtvdloR_LINLwMD2z3w?e=JEsDgG",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgDjUIEJR6XOSZBpG7PUmOx3AadAC8EBxHaNLZ4FBKoHT1w?e=9NoMwA",
           "icon": "Handshake"
         },
         {
           "name": "Recursos Gerais",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgDED5ZvrU-mQ6LqbZYpkymhAXohsy3UpSigObIVQ7U4WAg?e=KNc7k8",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgDED5ZvrU-mQ6LqbZYpkymhAXohsy3UpSigObIVQ7U4WAg?e=B3G5iZ",
           "icon": "Package"
         },
         {
           "name": "Produtor",
-          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgDTXbIoQSuZT6stbpJzjM6mAZ6Uaxp1xQ8mDA0UQCO1UUk?e=8vImCT",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgDTXbIoQSuZT6stbpJzjM6mAZ6Uaxp1xQ8mDA0UQCO1UUk?e=a4yb6G",
           "icon": "Wheat"
         },
         {
           "name": "Produtividade",
-          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgDMv_xCUsInTIG0v5IzHYOiAS4bLhCmwly1tvFSZW7AuRw?e=36qM9Y",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgDMv_xCUsInTIG0v5IzHYOiAS4bLhCmwly1tvFSZW7AuRw?e=Kbr2w6",
           "icon": "Zap"
         },
         {
           "name": "Pessoa PF",
-          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgANWWVb1AY5So2tb2pN1u5qAS1rRYaRkgUTixdwbx-THOY?e=K1reoT",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgANWWVb1AY5So2tb2pN1u5qAS1rRYaRkgUTixdwbx-THOY?e=fDedZo",
           "icon": "User"
         },
         {
           "name": "Pessoa PJ",
-          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgAjlqoGgY8fQ7bOV4jKOF4oActjJc-AETggHqOogsBKYy0?e=oN1VHr",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgAjlqoGgY8fQ7bOV4jKOF4oActjJc-AETggHqOogsBKYy0?e=h2BmJH",
           "icon": "Building2"
         },
         {
           "name": "Imposto de Renda",
-          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgBPKfiZz5psT421ICPnfcWjARRsuGKgvCdAhqI-IpUEkIM?e=qhtz4Q",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgBPKfiZz5psT421ICPnfcWjARRsuGKgvCdAhqI-IpUEkIM?e=ZHPaFf",
           "icon": "Landmark"
         },
         {
           "name": "Endereço",
-          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgDpRR3GJSqFSoyIb3SXMt7jARnEuj8Z0xIHU2tByCY42lA?e=P8DDr9",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgDpRR3GJSqFSoyIb3SXMt7jARnEuj8Z0xIHU2tByCY42lA?e=iQNgpQ",
           "icon": "Signpost"
         },
         {
           "name": "Certidão",
-          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgCZJXDmNvZaRJlgWSnJuJAMAWp0UlNgcel8nKfhkuhvjZA?e=iWzBqj",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgCZJXDmNvZaRJlgWSnJuJAMAWp0UlNgcel8nKfhkuhvjZA?e=drV3F4",
           "icon": "Scroll"
         },
         {
           "name": "Bem Novo",
-          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgCwJJoVlhqMT7k4-jys_QzIAW_B0_9zpNHZj3Lkw-h-EOo?e=AnuQSu",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgCwJJoVlhqMT7k4-jys_QzIAW_B0_9zpNHZj3Lkw-h-EOo?e=vNDzCF",
           "icon": "Home"
         },
         {
           "name": "Tributação",
-          "url": "https://grupometa.sharepoint.com/sites/Sicoob-BPO/_layouts/15/Doc.aspx?sourcedoc={e60964ae-e338-4a4d-b1c0-3d40131ca345}&action=view&wd=target%28TRIBUTA%C3%87%C3%83O.one%7Cf0f5f848-dddc-4dc9-9c9e-eac5823f7d43%2FRegras%7Cbd6e377c-1281-4adf-a0b5-0b9e6d55df34%2F%29&wdorigin=NavigationUrl",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgCuZAnmOONNSrHAPUATHKNFAV8M4YA_wRCZMGW81ztIr80?e=8cxr8R",
           "icon": "Receipt"
+        },
+        {
+          "name": "Orientações Gerais",
+          "url": "https://insiglobal.sharepoint.com/:o:/r/sites/Sicoob-BPO/Documentos%20Compartilhados/01.%20Opera%C3%A7%C3%A3o/07.%20One%20Note/MANUAIS%20FLUXOS/ORIENTA%C3%87%C3%95ES%20GERAIS?d=w52e186951b9a4cbfbd382a703894f053&csf=1&web=1&e=SftLiP"
         }
       ]
     },
@@ -306,9 +310,8 @@
           "icon": "file-text"
         },
         {
-          "name": "Regramento (SharePoint)",
-          "url": "https://grupometa.sharepoint.com/sites/Sicoob-BPO/Documentos%20Compartilhados/Forms/AllItems.aspx?id=%2Fsites%2FSicoob%2DBPO%2FDocumentos%20Compartilhados%2F01%2E%20Opera%C3%A7%C3%A3o%2F07%2E%20One%20Note&viewid=a3c98474%2D18b8%2D4bc7%2Db0f5%2D99c954f6c693&p=true&ct=1775498000138&or=Teams%2DHL",
-          "icon": "book-open"
+          "name": "Consultar CRC",
+          "url": "https://www3.cfc.org.br/spw/ConsultaNacionalCFC/"
         }
       ]
     },
