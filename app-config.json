@@ -225,7 +225,7 @@
         },
         {
           "name": "Recursos Gerais",
-          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgDED5ZvrU-mQ6LqbZYpkymhAXohsy3UpSigObIVQ7U4WAg?e=jK1oMH",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgDED5ZvrU-mQ6LqbZYpkymhAXohsy3UpSigObIVQ7U4WAg?e=KNc7k8",
           "icon": "Package"
         },
         {
@@ -319,7 +319,7 @@
       "items": [
         {
           "name": "Central de Suporte (Telefones)",
-          "url": null,
+          "url": "",
           "icon": "phone",
           "customHtml": "\n                    <div class=\"mt-3 space-y-3 font-mono text-sm\">\n                        <div class=\"flex flex-col\">\n                            <span class=\"font-bold text-[var(--accent-color)] uppercase text-xs\">VIVO</span>\n                            <span>015 61 32178080</span>\n                        </div>\n                        <div class=\"flex flex-col\">\n                            <span class=\"font-bold text-[var(--accent-color)] uppercase text-xs\">CLARO</span>\n                            <span>021 61 32178080</span>\n                        </div>\n                        <div class=\"flex flex-col\">\n                            <span class=\"font-bold text-[var(--accent-color)] uppercase text-xs\">TIM</span>\n                            <span>041 61 32178080</span>\n                        </div>\n                    </div>\n                "
         },
