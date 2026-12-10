@@ -215,7 +215,7 @@
         },
         {
           "name": "Relacionamento PF",
-          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgAVvdvp-12nSbBTUJOQCjmkAS4u6e8FhEPAeEee_x7yuh4?e=QSM3ly",
+          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgAVvdvp-12nSbBTUJOQCjmkAS4u6e8FhEPAeEee_x7yuh4?e=8KMhhq",
           "icon": "Contact2"
         },
         {
@@ -312,6 +312,10 @@
         {
           "name": "Consultar CRC",
           "url": "https://www3.cfc.org.br/spw/ConsultaNacionalCFC/"
+        },
+        {
+          "name": "Central de devoluções",
+          "url": "https://site-devolucoes.vercel.app/"
         }
       ]
     },
