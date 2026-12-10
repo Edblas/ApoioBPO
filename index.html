@@ -528,6 +528,7 @@
             <div id="module-container" class="w-full p-6 md:p-8 main-module-card min-h-[60vh]">
                 <h1 id="module-title" class="text-3xl font-bold mb-8 text-center"></h1>
 
+                <div id="home-module" class="module-content hidden"></div>
                 <div id="faturamento-module" class="module-content hidden"></div>
                 <div id="renda-pf-module" class="module-content hidden"></div>
                 <div id="renda-agro-module" class="module-content hidden"></div>
@@ -543,6 +544,18 @@
         <!-- DOCK DE NAVEGAÇÃO -->
         <nav id="main-dock" class="fixed bottom-0 left-0 right-0 z-40 dock-bottom">
             <div id="dock-inner-container" class="bottom-dock-container">
+                <button class="dock-item" data-target="home-module" data-title="Início" data-content-key="dock.inicio.title" data-content-attr="data-title" data-content-group="Menu inferior">
+                    <div class="icon-bg" style="background: linear-gradient(135deg, #a1c4fd, #c2e9fb);">
+                        <i data-lucide="home" class="icon"></i>
+                    </div>
+                    <span class="label" data-content-key="dock.inicio.label" data-content-group="Menu inferior">Início</span>
+                </button>
+                <button class="dock-item" data-target="contador-module" data-title="Contador" data-content-key="dock.contador.title" data-content-attr="data-title" data-content-group="Menu inferior">
+                    <div class="icon-bg" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                        <i data-lucide="plus-circle" class="icon"></i>
+                    </div>
+                    <span class="label" data-content-key="dock.contador.label" data-content-group="Menu inferior">Contador</span>
+                </button>
                 <button class="dock-item" data-target="faturamento-module" data-title="Cálculo Renda PJ" data-content-key="dock.faturamento.title" data-content-attr="data-title" data-content-group="Menu inferior">
                     <div class="icon-bg" style="background: linear-gradient(135deg, #6dd5ed, #2193b0);">
                         <i data-lucide="building-2" class="icon"></i>
@@ -566,12 +579,6 @@
                         <i data-lucide="link" class="icon"></i>
                     </div>
                     <span class="label" data-content-key="dock.links.label" data-content-group="Menu inferior">Links</span>
-                </button>
-                <button class="dock-item" data-target="contador-module" data-title="Contador" data-content-key="dock.contador.title" data-content-attr="data-title" data-content-group="Menu inferior">
-                    <div class="icon-bg" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
-                        <i data-lucide="plus-circle" class="icon"></i>
-                    </div>
-                    <span class="label" data-content-key="dock.contador.label" data-content-group="Menu inferior">Contador</span>
                 </button>
                 <button class="dock-item" data-target="regras-module" data-title="Regras IRPF" data-content-key="dock.regras.title" data-content-attr="data-title" data-content-group="Menu inferior">
                     <div class="icon-bg" style="background: linear-gradient(135deg, #f6d365, #fda085);">
@@ -731,6 +738,12 @@
             const moduleTitle = document.getElementById('module-title');
             const modules = document.querySelectorAll('.module-content');
             const dockButtons = document.querySelectorAll('.dock-item');
+
+            // Hooks executados quando um módulo já carregado volta a ficar visível
+            const moduleOnShow = {
+                'home-module': () => { if (typeof window.__homeRefresh === 'function') window.__homeRefresh(); },
+                'contador-module': () => { if (typeof window.__contadorRefresh === 'function') window.__contadorRefresh(); }
+            };
 
             // --- FUNÇÕES AUXILIARES GLOBAIS ---
             const formatCurrency = (value) => (isNaN(value) || !isFinite(value)) ? "R$ 0,00" : value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -897,7 +910,11 @@
                 setupHistoryEditModal(); // Configura o novo modal de edição
                 setupAdmin();
                 loadAppConfig().then(() => {
-                    if (dockButtons.length > 0) {
+                    // Sempre abre na tela inicial (assistente)
+                    const homeBtn = document.querySelector('.dock-item[data-target="home-module"]');
+                    if (homeBtn) {
+                        requestAnimationFrame(() => homeBtn.click());
+                    } else if (dockButtons.length > 0) {
                         requestAnimationFrame(() => dockButtons[0].click());
                     } else {
                         refreshCurrentModule();
@@ -1066,6 +1083,9 @@
                 currentModuleId = targetModuleId;
                 moduleTitle.textContent = targetTitle;
 
+                // Sincroniza o destaque do dock (inclui a navegação vinda da tela inicial)
+                dockButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.target === targetModuleId));
+
                 // Hides all modules without clearing content (Persists State)
                 modules.forEach(module => {
                     module.classList.add('hidden');
@@ -1085,6 +1105,8 @@
                         void activeModule.offsetWidth; // Force reflow
                         activeModule.classList.add('animate-fade-in');
                         safeCreateIcons();
+                        const onShow = moduleOnShow[targetModuleId];
+                        if (onShow) onShow();
                     }
                 }
             }
@@ -1094,6 +1116,7 @@
                 const container = document.getElementById(moduleId);
                 if (!container) return;
                 const modules = {
+                    'home-module': initHomeModule,
                     'faturamento-module': initFaturamentoModule,
                     'renda-pf-module': initRendaPfModule,
                     'renda-agro-module': initRendaAgroModule,
@@ -1111,6 +1134,149 @@
             }
 
             // --- LÓGICA DE CADA MÓDULO ---
+
+            function initHomeModule(container) {
+                const homeModules = [
+                    { target: 'faturamento-module', title: 'Cálculo Renda PJ', label: 'Renda PJ', icon: 'building-2', bg: 'linear-gradient(135deg, #6dd5ed, #2193b0)' },
+                    { target: 'renda-pf-module', title: 'Cálculo Renda PF', label: 'Renda PF', icon: 'user', bg: 'linear-gradient(135deg, #ff9966, #ff5e62)' },
+                    { target: 'renda-agro-module', title: 'Cálculo Renda Agro', label: 'Renda Agro', icon: 'tractor', bg: 'linear-gradient(135deg, #76b852, #8dc26f)' },
+                    { target: 'links-module', title: 'Links Úteis', label: 'Links Úteis', icon: 'link', bg: 'linear-gradient(135deg, #89f7fe, #66a6ff)' },
+                    { target: 'contador-module', title: 'Contador', label: 'Contador', icon: 'plus-circle', bg: 'linear-gradient(135deg, #43e97b, #38f9d7)' },
+                    { target: 'regras-module', title: 'Regras IRPF', label: 'Regras IRPF', icon: 'book-marked', bg: 'linear-gradient(135deg, #f6d365, #fda085)' },
+                    { target: 'parecer-module', title: 'Pareceres', label: 'Pareceres', icon: 'message-square-quote', bg: 'linear-gradient(135deg, #a9c9ff, #ffbbec)' },
+                    { target: 'juntas-module', title: 'Juntas Comerciais', label: 'Juntas Comerciais', icon: 'globe', bg: 'linear-gradient(135deg, #d4fc79, #96e6a1)' },
+                    { target: 'verificador-module', title: 'Verificador de Assinaturas', label: 'Assinaturas', icon: 'file-signature', bg: 'linear-gradient(135deg, #a855f7, #3b82f6)' },
+                ];
+
+                const quickReplies = homeModules.map(item => `
+                    <button class="home-chip secondary-btn flex items-center gap-3 p-2 pr-4 rounded-2xl text-left" data-target="${item.target}" data-title="${item.title}">
+                        <span class="flex items-center justify-center flex-shrink-0" style="width:38px;height:38px;border-radius:12px;background:${item.bg};">
+                            <i data-lucide="${item.icon}" class="w-5 h-5" style="color:#fff;"></i>
+                        </span>
+                        <span class="text-sm font-semibold">${item.label}</span>
+                    </button>`).join('');
+
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-[minmax(280px,340px)_1fr] gap-4 items-start">
+                        <div class="content-card p-4">
+                            <div id="home-counter-tiles" class="flex flex-col gap-3"></div>
+                        </div>
+
+                        <div class="content-card overflow-hidden">
+                            <div class="flex items-center gap-3 p-4 border-b border-[var(--border-color)]">
+                                <span class="flex items-center justify-center flex-shrink-0" style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg, #0ea5e9, #38bdf8);">
+                                    <i data-lucide="sparkles" class="w-5 h-5" style="color:#fff;"></i>
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="font-semibold leading-tight">Assistente ApoioBPO</p>
+                                    <p class="text-xs" style="color:var(--text-secondary);">Selecione um módulo para começar</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-4 p-4">
+                                <div class="chat-bubble chat-bubble-assistant">
+                                    Olá! Sou o assistente do ApoioBPO. Escolha abaixo o que você precisa que eu abro para você.
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+                                    ${quickReplies}
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+
+                container.querySelectorAll('.home-chip').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        switchModule(btn.dataset.target, btn.dataset.title);
+                    });
+                });
+
+                const readCounterState = () => {
+                    try { return JSON.parse(localStorage.getItem(COUNTERS_STATE_KEY) || 'null') || []; }
+                    catch (e) { return []; }
+                };
+
+                // Garante que exista ao menos um contador (mesmo padrão do módulo Contador),
+                // para a home nunca abrir vazia no primeiro acesso.
+                function ensureDefaultCounter() {
+                    try {
+                        const saved = JSON.parse(localStorage.getItem(COUNTERS_STATE_KEY) || 'null');
+                        if (saved && saved.length > 0) return;
+                        localStorage.setItem(COUNTERS_STATE_KEY, JSON.stringify([
+                            { id: Date.now(), title: 'Contador Principal', isTimer: false, isStarred: true, value: 0 }
+                        ]));
+                    } catch (e) { /* ignora estado inválido */ }
+                }
+
+                function renderHomeCounters() {
+                    const tiles = container.querySelector('#home-counter-tiles');
+                    if (!tiles) return;
+                    ensureDefaultCounter();
+                    const state = readCounterState().filter(c => !c.isTimer);
+
+                    if (state.length === 0) {
+                        tiles.innerHTML = `<p class="text-center text-sm py-4" style="color:var(--text-secondary);">Nenhum contador criado ainda. Abra o módulo Contador para criar o primeiro.</p>`;
+                        return;
+                    }
+
+                    const dialTicks = Array.from({ length: 12 }, (_, i) => {
+                        const angle = (i * 30) * Math.PI / 180;
+                        const x1 = (50 + Math.sin(angle) * 39).toFixed(1), y1 = (50 - Math.cos(angle) * 39).toFixed(1);
+                        const x2 = (50 + Math.sin(angle) * 45).toFixed(1), y2 = (50 - Math.cos(angle) * 45).toFixed(1);
+                        const major = i % 3 === 0;
+                        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${major ? 'var(--accent-color)' : 'var(--text-secondary)'}" stroke-width="${major ? 1.6 : 0.9}" stroke-linecap="round" opacity="${major ? 0.9 : 0.45}" />`;
+                    }).join('');
+
+                    tiles.innerHTML = state.map(c => `
+                        <div class="rounded-2xl p-4 flex flex-col items-center gap-3" style="background:var(--card-bg-color);border:1px solid var(--border-color);">
+                            <div class="flex items-center justify-between w-full gap-2">
+                                <span class="text-sm font-semibold truncate" style="color:var(--text-primary);">${escapeHtml(c.title || 'Contador')}</span>
+                                ${c.isStarred ? `<i data-lucide="star" class="w-4 h-4 flex-shrink-0" style="color:var(--accent-color);fill:var(--accent-color);"></i>` : ''}
+                            </div>
+                            <div class="relative flex items-center justify-center" style="width:132px;height:132px;">
+                                <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full" aria-hidden="true">
+                                    <circle cx="50" cy="50" r="46" fill="none" stroke="var(--border-color)" stroke-width="1.5" />
+                                    ${dialTicks}
+                                </svg>
+                                <span class="clock-value text-4xl font-bold" style="color:var(--text-primary);">${c.value || 0}</span>
+                            </div>
+                            <div class="flex items-center gap-2 w-full">
+                                <button class="home-counter-btn secondary-btn flex-1 h-11 rounded-2xl text-2xl font-bold flex items-center justify-center" data-id="${c.id}" data-delta="-1">&minus;</button>
+                                <button class="home-counter-btn primary-btn flex-1 h-11 rounded-2xl text-2xl font-bold flex items-center justify-center" data-id="${c.id}" data-delta="1">+</button>
+                            </div>
+                        </div>`).join('');
+
+                    tiles.querySelectorAll('.home-counter-btn').forEach(btn => {
+                        btn.addEventListener('click', () => homeIncrement(btn.dataset.id, parseInt(btn.dataset.delta, 10)));
+                    });
+                    safeCreateIcons();
+                }
+
+                function homeIncrement(counterId, delta) {
+                    const state = readCounterState();
+                    const counter = state.find(c => String(c.id) === String(counterId));
+                    if (!counter || counter.isTimer) return;
+                    const previous = counter.value || 0;
+                    const next = Math.max(0, previous + delta);
+                    const applied = next - previous;
+                    if (applied === 0) return;
+
+                    counter.value = next;
+                    localStorage.setItem(COUNTERS_STATE_KEY, JSON.stringify(state));
+
+                    if (counter.isStarred) {
+                        try {
+                            const history = JSON.parse(localStorage.getItem(INCREMENT_HISTORY_KEY) || '[]');
+                            history.push({ timestamp: new Date().toISOString(), type: applied > 0 ? 'add' : 'subtract', count: Math.abs(applied) });
+                            localStorage.setItem(INCREMENT_HISTORY_KEY, JSON.stringify(history));
+                        } catch (e) { /* ignora histórico inválido */ }
+                    }
+
+                    renderHomeCounters();
+                }
+
+                window.__homeRefresh = renderHomeCounters;
+                renderHomeCounters();
+                safeCreateIcons();
+            }
 
             function initFaturamentoModule(container) {
                 container.innerHTML = `
@@ -4147,6 +4313,13 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
 
                     // 2. Update Calendar
                     if (updateCalendarView) updateCalendarView();
+                };
+
+                // Exposto para manter a tela inicial e a aba Contador sincronizadas
+                window.__contadorRefresh = () => {
+                    loadCountersState();
+                    updateCounterChart();
+                    if (typeof window.refreshDashboard === 'function') window.refreshDashboard();
                 };
             }
 

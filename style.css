@@ -322,3 +322,25 @@ html.dark .checklist-list-item:has(.checklist-item-checkbox:checked) { backgroun
     opacity: 1;
     transform: translateY(0);
 }
+
+/* ===================== TELA INICIAL (ASSISTENTE) ===================== */
+.chat-bubble {
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    max-width: 620px;
+}
+.chat-bubble-assistant {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-top-left-radius: 0.25rem;
+}
+
+/* Mostrador tipo relógio do contador da tela inicial */
+.clock-value {
+    font-variant-numeric: tabular-nums;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    letter-spacing: -0.03em;
+}
