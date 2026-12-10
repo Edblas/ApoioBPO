@@ -345,6 +345,15 @@
       ]
     }
   ],
+  "documentos": [
+    {
+      "nome": "Exemplo: Comprovante de residência",
+      "grupo": "Pessoa Física",
+      "aceito": "sim",
+      "obs": "Últimos 90 dias, em nome do associado. Substitua este item pelos documentos reais no painel admin.",
+      "link": "https://grupometa.sharepoint.com/sites/Sicoob-BPO/"
+    }
+  ],
   "regras": [
     {
       "item": "01",
