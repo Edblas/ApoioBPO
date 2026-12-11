@@ -399,14 +399,19 @@
       "grupo": "Renda PJ",
       "aceito": "sim",
       "obs": "Últimos 90 dias, em nome do associado. Substitua este item pelos documentos reais no painel admin.",
-      "link": "https://insiglobal.sharepoint.com/sites/Sicoob-BPO/_layouts/15/Doc.aspx?sourcedoc={0b4da924-b5e7-4c04-889a-1508ec3fa537}&action=view&wd=target%28RENDA%20PJ.one%7C12361420-7a37-41e0-950d-97ea5c687924%2FNotas%20fiscais%20%2B%20Regras%7C1f8454d3-6b4e-4327-8971-3cf5b2a68a5f%2F%29&wdorigin=NavigationUrl"
+      "links": [
+        {
+          "name": "Manual",
+          "url": "https://insiglobal.sharepoint.com/sites/Sicoob-BPO/_layouts/15/Doc.aspx?sourcedoc={0b4da924-b5e7-4c04-889a-1508ec3fa537}&action=view&wd=target%28RENDA%20PJ.one%7C12361420-7a37-41e0-950d-97ea5c687924%2FNotas%20fiscais%20%2B%20Regras%7C1f8454d3-6b4e-4327-8971-3cf5b2a68a5f%2F%29&wdorigin=NavigationUrl"
+        }
+      ]
     },
     {
       "nome": "Renda Ponderada",
       "grupo": "Renda PF",
       "aceito": "procedimento",
       "obs": "",
-      "link": ""
+      "links": []
     }
   ],
   "regras": [
