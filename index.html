@@ -136,32 +136,6 @@
             cursor: not-allowed;
         }
 
-        /* Estilo Liquid Glass para o Dock */
-        .bottom-dock-container {
-            background-color: rgba(255, 255, 255, 0.3);
-            /* Fundo claro semi-transparente */
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            /* Suporte para Safari */
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
-        }
-
-        html.dark .bottom-dock-container {
-            background-color: rgba(31, 41, 55, 0.3);
-            /* Fundo escuro semi-transparente (#1f2937 com alpha) */
-            border: 1px solid rgba(255, 255, 255, 0.15);
-        }
-
-        /* Ajuste para o item ativo para combinar com o novo estilo */
-        .dock-item.active {
-            background-color: rgba(255, 255, 255, 0.3);
-        }
-
-        html.dark .dock-item.active {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-
         /* Estilos para o visualizador de imagem e zoom */
         .cursor-zoom-in {
             cursor: zoom-in;
@@ -172,113 +146,6 @@
             will-change: transform;
             cursor: inherit;
             /* Herda o cursor do wrapper (grab/grabbing) */
-        }
-
-        /* NOVOS ESTILOS PARA O POSICIONAMENTO DO DOCK */
-        #main-dock,
-        #dock-inner-container {
-            top: auto;
-            bottom: auto;
-            z-index: 40;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        #main-content {
-            transition: padding-left 0.4s cubic-bezier(0.4, 0, 0.2, 1), margin-bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        /* DOCK INFERIOR (PADRÃO) */
-        #main-dock.dock-bottom {
-            bottom: 0 !important;
-            top: auto !important;
-            left: 0;
-            right: 0;
-            padding: 1rem;
-            display: flex;
-            justify-content: center;
-        }
-
-        #dock-inner-container.dock-bottom {
-            flex-direction: row;
-            gap: 0.5rem;
-            padding: 0.75rem;
-            border-radius: 1.5rem;
-        }
-
-        #main-content.dock-bottom {
-            padding-bottom: 140px;
-            /* Espaço para o dock inferior */
-        }
-
-        .dock-item .label {
-            display: inline;
-        }
-
-        /* DOCK LATERAL */
-        #main-dock.dock-side {
-            z-index: 100;
-            /* A propriedade 'left' será definida via JavaScript para posicionamento dinâmico */
-            top: 64px !important;
-            /* Altura do header */
-            bottom: 0;
-            width: auto;
-            display: flex;
-            align-items: center;
-            /* Centraliza o container interno na vertical */
-        }
-
-        #dock-inner-container.dock-side {
-            flex-direction: column;
-            width: fit-content;
-            height: fit-content;
-            gap: 0.75rem;
-            padding: 1rem;
-            /* Ajuste no padding para estética */
-            border-radius: 1.5rem;
-            /* Garante o formato retangular arredondado */
-        }
-
-        #main-content.dock-side {
-            padding-left: 140px;
-            padding-bottom: 20px;
-        }
-
-        #main-content.dock-bottom {
-            padding-bottom: 140px; 
-        }
-
-        /* Ajuste específico para o Card de Módulos */
-        .main-module-card {
-            position: relative;
-            z-index: 10; /* Mantém o conteúdo em uma camada abaixo do Dock */
-            margin-top: 1rem;
-        }
-
-        #dock-toggle-btn {
-            display: flex !important;
-            visibility: visible !important;
-            width: 44px !important;
-            height: 44px !important;
-            align-items: center;
-            justify-content: center;
-            margin-right: 4px;
-        }
-
-        header span.font-bold {
-            flex-shrink: 1;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-                
-        header .flex.items-center.gap-3 {
-            display: flex !important;
-            flex-wrap: nowrap !important;
-            min-width: fit-content;
-        }
-
-        #dock-inner-container.dock-side .label {
-            display: none;
         }
 
         /* CALENDAR STYLES */
@@ -483,51 +350,126 @@
         </div>
     </div>
 
-    <!-- BARRA SUPERIOR FIXA -->
-    <header
-        class="w-full bg-[var(--card-bg-color)] border-b border-[var(--border-color)] transition-colors duration-300 sticky top-0 z-30 h-[64px]">
-        <div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-            <div class="flex items-center gap-3">
-                <img src="./images/logo/logo_apoiobpo_solo_semfundo.png" alt="ApoioBPO Logo"
-                    class="w-8 h-8 sm:w-10 sm:h-10 ">
-                <span id="site-name" class="font-bold text-xl hidden sm:block">ApoioBPO</span>
+    <!-- SHELL: MENU LATERAL + ÁREA PRINCIPAL -->
+    <div class="app-shell">
+        <!-- MENU LATERAL -->
+        <aside id="app-sidebar" class="app-sidebar">
+            <div class="sidebar-brand">
+                <img src="./images/logo/logo_apoiobpo_solo_semfundo.png" alt="ApoioBPO Logo" class="sidebar-logo">
+                <div class="sidebar-brand-text">
+                    <span id="site-name" class="sidebar-brand-name">ApoioBPO</span>
+                    <span class="sidebar-brand-sub">Assistente de análise</span>
+                </div>
             </div>
-            <div class="flex items-center gap-3">
-                <!-- BOTÃO DO MODO ADMINISTRADOR -->
-                <button id="admin-btn" title="Modo Administrador"
-                    class="p-3 rounded-full secondary-btn flex flex-shrink-0">
+
+            <nav id="main-dock" class="sidebar-nav">
+                <button class="dock-item" data-target="home-module" data-title="Início" data-content-key="dock.inicio.title" data-content-attr="data-title" data-content-group="Menu inferior">
+                    <i data-lucide="home" class="icon"></i>
+                    <span class="label" data-content-key="dock.inicio.label" data-content-group="Menu inferior">Início</span>
+                </button>
+
+                <div id="sidebar-pins" class="hidden">
+                    <p class="nav-group-label">Fixados</p>
+                    <div id="sidebar-pins-list"></div>
+                </div>
+
+                <p class="nav-group-label">Análise</p>
+                <button class="dock-item" data-target="faturamento-module" data-title="Cálculo Renda PJ" data-content-key="dock.faturamento.title" data-content-attr="data-title" data-content-group="Menu inferior">
+                    <i data-lucide="building-2" class="icon"></i>
+                    <span class="label" data-content-key="dock.faturamento.label" data-content-group="Menu inferior">Renda PJ</span>
+                </button>
+                <button class="dock-item" data-target="renda-pf-module" data-title="Cálculo Renda PF" data-content-key="dock.rendaPf.title" data-content-attr="data-title" data-content-group="Menu inferior">
+                    <i data-lucide="user" class="icon"></i>
+                    <span class="label" data-content-key="dock.rendaPf.label" data-content-group="Menu inferior">Renda PF</span>
+                </button>
+                <button class="dock-item" data-target="renda-agro-module" data-title="Cálculo Renda Agro" data-content-key="dock.rendaAgro.title" data-content-attr="data-title" data-content-group="Menu inferior">
+                    <i data-lucide="tractor" class="icon"></i>
+                    <span class="label" data-content-key="dock.rendaAgro.label" data-content-group="Menu inferior">Renda Agro</span>
+                </button>
+
+                <p class="nav-group-label">Consultas</p>
+                <button class="dock-item" data-target="regras-module" data-title="Regras IRPF" data-content-key="dock.regras.title" data-content-attr="data-title" data-content-group="Menu inferior">
+                    <i data-lucide="book-marked" class="icon"></i>
+                    <span class="label" data-content-key="dock.regras.label" data-content-group="Menu inferior">Regras IRPF</span>
+                </button>
+                <button class="dock-item" data-target="links-module" data-title="Links Úteis" data-content-key="dock.links.title" data-content-attr="data-title" data-content-group="Menu inferior">
+                    <i data-lucide="link" class="icon"></i>
+                    <span class="label" data-content-key="dock.links.label" data-content-group="Menu inferior">Links Úteis</span>
+                </button>
+                <button class="dock-item" data-target="parecer-module" data-title="Pareceres" data-content-key="dock.parecer.title" data-content-attr="data-title" data-content-group="Menu inferior">
+                    <i data-lucide="message-square-quote" class="icon"></i>
+                    <span class="label" data-content-key="dock.parecer.label" data-content-group="Menu inferior">Pareceres</span>
+                </button>
+                <button class="dock-item" data-target="documentos-module" data-title="Documentos Aceitos" data-content-key="dock.documentos.title" data-content-attr="data-title" data-content-group="Menu inferior">
+                    <i data-lucide="file-check-2" class="icon"></i>
+                    <span class="label" data-content-key="dock.documentos.label" data-content-group="Menu inferior">Documentos</span>
+                </button>
+                <button class="dock-item" data-target="juntas-module" data-title="Juntas Comerciais" data-content-key="dock.juntas.title" data-content-attr="data-title" data-content-group="Menu inferior">
+                    <i data-lucide="globe" class="icon"></i>
+                    <span class="label" data-content-key="dock.juntas.label" data-content-group="Menu inferior">Juntas Comerciais</span>
+                </button>
+
+                <p class="nav-group-label">Sistema</p>
+                <button class="dock-item" data-target="contador-module" data-title="Contador" data-content-key="dock.contador.title" data-content-attr="data-title" data-content-group="Menu inferior">
+                    <i data-lucide="plus-circle" class="icon"></i>
+                    <span class="label" data-content-key="dock.contador.label" data-content-group="Menu inferior">Contador</span>
+                </button>
+                <button class="dock-item" data-target="verificador-module" data-title="Verificador de Assinaturas" data-content-key="dock.verificador.title" data-content-attr="data-title" data-content-group="Menu inferior">
+                    <i data-lucide="file-signature" class="icon"></i>
+                    <span class="label" data-content-key="dock.verificador.label" data-content-group="Menu inferior">Assinaturas</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-counter">
+                <span class="sidebar-counter-label">Contador rápido</span>
+                <div class="sidebar-counter-row">
+                    <span id="sidebar-counter-value" class="sidebar-counter-value">0</span>
+                    <div class="sidebar-counter-btns">
+                        <button type="button" id="sidebar-counter-minus" class="sidebar-counter-btn" title="Diminuir">
+                            <i data-lucide="minus" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" id="sidebar-counter-plus" class="sidebar-counter-btn is-primary" title="Aumentar">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <span id="sidebar-counter-title" class="sidebar-counter-title"></span>
+            </div>
+
+            <div class="sidebar-foot">
+                <button id="admin-btn" title="Modo Administrador" class="sidebar-icon-btn">
                     <i data-lucide="lock" id="admin-btn-icon" class="w-5 h-5"></i>
                 </button>
-                <!-- BOTÃO PARA ALTERNAR POSIÇÃO DO DOCK -->
-                <button id="dock-toggle-btn" title="Mudar Posição do Dock"
-                    class="p-3 rounded-full secondary-btn flex flex-shrink-0">
-                    <i data-lucide="layout-panel-left" class="w-5 h-5"></i>
-                </button>
-                <button id="info-button" class="p-3 rounded-full secondary-btn">
+                <button id="info-button" title="Informações" class="sidebar-icon-btn">
                     <i data-lucide="info" class="w-5 h-5"></i>
                 </button>
-                <button id="theme-toggle" class="p-3 rounded-full secondary-btn">
+                <button id="theme-toggle" title="Alternar tema" class="sidebar-icon-btn">
                     <i data-lucide="sun" id="sun-icon" class="w-5 h-5"></i>
                     <i data-lucide="moon" id="moon-icon" class="hidden w-5 h-5"></i>
                 </button>
-                <label for="profile-pic-input"
-                    class="w-11 h-11 rounded-full flex items-center justify-center bg-[var(--bg-color)] border border-[var(--border-color)] cursor-pointer overflow-hidden">
+                <label for="profile-pic-input" title="Foto do perfil" class="sidebar-avatar">
                     <img id="profile-pic" src="/placeholder.svg" alt="Foto do Perfil"
                         class="w-full h-full object-cover hidden">
-                    <i data-lucide="user-circle-2" id="profile-pic-icon"
-                        class="w-5 h-5 text-[var(--text-secondary)]"></i>
+                    <i data-lucide="user-circle-2" id="profile-pic-icon" class="w-5 h-5"></i>
                 </label>
                 <input type="file" id="profile-pic-input" class="hidden" accept="image/*">
             </div>
-        </div>
-    </header>
+        </aside>
 
-    <!-- Conteúdo Principal -->
-    <div id="main-content"
-        class="min-h-screen w-full flex flex-col items-center p-4 sm:p-8 transition-all duration-300">
-        <main class="w-full max-w-7xl mx-auto flex flex-col gap-4">
-            <div id="module-container" class="w-full p-6 md:p-8 main-module-card min-h-[60vh]">
-                <h1 id="module-title" class="text-3xl font-bold mb-8 text-center"></h1>
+        <!-- ÁREA PRINCIPAL -->
+        <div id="main-content" class="app-main">
+            <header class="app-topbar">
+                <button id="dock-toggle-btn" title="Recolher menu" class="app-topbar-btn">
+                    <i data-lucide="panel-left" class="w-5 h-5"></i>
+                </button>
+                <h1 id="module-title" class="app-topbar-title">Início</h1>
+                <button id="compact-toggle-btn" title="Modo compacto" class="app-topbar-btn" style="margin-left:auto;">
+                    <i data-lucide="rows-3" class="w-5 h-5"></i>
+                </button>
+            </header>
+
+            <main class="app-workspace">
+                <div id="module-container" class="w-full p-6 md:p-8 main-module-card min-h-[60vh]">
 
                 <div id="home-module" class="module-content hidden"></div>
                 <div id="faturamento-module" class="module-content hidden"></div>
@@ -540,81 +482,13 @@
                 <div id="juntas-module" class="module-content hidden"></div>
                 <div id="verificador-module" class="module-content hidden"></div>
                 <div id="documentos-module" class="module-content hidden"></div>
-            </div>
-        </main>
-
-        <!-- DOCK DE NAVEGAÇÃO -->
-        <nav id="main-dock" class="fixed bottom-0 left-0 right-0 z-40 dock-bottom">
-            <div id="dock-inner-container" class="bottom-dock-container">
-                <button class="dock-item" data-target="home-module" data-title="Início" data-content-key="dock.inicio.title" data-content-attr="data-title" data-content-group="Menu inferior">
-                    <div class="icon-bg" style="background: linear-gradient(135deg, #a1c4fd, #c2e9fb);">
-                        <i data-lucide="home" class="icon"></i>
-                    </div>
-                    <span class="label" data-content-key="dock.inicio.label" data-content-group="Menu inferior">Início</span>
-                </button>
-                <button class="dock-item" data-target="contador-module" data-title="Contador" data-content-key="dock.contador.title" data-content-attr="data-title" data-content-group="Menu inferior">
-                    <div class="icon-bg" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
-                        <i data-lucide="plus-circle" class="icon"></i>
-                    </div>
-                    <span class="label" data-content-key="dock.contador.label" data-content-group="Menu inferior">Contador</span>
-                </button>
-                <button class="dock-item" data-target="faturamento-module" data-title="Cálculo Renda PJ" data-content-key="dock.faturamento.title" data-content-attr="data-title" data-content-group="Menu inferior">
-                    <div class="icon-bg" style="background: linear-gradient(135deg, #6dd5ed, #2193b0);">
-                        <i data-lucide="building-2" class="icon"></i>
-                    </div>
-                    <span class="label" data-content-key="dock.faturamento.label" data-content-group="Menu inferior">Renda PJ</span>
-                </button>
-                <button class="dock-item" data-target="renda-pf-module" data-title="Cálculo Renda PF" data-content-key="dock.rendaPf.title" data-content-attr="data-title" data-content-group="Menu inferior">
-                    <div class="icon-bg" style="background: linear-gradient(135deg, #ff9966, #ff5e62);">
-                        <i data-lucide="user" class="icon"></i>
-                    </div>
-                    <span class="label" data-content-key="dock.rendaPf.label" data-content-group="Menu inferior">Renda PF</span>
-                </button>
-                <button class="dock-item" data-target="renda-agro-module" data-title="Cálculo Renda Agro" data-content-key="dock.rendaAgro.title" data-content-attr="data-title" data-content-group="Menu inferior">
-                    <div class="icon-bg" style="background: linear-gradient(135deg, #76b852, #8dc26f);">
-                        <i data-lucide="tractor" class="icon"></i>
-                    </div>
-                    <span class="label" data-content-key="dock.rendaAgro.label" data-content-group="Menu inferior">Renda Agro</span>
-                </button>
-                <button class="dock-item" data-target="links-module" data-title="Links Úteis" data-content-key="dock.links.title" data-content-attr="data-title" data-content-group="Menu inferior">
-                    <div class="icon-bg" style="background: linear-gradient(135deg, #89f7fe, #66a6ff);">
-                        <i data-lucide="link" class="icon"></i>
-                    </div>
-                    <span class="label" data-content-key="dock.links.label" data-content-group="Menu inferior">Links</span>
-                </button>
-                <button class="dock-item" data-target="documentos-module" data-title="Documentos Aceitos" data-content-key="dock.documentos.title" data-content-attr="data-title" data-content-group="Menu inferior">
-                    <div class="icon-bg" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
-                        <i data-lucide="file-check-2" class="icon"></i>
-                    </div>
-                    <span class="label" data-content-key="dock.documentos.label" data-content-group="Menu inferior">Documentos</span>
-                </button>
-                <button class="dock-item" data-target="regras-module" data-title="Regras IRPF" data-content-key="dock.regras.title" data-content-attr="data-title" data-content-group="Menu inferior">
-                    <div class="icon-bg" style="background: linear-gradient(135deg, #f6d365, #fda085);">
-                        <i data-lucide="book-marked" class="icon"></i>
-                    </div>
-                    <span class="label" data-content-key="dock.regras.label" data-content-group="Menu inferior">Regras</span>
-                </button>
-                <button class="dock-item" data-target="parecer-module" data-title="Pareceres" data-content-key="dock.parecer.title" data-content-attr="data-title" data-content-group="Menu inferior">
-                    <div class="icon-bg" style="background: linear-gradient(135deg, #a9c9ff, #ffbbec);">
-                        <i data-lucide="message-square-quote" class="icon"></i>
-                    </div>
-                    <span class="label" data-content-key="dock.parecer.label" data-content-group="Menu inferior">Pareceres</span>
-                </button>
-                <button class="dock-item" data-target="juntas-module" data-title="Juntas Comerciais" data-content-key="dock.juntas.title" data-content-attr="data-title" data-content-group="Menu inferior">
-                    <div class="icon-bg" style="background: linear-gradient(135deg, #d4fc79, #96e6a1);">
-                        <i data-lucide="globe" class="icon"></i>
-                    </div>
-                    <span class="label" data-content-key="dock.juntas.label" data-content-group="Menu inferior">Juntas C.</span>
-                </button>
-                <button class="dock-item" data-target="verificador-module" data-title="Verificador de Assinaturas" data-content-key="dock.verificador.title" data-content-attr="data-title" data-content-group="Menu inferior">
-                    <div class="icon-bg" style="background: linear-gradient(135deg, #a855f7, #3b82f6);">
-                        <i data-lucide="file-signature" class="icon"></i>
-                    </div>
-                    <span class="label" data-content-key="dock.verificador.label" data-content-group="Menu inferior">Assinaturas</span>
-                </button>
-            </div>
-        </nav>
+                </div>
+            </main>
+        </div>
     </div>
+
+    <!-- FUNDO ESCURECIDO DA GAVETA (MOBILE) -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
 
     <!-- MODAIS E TEMPLATES -->
     <div id="image-viewer-modal"
@@ -739,7 +613,7 @@
             const COUNTERS_STATE_KEY = 'apoioBpoCountersState_v3';
             const TERMS_KEY = 'apoioBpoTermsAccepted_v1.1';
             const PROFILE_PIC_KEY = 'apoioBpoProfilePic';
-            const DOCK_POSITION_KEY = 'apoioBpoDockPosition'; // Chave para posição do dock
+            const SIDEBAR_COLLAPSED_KEY = 'apoioBpoSidebarCollapsed'; // Menu lateral recolhido (desktop)
 
             // --- SELEÇÃO INICIAL DE ELEMENTOS DO DOM ---
             const mainContent = document.getElementById('main-content');
@@ -774,104 +648,329 @@
                 }
             };
 
+            // ===== FAVORITOS FIXÁVEIS + BUSCA GLOBAL (base compartilhada) =====
+            const PINNED_KEY = 'apoioBpoPinned_v1';
+            const COMPACT_KEY = 'apoioBpoCompactMode';
 
-            // --- FORÇA O ÍCONE DO BOTÃO DOCK A APARECER NA PRIMEIRA CARGA ---
-            const dockToggleBtnInit = document.getElementById("dock-toggle-btn");
-            if (dockToggleBtnInit) {
-                const dockToggleIcon = dockToggleBtnInit.querySelector("i");
-                const savedDockPosition = localStorage.getItem("apoioBpoDockPosition") || "bottom";
-                if (dockToggleIcon) {
-                    if (savedDockPosition === "side") {
-                        dockToggleIcon.setAttribute("data-lucide", "layout-panel-left");
-                    } else {
-                        dockToggleIcon.setAttribute("data-lucide", "layout-panel-left");
-                    }
-                    if (typeof lucide !== "undefined") {
-                        lucide.createIcons();
-                    }
+            const normText = (v) => removeAccents(String(v == null ? '' : v).toLowerCase());
+            const normDocStatus = (value) => {
+                const v = String(value || '').trim().toLowerCase();
+                if (v === 'sim' || v === 'aceito' || v === 'aceita') return 'sim';
+                if (v === 'condicional' || v === 'cond.' || v === 'condicionalmente') return 'condicional';
+                return 'nao';
+            };
+            const DOC_STATUS_META = {
+                sim: { label: 'Aceito', cls: 'doc-badge-sim' },
+                nao: { label: 'Não aceito', cls: 'doc-badge-nao' },
+                condicional: { label: 'Condicional', cls: 'doc-badge-cond' }
+            };
+            const SEARCH_SECTIONS = ['Documentos', 'Links', 'Regras IRPF', 'Pareceres', 'Juntas'];
+            const SEARCH_SECTION_LABEL = {
+                'Documentos': 'Documentos',
+                'Links': 'Links',
+                'Regras IRPF': 'Regras IRPF',
+                'Pareceres': 'Pareceres',
+                'Juntas': 'Juntas Comerciais'
+            };
+
+            // Registro em memória dos itens fixáveis (id -> item), preenchido pelo índice global
+            const pinRegistry = new Map();
+            function registerPinItems(items) { (items || []).forEach(it => { if (it && it.id) pinRegistry.set(it.id, it); }); }
+            function lookupPinItem(id) { return pinRegistry.get(id) || null; }
+
+            // Índice unificado: documentos, links, regras (IRPF), pareceres e juntas
+            function buildGlobalIndex() {
+                const items = [];
+                const push = (obj) => {
+                    obj.haystack = normText([obj.title, obj.subtitle, obj.text, obj.extra].filter(Boolean).join(' '));
+                    items.push(obj);
+                };
+
+                if (typeof documentosData !== 'undefined' && Array.isArray(documentosData)) {
+                    documentosData.forEach(doc => {
+                        const nome = doc.nome || 'Documento sem nome';
+                        push({
+                            id: 'doc:' + normText(nome), type: 'Documentos', icon: 'file-check-2',
+                            title: nome, subtitle: doc.grupo || '', text: doc.obs || '',
+                            badge: normDocStatus(doc.aceito), url: (doc.link || '').trim(),
+                            module: 'documentos-module', moduleTitle: 'Documentos Aceitos'
+                        });
+                    });
                 }
+
+                if (typeof linksData !== 'undefined' && Array.isArray(linksData)) {
+                    linksData.forEach(cat => (cat.items || []).forEach(link => {
+                        const name = link.name || 'Link';
+                        push({
+                            id: 'link:' + normText((cat.category || '') + '|' + name), type: 'Links', icon: link.icon || 'link',
+                            title: name, subtitle: cat.category || '', text: link.description || '',
+                            url: (typeof link.url === 'string' && /^https?:/i.test(link.url)) ? link.url : '',
+                            module: 'links-module', moduleTitle: 'Links Úteis'
+                        });
+                    }));
+                }
+
+                if (typeof regrasData !== 'undefined' && Array.isArray(regrasData)) {
+                    regrasData.forEach(reg => {
+                        const types = Array.isArray(reg.type) ? reg.type.join(' · ') : String(reg.type || '');
+                        push({
+                            id: 'regra:' + normText(reg.item + '|' + reg.ref), type: 'Regras IRPF', icon: 'book-marked',
+                            title: reg.ref || 'Regra', subtitle: reg.item ? `Item ${reg.item}` : '',
+                            text: types, extra: types, module: 'regras-module', moduleTitle: 'Regras IRPF'
+                        });
+                    });
+                }
+
+                if (typeof pareceresDataCorrigido !== 'undefined' && pareceresDataCorrigido) {
+                    const walk = (node, path) => {
+                        for (const key in node) {
+                            const val = node[key];
+                            if (val && typeof val === 'object') walk(val, path.concat(key));
+                            else push({
+                                id: 'par:' + normText(path.join('/') + '|' + key), type: 'Pareceres', icon: 'message-square-quote',
+                                title: key, subtitle: path.join(' · '), text: String(val),
+                                copyText: `${key}: ${val}`, module: 'parecer-module', moduleTitle: 'Pareceres'
+                            });
+                        }
+                    };
+                    walk(pareceresDataCorrigido, []);
+                }
+
+                if (typeof juntasData !== 'undefined' && Array.isArray(juntasData)) {
+                    juntasData.forEach(j => {
+                        const url = (typeof j.link === 'string' && /^https?:/i.test(j.link)) ? j.link : '';
+                        push({
+                            id: 'junta:' + normText(j.sigla || j.estado || ''), type: 'Juntas', icon: 'globe',
+                            title: `${j.estado || 'Estado'}${j.sigla ? ' (' + j.sigla + ')' : ''}`, subtitle: j.sigla || '',
+                            text: url ? '' : (j.link || ''), extra: j.sigla || '', url,
+                            module: 'juntas-module', moduleTitle: 'Juntas Comerciais'
+                        });
+                    });
+                }
+
+                registerPinItems(items);
+                return items;
             }
 
-            // --- GERENCIAMENTO DA POSIÇÃO DO DOCK ---
-            function setupDockToggling() {
-                const dockToggleBtn = document.getElementById('dock-toggle-btn');
-                const mainDock = document.getElementById('main-dock');
-                const dockInnerContainer = document.getElementById('dock-inner-container');
-                const mainContentEl = document.getElementById('main-content');
-                // O Lucide substitui o <i> por <svg> ao renderizar o ícone, então ambos são aceitos
-                const dockToggleIcon = dockToggleBtn ? dockToggleBtn.querySelector('i, svg') : null;
+            // Persistência dos favoritos (localStorage)
+            function readPinned() {
+                try { const arr = JSON.parse(localStorage.getItem(PINNED_KEY) || '[]'); return Array.isArray(arr) ? arr : []; }
+                catch (e) { return []; }
+            }
+            function writePinned(arr) {
+                localStorage.setItem(PINNED_KEY, JSON.stringify(arr));
+                window.dispatchEvent(new Event('apoiobpo:pins'));
+            }
+            function isPinned(id) { return readPinned().some(p => p.id === id); }
+            function togglePin(item) {
+                if (!item || !item.id) return false;
+                const pins = readPinned();
+                const idx = pins.findIndex(p => p.id === item.id);
+                let pinned;
+                if (idx >= 0) { pins.splice(idx, 1); pinned = false; }
+                else {
+                    pins.push({
+                        id: item.id, type: item.type, icon: item.icon || 'star',
+                        title: item.title, subtitle: item.subtitle || '', text: item.text || '',
+                        badge: item.badge || '', url: item.url || '', copyText: item.copyText || '',
+                        module: item.module || '', moduleTitle: item.moduleTitle || ''
+                    });
+                    pinned = true;
+                }
+                writePinned(pins);
+                return pinned;
+            }
+            function resolvePin(pin) { return lookupPinItem(pin.id) || pin; }
+            function closeSidebarDrawer() {
+                const sidebar = document.getElementById('app-sidebar');
+                const backdrop = document.getElementById('sidebar-backdrop');
+                if (sidebar) sidebar.classList.remove('is-open');
+                if (backdrop) backdrop.classList.add('hidden');
+            }
+            function activatePin(pin) {
+                const it = resolvePin(pin);
+                if (it.url) { window.open(it.url, '_blank', 'noopener'); return; }
+                if (it.module) switchModule(it.module, it.moduleTitle);
+            }
 
-                if (!dockToggleBtn || !mainDock || !dockInnerContainer || !mainContentEl || !dockToggleIcon) {
-                    console.error("Um ou mais elementos do dock não foram encontrados. A funcionalidade de troca de posição não funcionará.");
-                    if (dockToggleBtn) {
-                        dockToggleBtn.style.display = 'flex';
-                        // Garante que o ícone seja renderizado novamente
-                        if (typeof lucide !== 'undefined') lucide.createIcons();
-                    }
+            // Botão de estrela reutilizável (id do item já registrado no índice global)
+            function pinButtonHTML(item, extraClass = '') {
+                const pinned = isPinned(item.id);
+                return `<button type="button" class="pin-btn ${pinned ? 'is-pinned' : ''} ${extraClass}" data-pin-id="${escapeHtml(item.id)}" title="${pinned ? 'Remover dos fixados' : 'Fixar nos favoritos'}" aria-label="Fixar"><i data-lucide="star" class="w-4 h-4"></i></button>`;
+            }
+
+            // IDs estáveis reutilizados pelos módulos (devem casar com buildGlobalIndex)
+            const pinIdDoc = (doc) => 'doc:' + normText((doc && doc.nome) || 'Documento sem nome');
+            const pinIdLink = (cat, link) => 'link:' + normText((cat || '') + '|' + ((link && link.name) || 'Link'));
+            const pinIdRegra = (reg) => 'regra:' + normText(((reg && reg.item) || '') + '|' + ((reg && reg.ref) || ''));
+            const pinIdParecer = (pathArr, key) => 'par:' + normText((pathArr || []).join('/') + '|' + key);
+            const pinIdJunta = (j) => 'junta:' + normText((j && (j.sigla || j.estado)) || '');
+            const pinBtn = (id, extraClass = '') => pinButtonHTML({ id }, extraClass);
+
+            // Clique delegado global nas estrelas
+            document.addEventListener('click', (event) => {
+                const btn = event.target.closest('.pin-btn');
+                if (!btn) return;
+                event.preventDefault();
+                event.stopPropagation();
+                const id = btn.dataset.pinId;
+                const item = lookupPinItem(id) || buildGlobalIndex().find(i => i.id === id);
+                if (!item) return;
+                togglePin(item);
+                const nowPinned = isPinned(id);
+                document.querySelectorAll('.pin-btn').forEach(b => {
+                    if (b.dataset.pinId !== id) return;
+                    b.classList.toggle('is-pinned', nowPinned);
+                    b.title = nowPinned ? 'Remover dos fixados' : 'Fixar nos favoritos';
+                });
+                safeCreateIcons();
+            });
+
+            // Seção "Fixados" do menu lateral
+            function renderSidebarPins() {
+                const wrap = document.getElementById('sidebar-pins');
+                const list = document.getElementById('sidebar-pins-list');
+                if (!wrap || !list) return;
+                const pins = readPinned();
+                if (!pins.length) { wrap.classList.add('hidden'); list.innerHTML = ''; return; }
+                wrap.classList.remove('hidden');
+                list.innerHTML = pins.map(pin => {
+                    const it = resolvePin(pin);
+                    return `<div class="sidebar-pin" data-pin-open="${escapeHtml(pin.id)}" title="${escapeHtml(it.title || '')}">
+                        <i data-lucide="${it.icon || 'star'}" class="icon"></i>
+                        <span class="label">${escapeHtml(it.title || 'Item')}</span>
+                        <button type="button" class="pin-btn is-pinned" data-pin-id="${escapeHtml(pin.id)}" title="Remover dos fixados"><i data-lucide="star" class="w-4 h-4"></i></button>
+                    </div>`;
+                }).join('');
+                safeCreateIcons();
+            }
+
+            document.addEventListener('click', (event) => {
+                const row = event.target.closest('[data-pin-open]');
+                if (!row || event.target.closest('.pin-btn')) return;
+                const pin = readPinned().find(p => p.id === row.dataset.pinOpen);
+                if (!pin) return;
+                activatePin(pin);
+                if (window.matchMedia('(max-width: 900px)').matches) closeSidebarDrawer();
+            });
+
+            function setupPinnedUI() {
+                buildGlobalIndex(); // popula o registro em memória
+                renderSidebarPins();
+                window.addEventListener('apoiobpo:pins', () => {
+                    renderSidebarPins();
+                    if (typeof window.__homeRefresh === 'function') window.__homeRefresh();
+                });
+            }
+
+            // ---- Modo compacto ----
+            function isCompactMode() { return localStorage.getItem(COMPACT_KEY) === 'true'; }
+            function applyCompactMode(on) {
+                document.body.classList.toggle('compact-mode', on);
+                const btn = document.getElementById('compact-toggle-btn');
+                if (btn) { btn.classList.toggle('active', on); btn.title = on ? 'Modo confortável' : 'Modo compacto'; }
+            }
+            function toggleCompactMode() {
+                const on = !isCompactMode();
+                localStorage.setItem(COMPACT_KEY, String(on));
+                applyCompactMode(on);
+            }
+            function setupCompactToggle() {
+                const btn = document.getElementById('compact-toggle-btn');
+                if (btn) btn.addEventListener('click', toggleCompactMode);
+                applyCompactMode(isCompactMode());
+            }
+
+
+            // --- MENU LATERAL: RECOLHER (DESKTOP) E GAVETA (MOBILE) ---
+            function setupSidebar() {
+                const sidebar = document.getElementById('app-sidebar');
+                const toggleBtn = document.getElementById('dock-toggle-btn');
+                const backdrop = document.getElementById('sidebar-backdrop');
+                if (!sidebar || !toggleBtn) return;
+
+                const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
+
+                const closeDrawer = () => {
+                    sidebar.classList.remove('is-open');
+                    if (backdrop) backdrop.classList.add('hidden');
+                };
+
+                // Restaura o estado recolhido salvo (apenas desktop)
+                if (!isMobile() && localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === 'true') {
+                    sidebar.classList.add('is-collapsed');
                 }
 
-                function positionSideDock() {
-                    if (!mainDock.classList.contains('dock-side')) return;
-
-                    const mainContainer = mainContentEl.querySelector('main');
-                    if (!mainContainer) return;
-
-                    const mainRect = mainContainer.getBoundingClientRect();
-                    const dockWidth = mainDock.offsetWidth;
-                    const gap = 16; // 1rem em pixels
-
-                    // Calcula a posição à esquerda do container principal
-                    let newLeft = mainRect.left - dockWidth - gap;
-
-                    // Garante que o dock não saia da tela em viewports menores
-                    if (newLeft < gap) {
-                        newLeft = gap;
+                toggleBtn.addEventListener('click', () => {
+                    if (isMobile()) {
+                        const open = sidebar.classList.toggle('is-open');
+                        if (backdrop) backdrop.classList.toggle('hidden', !open);
+                    } else {
+                        const collapsed = sidebar.classList.toggle('is-collapsed');
+                        localStorage.setItem(SIDEBAR_COLLAPSED_KEY, String(collapsed));
                     }
-
-                    mainDock.style.left = `${newLeft}px`;
-                    mainDock.style.right = 'auto'; // Remove a propriedade 'right' se existir
-                }
-
-                function setDockPosition(position) { // 'side' or 'bottom'
-                    // Reset inline styles to allow for correct measurements and default positioning
-                    mainDock.style.left = '';
-                    mainDock.style.right = '';
-
-                    if (position === 'side') {
-                        mainDock.classList.remove('dock-bottom');
-                        dockInnerContainer.classList.remove('dock-bottom');
-                        mainContentEl.classList.remove('dock-bottom');
-                        mainDock.classList.add('dock-side');
-                        dockInnerContainer.classList.add('dock-side');
-                        mainContentEl.classList.add('dock-side');
-                        dockToggleIcon.setAttribute('data-lucide', 'layout-panel-left');
-                        // Use requestAnimationFrame to ensure the new classes are applied before calculating position
-                        requestAnimationFrame(positionSideDock);
-                    } else { // Default to bottom
-                        mainDock.classList.remove('dock-side');
-                        dockInnerContainer.classList.remove('dock-side');
-                        mainContentEl.classList.remove('dock-side');
-                        mainDock.classList.add('dock-bottom');
-                        dockInnerContainer.classList.add('dock-bottom');
-                        mainContentEl.classList.add('dock-bottom');
-                        dockToggleIcon.setAttribute('data-lucide', 'layout-panel-left');
-                    }
-                    safeCreateIcons();
-                    localStorage.setItem(DOCK_POSITION_KEY, position);
-                }
-
-                // Add resize listener to reposition the dock
-                window.addEventListener('resize', positionSideDock);
-
-                dockToggleBtn.addEventListener('click', () => {
-                    const currentPosition = localStorage.getItem(DOCK_POSITION_KEY) || 'bottom';
-                    const newPosition = currentPosition === 'bottom' ? 'side' : 'bottom';
-                    setDockPosition(newPosition);
                 });
 
-                // Configuração inicial no carregamento
-                const savedDockPosition = localStorage.getItem(DOCK_POSITION_KEY) || 'bottom';
-                setDockPosition(savedDockPosition);
+                if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+                // Ao navegar no mobile, fecha a gaveta
+                dockButtons.forEach(btn => btn.addEventListener('click', () => { if (isMobile()) closeDrawer(); }));
+
+                window.addEventListener('resize', () => { if (!isMobile()) closeDrawer(); });
+            }
+
+            // --- CONTADOR RÁPIDO DO MENU LATERAL ---
+            function readCountersSafe() {
+                try { return JSON.parse(localStorage.getItem(COUNTERS_STATE_KEY) || 'null') || []; }
+                catch (e) { return []; }
+            }
+
+            function getPrimaryCounter(state) {
+                const counters = state.filter(c => !c.isTimer);
+                return counters.find(c => c.isStarred) || counters[0] || null;
+            }
+
+            function renderSidebarCounter() {
+                const valueEl = document.getElementById('sidebar-counter-value');
+                if (!valueEl) return;
+                const primary = getPrimaryCounter(readCountersSafe());
+                valueEl.textContent = primary ? (primary.value || 0) : 0;
+                const titleEl = document.getElementById('sidebar-counter-title');
+                if (titleEl) titleEl.textContent = primary ? (primary.title || 'Contador') : 'Nenhum contador';
+            }
+
+            function sidebarCounterIncrement(delta) {
+                const state = readCountersSafe();
+                const primary = getPrimaryCounter(state);
+                if (!primary) return;
+
+                const counter = state.find(c => String(c.id) === String(primary.id));
+                const previous = counter.value || 0;
+                const next = Math.max(0, previous + delta);
+                if (next === previous) return;
+
+                counter.value = next;
+                localStorage.setItem(COUNTERS_STATE_KEY, JSON.stringify(state));
+
+                if (counter.isStarred) {
+                    try {
+                        const history = JSON.parse(localStorage.getItem(INCREMENT_HISTORY_KEY) || '[]');
+                        history.push({ timestamp: new Date().toISOString(), type: delta > 0 ? 'add' : 'subtract', count: Math.abs(delta) });
+                        localStorage.setItem(INCREMENT_HISTORY_KEY, JSON.stringify(history));
+                    } catch (e) { /* ignora histórico inválido */ }
+                }
+
+                renderSidebarCounter();
+                if (typeof window.__contadorRefresh === 'function') window.__contadorRefresh();
+                if (typeof window.__homeRefresh === 'function') window.__homeRefresh();
+            }
+
+            function setupSidebarCounter() {
+                const plus = document.getElementById('sidebar-counter-plus');
+                const minus = document.getElementById('sidebar-counter-minus');
+                if (plus) plus.addEventListener('click', () => sidebarCounterIncrement(1));
+                if (minus) minus.addEventListener('click', () => sidebarCounterIncrement(-1));
+                renderSidebarCounter();
             }
 
             function copyText(text, buttonElement) {
@@ -917,7 +1016,10 @@
                 setupProfilePic();
                 setupHistoryEditModal(); // Configura o novo modal de edição
                 setupAdmin();
+                setupSidebarCounter();
+                setupCompactToggle();
                 loadAppConfig().then(() => {
+                    setupPinnedUI(); // Indexa os dados finais e renderiza a seção de fixados
                     // Sempre abre na tela inicial (assistente)
                     const homeBtn = document.querySelector('.dock-item[data-target="home-module"]');
                     if (homeBtn) {
@@ -1093,6 +1195,7 @@
 
                 // Sincroniza o destaque do dock (inclui a navegação vinda da tela inicial)
                 dockButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.target === targetModuleId));
+                renderSidebarCounter();
 
                 // Hides all modules without clearing content (Persists State)
                 modules.forEach(module => {
@@ -1146,145 +1249,233 @@
 
             function initHomeModule(container) {
                 const homeModules = [
-                    { target: 'faturamento-module', title: 'Cálculo Renda PJ', label: 'Renda PJ', icon: 'building-2', bg: 'linear-gradient(135deg, #6dd5ed, #2193b0)' },
-                    { target: 'renda-pf-module', title: 'Cálculo Renda PF', label: 'Renda PF', icon: 'user', bg: 'linear-gradient(135deg, #ff9966, #ff5e62)' },
-                    { target: 'renda-agro-module', title: 'Cálculo Renda Agro', label: 'Renda Agro', icon: 'tractor', bg: 'linear-gradient(135deg, #76b852, #8dc26f)' },
-                    { target: 'links-module', title: 'Links Úteis', label: 'Links Úteis', icon: 'link', bg: 'linear-gradient(135deg, #89f7fe, #66a6ff)' },
-                    { target: 'documentos-module', title: 'Documentos Aceitos', label: 'Documentos', icon: 'file-check-2', bg: 'linear-gradient(135deg, #f093fb, #f5576c)' },
-                    { target: 'contador-module', title: 'Contador', label: 'Contador', icon: 'plus-circle', bg: 'linear-gradient(135deg, #43e97b, #38f9d7)' },
-                    { target: 'regras-module', title: 'Regras IRPF', label: 'Regras IRPF', icon: 'book-marked', bg: 'linear-gradient(135deg, #f6d365, #fda085)' },
-                    { target: 'parecer-module', title: 'Pareceres', label: 'Pareceres', icon: 'message-square-quote', bg: 'linear-gradient(135deg, #a9c9ff, #ffbbec)' },
-                    { target: 'juntas-module', title: 'Juntas Comerciais', label: 'Juntas Comerciais', icon: 'globe', bg: 'linear-gradient(135deg, #d4fc79, #96e6a1)' },
-                    { target: 'verificador-module', title: 'Verificador de Assinaturas', label: 'Assinaturas', icon: 'file-signature', bg: 'linear-gradient(135deg, #a855f7, #3b82f6)' },
+                    { target: 'faturamento-module', title: 'Cálculo Renda PJ', label: 'Renda PJ', icon: 'building-2' },
+                    { target: 'renda-pf-module', title: 'Cálculo Renda PF', label: 'Renda PF', icon: 'user' },
+                    { target: 'renda-agro-module', title: 'Cálculo Renda Agro', label: 'Renda Agro', icon: 'tractor' },
+                    { target: 'links-module', title: 'Links Úteis', label: 'Links Úteis', icon: 'link' },
+                    { target: 'documentos-module', title: 'Documentos Aceitos', label: 'Documentos', icon: 'file-check-2' },
+                    { target: 'contador-module', title: 'Contador', label: 'Contador', icon: 'plus-circle' },
+                    { target: 'regras-module', title: 'Regras IRPF', label: 'Regras IRPF', icon: 'book-marked' },
+                    { target: 'parecer-module', title: 'Pareceres', label: 'Pareceres', icon: 'message-square-quote' },
+                    { target: 'juntas-module', title: 'Juntas Comerciais', label: 'Juntas', icon: 'landmark' },
+                    { target: 'verificador-module', title: 'Verificador de Assinaturas', label: 'Assinaturas', icon: 'file-signature' },
                 ];
 
-                const quickReplies = homeModules.map(item => `
-                    <button class="home-chip secondary-btn flex items-center gap-3 p-2 pr-4 rounded-2xl text-left" data-target="${item.target}" data-title="${item.title}">
-                        <span class="flex items-center justify-center flex-shrink-0" style="width:38px;height:38px;border-radius:12px;background:${item.bg};">
-                            <i data-lucide="${item.icon}" class="w-5 h-5" style="color:#fff;"></i>
-                        </span>
-                        <span class="text-sm font-semibold">${item.label}</span>
+                const chips = homeModules.map(item => `
+                    <button class="home-chip" data-target="${item.target}" data-title="${item.title}">
+                        <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+                        <span>${item.label}</span>
                     </button>`).join('');
 
                 container.innerHTML = `
-                    <div class="grid grid-cols-1 lg:grid-cols-[minmax(280px,340px)_1fr] gap-4 items-start">
-                        <div class="content-card p-4">
-                            <div id="home-counter-tiles" class="flex flex-col gap-3"></div>
+                    <div class="home-shell">
+                        <div class="home-scroll">
+                            <div class="home-wrap">
+                                <section id="home-pins" class="hidden">
+                                    <div id="home-pins-list" class="home-pins-strip"></div>
+                                </section>
+
+                                <div id="home-hero" class="home-hero">
+                                    <h1>O que você precisa analisar hoje?</h1>
+                                    <p>Busque por um documento, regra ou link. Ou escolha um atalho abaixo.</p>
+                                    <div class="home-chips">${chips}</div>
+                                </div>
+
+                                <div id="home-search-results" class="hidden"></div>
+
+                                <section id="home-recent">
+                                    <p class="home-section-title">Documentos recentes</p>
+                                    <div id="home-recent-list" class="home-list"></div>
+                                </section>
+                            </div>
                         </div>
 
-                        <div class="content-card overflow-hidden">
-                            <div class="flex items-center gap-3 p-4 border-b border-[var(--border-color)]">
-                                <span class="flex items-center justify-center flex-shrink-0" style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg, #0ea5e9, #38bdf8);">
-                                    <i data-lucide="sparkles" class="w-5 h-5" style="color:#fff;"></i>
-                                </span>
-                                <div class="min-w-0">
-                                    <p class="font-semibold leading-tight">Assistente ApoioBPO</p>
-                                    <p class="text-xs" style="color:var(--text-secondary);">Selecione um módulo para começar</p>
-                                </div>
-                            </div>
-                            <div class="flex flex-col gap-4 p-4">
-                                <div class="chat-bubble chat-bubble-assistant">
-                                    Olá! Sou o assistente do ApoioBPO. Escolha abaixo o que você precisa que eu abro para você.
-                                </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
-                                    ${quickReplies}
-                                </div>
-                            </div>
+                        <div class="home-composer">
+                            <form id="home-search-form" class="home-composer-inner" autocomplete="off">
+                                <i data-lucide="search" class="home-composer-icon"></i>
+                                <input type="text" id="home-search-input" placeholder="Buscar documentos, regras, links e pareceres...">
+                                <button type="button" id="home-search-clear" class="home-composer-clear hidden" title="Limpar busca"><i data-lucide="x" class="w-4 h-4"></i></button>
+                                <button type="submit" id="home-search-send" class="home-composer-send" title="Buscar"><i data-lucide="arrow-up" class="w-4 h-4"></i></button>
+                            </form>
+                            <p class="home-composer-hint">Pressione Enter para buscar · os resultados aparecem acima</p>
                         </div>
                     </div>`;
 
+                // ===== Atalhos de módulo =====
                 container.querySelectorAll('.home-chip').forEach(btn => {
                     btn.addEventListener('click', () => {
                         switchModule(btn.dataset.target, btn.dataset.title);
                     });
                 });
 
-                const readCounterState = () => {
-                    try { return JSON.parse(localStorage.getItem(COUNTERS_STATE_KEY) || 'null') || []; }
-                    catch (e) { return []; }
-                };
+                // ===== BUSCA GLOBAL: documentos, links, regras, pareceres e juntas =====
+                const searchForm = container.querySelector('#home-search-form');
+                const searchInput = container.querySelector('#home-search-input');
+                const searchClear = container.querySelector('#home-search-clear');
+                const resultsEl = container.querySelector('#home-search-results');
+                const heroEl = container.querySelector('#home-hero');
+                const recentEl = container.querySelector('#home-recent');
 
-                // Garante que exista ao menos um contador (mesmo padrão do módulo Contador),
-                // para a home nunca abrir vazia no primeiro acesso.
-                function ensureDefaultCounter() {
-                    try {
-                        const saved = JSON.parse(localStorage.getItem(COUNTERS_STATE_KEY) || 'null');
-                        if (saved && saved.length > 0) return;
-                        localStorage.setItem(COUNTERS_STATE_KEY, JSON.stringify([
-                            { id: Date.now(), title: 'Contador Principal', isTimer: false, isStarred: true, value: 0 }
-                        ]));
-                    } catch (e) { /* ignora estado inválido */ }
+                const homeNorm = normText;
+                const homeStatusMeta = DOC_STATUS_META;
+                const SECTION_ORDER = SEARCH_SECTIONS;
+                const SECTION_LABEL = SEARCH_SECTION_LABEL;
+
+                // Reutiliza o índice global compartilhado (favoritos + busca)
+                function buildSearchIndex() { return buildGlobalIndex(); }
+
+                const cardActions = (parts) => parts.length ? `<div class="home-card-actions">${parts.join('')}</div>` : '';
+
+                function resultActions(item) {
+                    const parts = [];
+                    if (item.url) {
+                        parts.push(`<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="home-card-btn"><i data-lucide="external-link" class="w-4 h-4"></i> Abrir</a>`);
+                        parts.push(`<button type="button" class="home-card-btn home-copy" data-copy="${escapeHtml(item.url)}"><i data-lucide="copy" class="w-4 h-4"></i> Copiar link</button>`);
+                    } else if (item.copyText) {
+                        parts.push(`<button type="button" class="home-card-btn home-copy" data-copy="${escapeHtml(item.copyText)}"><i data-lucide="copy" class="w-4 h-4"></i> Copiar</button>`);
+                    }
+                    if (item.module) {
+                        parts.push(`<button type="button" class="home-card-btn home-goto" data-module="${item.module}" data-title="${escapeHtml(item.moduleTitle || '')}"><i data-lucide="arrow-right" class="w-4 h-4"></i> Ir para ${escapeHtml(item.moduleTitle || 'módulo')}</button>`);
+                    }
+                    return cardActions(parts);
                 }
 
-                function renderHomeCounters() {
-                    const tiles = container.querySelector('#home-counter-tiles');
-                    if (!tiles) return;
-                    ensureDefaultCounter();
-                    const state = readCounterState().filter(c => !c.isTimer);
+                function resultCard(item) {
+                    const badge = item.badge
+                        ? `<span class="doc-badge ${homeStatusMeta[item.badge].cls}">${homeStatusMeta[item.badge].label}</span>`
+                        : '';
+                    const sub = item.subtitle ? `<p class="home-card-sub">${escapeHtml(item.subtitle)}</p>` : '';
+                    const rawText = item.text || '';
+                    const shownText = rawText.length > 300 ? rawText.slice(0, 300) + '…' : rawText;
+                    const text = shownText ? `<p class="home-card-obs">${escapeHtml(shownText)}</p>` : '';
+                    return `
+                        <div class="home-card">
+                            <div class="home-card-top">
+                                <div class="min-w-0">
+                                    <p class="home-card-name">${escapeHtml(item.title)}</p>
+                                    ${sub}
+                                </div>
+                                <div class="home-card-meta">
+                                    ${badge}
+                                    ${pinBtn(item.id)}
+                                </div>
+                            </div>
+                            ${text}
+                            ${resultActions(item)}
+                        </div>`;
+                }
 
-                    if (state.length === 0) {
-                        tiles.innerHTML = `<p class="text-center text-sm py-4" style="color:var(--text-secondary);">Nenhum contador criado ainda. Abra o módulo Contador para criar o primeiro.</p>`;
+                // Alterna entre a visão inicial (hero + recentes) e a de resultados
+                function setHomeState(searching) {
+                    heroEl.classList.toggle('hidden', searching);
+                    recentEl.classList.toggle('hidden', searching);
+                    resultsEl.classList.toggle('hidden', !searching);
+                }
+
+                function renderSearch(query) {
+                    const q = homeNorm(query).trim();
+                    if (!q) {
+                        resultsEl.innerHTML = '';
+                        searchClear.classList.add('hidden');
+                        setHomeState(false);
+                        return;
+                    }
+                    searchClear.classList.remove('hidden');
+                    setHomeState(true);
+
+                    const items = buildSearchIndex().filter(it => it.haystack.includes(q));
+                    if (!items.length) {
+                        resultsEl.innerHTML = `<p class="home-empty">Nenhum resultado para “${escapeHtml(query)}”.</p>`;
+                        safeCreateIcons();
                         return;
                     }
 
-                    const dialTicks = Array.from({ length: 12 }, (_, i) => {
-                        const angle = (i * 30) * Math.PI / 180;
-                        const x1 = (50 + Math.sin(angle) * 39).toFixed(1), y1 = (50 - Math.cos(angle) * 39).toFixed(1);
-                        const x2 = (50 + Math.sin(angle) * 45).toFixed(1), y2 = (50 - Math.cos(angle) * 45).toFixed(1);
-                        const major = i % 3 === 0;
-                        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${major ? 'var(--accent-color)' : 'var(--text-secondary)'}" stroke-width="${major ? 1.6 : 0.9}" stroke-linecap="round" opacity="${major ? 0.9 : 0.45}" />`;
-                    }).join('');
-
-                    tiles.innerHTML = state.map(c => `
-                        <div class="rounded-2xl p-4 flex flex-col items-center gap-3" style="background:var(--card-bg-color);border:1px solid var(--border-color);">
-                            <div class="flex items-center justify-between w-full gap-2">
-                                <span class="text-sm font-semibold truncate" style="color:var(--text-primary);">${escapeHtml(c.title || 'Contador')}</span>
-                                ${c.isStarred ? `<i data-lucide="star" class="w-4 h-4 flex-shrink-0" style="color:var(--accent-color);fill:var(--accent-color);"></i>` : ''}
-                            </div>
-                            <div class="relative flex items-center justify-center" style="width:132px;height:132px;">
-                                <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full" aria-hidden="true">
-                                    <circle cx="50" cy="50" r="46" fill="none" stroke="var(--border-color)" stroke-width="1.5" />
-                                    ${dialTicks}
-                                </svg>
-                                <span class="clock-value text-4xl font-bold" style="color:var(--text-primary);">${c.value || 0}</span>
-                            </div>
-                            <div class="flex items-center gap-2 w-full">
-                                <button class="home-counter-btn secondary-btn flex-1 h-11 rounded-2xl text-2xl font-bold flex items-center justify-center" data-id="${c.id}" data-delta="-1">&minus;</button>
-                                <button class="home-counter-btn primary-btn flex-1 h-11 rounded-2xl text-2xl font-bold flex items-center justify-center" data-id="${c.id}" data-delta="1">+</button>
-                            </div>
-                        </div>`).join('');
-
-                    tiles.querySelectorAll('.home-counter-btn').forEach(btn => {
-                        btn.addEventListener('click', () => homeIncrement(btn.dataset.id, parseInt(btn.dataset.delta, 10)));
+                    let html = `<p class="home-result-head"><strong>${items.length}</strong> resultado(s) para “${escapeHtml(query)}”</p>`;
+                    SECTION_ORDER.forEach(type => {
+                        const group = items.filter(it => it.type === type);
+                        if (!group.length) return;
+                        const shown = group.slice(0, 8);
+                        html += `
+                            <div class="mb-5">
+                                <p class="home-section-title">${SECTION_LABEL[type]} · ${group.length}</p>
+                                <div class="home-list">${shown.map(resultCard).join('')}</div>
+                                ${group.length > shown.length ? `<p class="home-more">+ ${group.length - shown.length} resultado(s). Refine a busca.</p>` : ''}
+                            </div>`;
                     });
+                    resultsEl.innerHTML = html;
                     safeCreateIcons();
                 }
 
-                function homeIncrement(counterId, delta) {
-                    const state = readCounterState();
-                    const counter = state.find(c => String(c.id) === String(counterId));
-                    if (!counter || counter.isTimer) return;
-                    const previous = counter.value || 0;
-                    const next = Math.max(0, previous + delta);
-                    const applied = next - previous;
-                    if (applied === 0) return;
-
-                    counter.value = next;
-                    localStorage.setItem(COUNTERS_STATE_KEY, JSON.stringify(state));
-
-                    if (counter.isStarred) {
-                        try {
-                            const history = JSON.parse(localStorage.getItem(INCREMENT_HISTORY_KEY) || '[]');
-                            history.push({ timestamp: new Date().toISOString(), type: applied > 0 ? 'add' : 'subtract', count: Math.abs(applied) });
-                            localStorage.setItem(INCREMENT_HISTORY_KEY, JSON.stringify(history));
-                        } catch (e) { /* ignora histórico inválido */ }
+                // ===== Documentos recentes =====
+                function docCard(doc) {
+                    const meta = homeStatusMeta[normDocStatus(doc.aceito)];
+                    const link = (doc.link || '').trim();
+                    const actions = [];
+                    if (link) {
+                        actions.push(`<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="home-card-btn"><i data-lucide="external-link" class="w-4 h-4"></i> Ver no manual</a>`);
+                        actions.push(`<button type="button" class="home-card-btn home-copy" data-copy="${escapeHtml(link)}"><i data-lucide="copy" class="w-4 h-4"></i> Copiar link</button>`);
                     }
-
-                    renderHomeCounters();
+                    return `
+                        <div class="home-card">
+                            <div class="home-card-top">
+                                <div class="min-w-0">
+                                    <p class="home-card-name">${escapeHtml(doc.nome || 'Documento')}</p>
+                                    ${doc.grupo ? `<p class="home-card-sub">${escapeHtml(doc.grupo)}</p>` : ''}
+                                </div>
+                                <div class="home-card-meta">
+                                    <span class="doc-badge ${meta.cls}">${meta.label}</span>
+                                    ${pinBtn(pinIdDoc(doc))}
+                                </div>
+                            </div>
+                            ${doc.obs ? `<p class="home-card-obs">${escapeHtml(doc.obs)}</p>` : ''}
+                            ${cardActions(actions)}
+                        </div>`;
                 }
 
-                window.__homeRefresh = renderHomeCounters;
-                renderHomeCounters();
+                function renderHomeRecent() {
+                    const list = container.querySelector('#home-recent-list');
+                    if (!list) return;
+                    const docs = (typeof documentosData !== 'undefined' && Array.isArray(documentosData)) ? documentosData.slice(0, 6) : [];
+                    list.innerHTML = docs.length
+                        ? docs.map(docCard).join('')
+                        : `<p class="home-empty">Nenhum documento cadastrado ainda. Abra o módulo Documentos Aceitos para adicionar.</p>`;
+                    safeCreateIcons();
+                }
+
+                searchInput.addEventListener('input', debounce(() => renderSearch(searchInput.value), 150));
+                searchForm.addEventListener('submit', (e) => { e.preventDefault(); renderSearch(searchInput.value); });
+                searchClear.addEventListener('click', () => { searchInput.value = ''; renderSearch(''); searchInput.focus(); });
+
+                // Cópia e navegação delegadas (resultados + documentos recentes)
+                container.addEventListener('click', (e) => {
+                    const copyBtn = e.target.closest('.home-copy');
+                    if (copyBtn) { copyText(copyBtn.dataset.copy || '', copyBtn); return; }
+                    const gotoBtn = e.target.closest('.home-goto');
+                    if (gotoBtn) { switchModule(gotoBtn.dataset.module, gotoBtn.dataset.title); return; }
+                });
+
+                // ===== FAIXA DE FIXADOS (Fase 3) =====
+                function renderHomePins() {
+                    const strip = container.querySelector('#home-pins');
+                    const list = container.querySelector('#home-pins-list');
+                    if (!strip || !list) return;
+                    const pins = readPinned();
+                    if (!pins.length) { strip.classList.add('hidden'); list.innerHTML = ''; return; }
+                    strip.classList.remove('hidden');
+                    list.innerHTML = pins.map(pin => {
+                        const it = resolvePin(pin);
+                        return `<div class="home-pin" data-pin-open="${escapeHtml(pin.id)}" title="${escapeHtml(it.title || '')}">
+                            <i data-lucide="${it.icon || 'star'}" class="w-4 h-4"></i>
+                            <span class="home-pin-label">${escapeHtml(it.title || 'Item')}</span>
+                            ${pinBtn(pin.id, 'is-pinned')}
+                        </div>`;
+                    }).join('');
+                    safeCreateIcons();
+                }
+
+                window.__homeRefresh = () => { renderHomePins(); };
+                renderHomeRecent();
+                renderHomePins();
                 safeCreateIcons();
             }
 
@@ -2645,8 +2836,12 @@
                         const naoAceito = regra.type.includes('Não é aceito');
                         const row = document.createElement('tr');
                         row.className = 'border-b border-[var(--border-color)] last:border-b-0';
+                        const rid = pinIdRegra(regra);
+                        const pin = lookupPinItem(rid) ? pinBtn(rid) : '';
                         row.innerHTML = `
-                            <td class="p-3 font-semibold">${regra.item}</td>
+                            <td class="p-3 font-semibold">
+                                <div class="flex items-center gap-2">${regra.item} ${pin}</div>
+                            </td>
                             <td class="p-3">
                                 ${regra.ref}
                                 ${regra.obs ? `<p class="text-xs mt-1 text-[var(--text-secondary)] italic">${regra.obs}</p>` : ''}
@@ -2820,7 +3015,10 @@
                                 <div class="content-card p-4">
                                     <div class="flex items-start justify-between gap-3">
                                         <p class="font-semibold leading-snug">${escapeHtml(doc.nome || 'Documento sem nome')}</p>
-                                        <span class="doc-badge ${meta.cls}">${meta.label}</span>
+                                        <div class="flex items-center gap-2 flex-shrink-0">
+                                            <span class="doc-badge ${meta.cls}">${meta.label}</span>
+                                            ${pinBtn(pinIdDoc(doc))}
+                                        </div>
                                     </div>
                                     ${obs}
                                     ${action}
@@ -2904,7 +3102,9 @@
                         // Borda de aviso
                         const borderClasses = link.warning ? 'border-yellow-400 dark:border-yellow-600' : '';
 
+                        const linkPinId = pinIdLink(category.category, link);
                         return `
+                                    <div class="relative h-full group/pinwrap">
                                     <${Tag} ${hrefAttr}
                                     class="flex flex-col p-4 rounded-xl neumorphic-outset-sm transition-all duration-200 group/link h-full relative overflow-hidden ${interactionClasses} ${borderClasses}">
                                         
@@ -2921,7 +3121,7 @@
                                                 ${link.customHtml ? link.customHtml : ''}
                                             </div>
                                             
-                                            ${link.url ? `<i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--text-secondary)] opacity-0 group-hover/link:opacity-100 transition-opacity absolute top-4 right-4"></i>` : ''}
+                                            ${link.url ? `<i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--text-secondary)] opacity-0 group-hover/link:opacity-100 transition-opacity absolute bottom-3 right-3"></i>` : ''}
                                         </div>
 
                                         ${link.warning ? `
@@ -2935,6 +3135,8 @@
                                             </div>
                                         ` : ''}
                                     </${Tag}>
+                                    <div class="absolute top-2 right-2 z-10">${pinBtn(linkPinId)}</div>
+                                    </div>
                                 `}).join('')}
                             </div>
                         </div>
@@ -2983,17 +3185,19 @@
                         let contentHtml = '<div class="space-y-4">';
                         let hasSubResults = false;
 
-                        function createParecerHTML(key, value) {
+                        function createParecerHTML(key, value, pathArr) {
                             hasSubResults = true;
                             contentRendered = true;
                             const fullParecerText = `${key}: ${value}`;
+                            const pid = pinIdParecer(pathArr, key);
                             return `
                                 <div class="p-4 content-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                     <div class="flex-1 min-w-0">
                                         <h5 class="font-semibold mb-1">${key}</h5>
                                         <p class="text-sm whitespace-normal break-words text-[var(--text-secondary)]">${value}</p>
                                     </div>
-                                    <div class="flex-shrink-0 flex items-center self-start sm:self-center">
+                                    <div class="flex-shrink-0 flex items-center gap-2 self-start sm:self-center">
+                                        ${pinBtn(pid)}
                                         <button class="copy-parecer-btn p-2 secondary-btn text-sm font-bold flex items-center gap-2" data-text-to-copy="${encodeURIComponent(fullParecerText)}">
                                             <i data-lucide="copy" class="w-4 h-4"></i> Copiar
                                         </button>
@@ -3006,13 +3210,13 @@
                             if (typeof items === 'object' && items !== null) {
                                 let subCategoryContent = '';
                                 for (const key in items) {
-                                    subCategoryContent += createParecerHTML(key, items[key]);
+                                    subCategoryContent += createParecerHTML(key, items[key], [mainCategory, subCategoryTitle]);
                                 }
                                 if (subCategoryContent) {
                                     contentHtml += `<h4 class="text-lg font-semibold mb-3 mt-4">${subCategoryTitle}</h4>` + subCategoryContent;
                                 }
                             } else {
-                                contentHtml += createParecerHTML(subCategoryTitle, items);
+                                contentHtml += createParecerHTML(subCategoryTitle, items, [mainCategory]);
                             }
                         }
                         contentHtml += '</div>';
@@ -3173,7 +3377,9 @@
                         row.className = 'border-b border-[var(--border-color)] last:border-b-0 hover:bg-black/5 dark:hover:bg-white/5 transition-colors';
                         
                         row.innerHTML = `
-                            <td class="p-3 font-bold text-lg">${item.estado}</td>
+                            <td class="p-3 font-bold text-lg">
+                                <div class="flex items-center gap-2">${item.estado} ${pinBtn(pinIdJunta(item))}</div>
+                            </td>
                             <td class="p-3 text-xs max-w-xs truncate">
                                 ${item.link}
                             </td>
@@ -3718,6 +3924,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 function saveCountersState() {
                     const state = counters.map(c => c.getState());
                     localStorage.setItem(COUNTERS_STATE_KEY, JSON.stringify(state));
+                    renderSidebarCounter();
                 }
 
                 function loadCountersState() {
@@ -5793,7 +6000,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
             const termsModal = document.getElementById('terms-modal');
             if (localStorage.getItem(TERMS_KEY) === 'true') {
                 initializeApp();
-                setupDockToggling();
+                setupSidebar();
             } else {
                 const acceptTermsBtn = document.getElementById('accept-terms-btn');
                 const termsCheckbox = document.getElementById('terms-checkbox');
@@ -5814,7 +6021,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                     }, { once: true });
 
                     initializeApp();
-                    setupDockToggling();
+                    setupSidebar();
                 }, { once: true });
             }
         };
