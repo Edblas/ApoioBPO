@@ -396,6 +396,20 @@
                     <i data-lucide="link" class="icon"></i>
                     <span class="label" data-content-key="dock.links.label" data-content-group="Menu inferior">Links Úteis</span>
                 </button>
+                <div class="sidebar-subnav" id="links-subnav">
+                    <button type="button" class="sidebar-subitem" data-links-cat="Regramento">
+                        <i data-lucide="album" class="icon"></i>
+                        <span class="label">Regramento</span>
+                    </button>
+                    <button type="button" class="sidebar-subitem" data-links-cat="SICOOB / Operacional">
+                        <i data-lucide="landmark" class="icon"></i>
+                        <span class="label">SICOOB / Operacional</span>
+                    </button>
+                    <button type="button" class="sidebar-subitem" data-links-cat="Suporte &amp; Infraestrutura">
+                        <i data-lucide="headset" class="icon"></i>
+                        <span class="label">Suporte &amp; Infraestrutura</span>
+                    </button>
+                </div>
                 <button class="dock-item" data-target="parecer-module" data-title="Pareceres" data-content-key="dock.parecer.title" data-content-attr="data-title" data-content-group="Menu inferior">
                     <i data-lucide="message-square-quote" class="icon"></i>
                     <span class="label" data-content-key="dock.parecer.label" data-content-group="Menu inferior">Pareceres</span>
@@ -518,25 +532,7 @@
             <button id="info-modal-close" class="absolute top-4 right-4 p-2 rounded-full secondary-btn">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
-            <h2 class="text-2xl font-bold mb-4 text-[var(--accent-color)]" data-content-key="info.title" data-content-group="Créditos">Créditos e Uso</h2>
-            <div class="text-sm space-y-3">
-                <p><strong>Desenvolvido por:</strong> Wellington Juan Dutra Oliveira</p>
-                <p><strong>Com colaboração de:</strong></p>
-                <ul class="list-disc list-inside pl-4 text-[var(--text-secondary)]">
-                    <li>Gabriel Artur Lopes Feltes (Coordenador de BPO)</li>
-                    <li>Mauricio Gabriel Freiberger Konig (Líder de BPO)</li>
-                    <li>Erika Mendonça Figueira (Assistente de BPO)</li>
-                    <li>Bruno Corrêa Alves (Assistente de BPO)</li>
-                </ul>
-                <p><strong>Lembrete de Uso:</strong></p>
-                <p class="text-[var(--text-secondary)]" data-content-key="info.reminder" data-content-group="Créditos">Esta ferramenta é de uso exclusivo para colaboradores da Meta
-                    Serviços em Informática S.A. a serviço do Sicoob. É proibida a cópia, distribuição ou uso fora do
-                    âmbito profissional designado.</p>
-                <p
-                    class="text-xs text-center text-[var(--text-secondary)] pt-4 mt-4 border-t border-[var(--border-color)]"
-                    data-content-key="info.copyright" data-content-group="Créditos">
-                    © 2025 Wellington Juan Dutra Oliveira e colaboradores. Todos os direitos reservados.</p>
-            </div>
+            <div id="info-credits"></div>
         </div>
     </div>
 
@@ -1198,6 +1194,7 @@
                 // Sincroniza o destaque do dock (inclui a navegação vinda da tela inicial)
                 dockButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.target === targetModuleId));
                 renderSidebarCounter();
+                updateLinksSubnav();
 
                 // Hides all modules without clearing content (Persists State)
                 modules.forEach(module => {
@@ -3055,6 +3052,33 @@
                 renderList();
             }
 
+            // Categoria ativa do módulo Links (definida pelos sub-itens do menu lateral)
+            let activeLinksCategory = 'Regramento';
+
+            // Sincroniza o destaque dos sub-itens do menu lateral
+            function updateLinksSubnav() {
+                document.querySelectorAll('.sidebar-subitem').forEach(el => {
+                    el.classList.toggle('active', currentModuleId === 'links-module' && el.dataset.linksCat === activeLinksCategory);
+                });
+            }
+
+            // Abre o módulo Links já na categoria escolhida na barra lateral
+            function openLinksCategory(category) {
+                activeLinksCategory = category;
+                if (currentModuleId !== 'links-module') {
+                    switchModule('links-module', 'Links Úteis');
+                }
+                const container = document.getElementById('links-module');
+                if (container) {
+                    initLinksModule(container);
+                    safeCreateIcons();
+                }
+                updateLinksSubnav();
+                if (window.matchMedia('(max-width: 900px)').matches && typeof closeSidebarDrawer === 'function') {
+                    closeSidebarDrawer();
+                }
+            }
+
             function initLinksModule(container) {
                 // Verifica se o arquivo de dados foi carregado
                 if (typeof linksData === 'undefined') {
@@ -3070,85 +3094,90 @@
                     return;
                 }
 
-                // Renderização do cabeçalho do módulo
-                let htmlContent = `
-                    <div class="animate-fade-in space-y-8 max-w-6xl mx-auto pb-8">
+                // Renderiza o card (cabeçalho + grade de links) de uma categoria
+                const renderCategoryCard = (category) => `
+                    <div class="content-card p-6 rounded-2xl relative overflow-hidden group hover:border-[var(--accent-color)] transition-colors duration-300">
+                        <div class="flex items-center gap-4 mb-6 border-b border-[var(--border-color)] pb-4">
+                            <div class="p-3 rounded-xl bg-[var(--bg-color)] text-[var(--accent-color)] shadow-sm">
+                                <i data-lucide="${category.icon || 'folder'}" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">${category.category}</h3>
+                                ${category.description ? `<p class="text-xs text-[var(--text-secondary)]">${category.description}</p>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${category.items.map(link => {
+                    // Define se é um link clicável (a) ou apenas informativo (div)
+                    const Tag = link.url ? 'a' : 'div';
+                    const hrefAttr = link.url ? `href="${link.url}" target="_blank" rel="noopener noreferrer"` : '';
+
+                    // Classes de interação apenas se tiver URL
+                    const interactionClasses = link.url
+                        ? 'hover:scale-[1.02] active:scale-95 cursor-pointer hover:shadow-lg'
+                        : 'cursor-default opacity-100';
+
+                    // Borda de aviso
+                    const borderClasses = link.warning ? 'border-yellow-400 dark:border-yellow-600' : '';
+
+                    const linkPinId = pinIdLink(category.category, link);
+                    return `
+                                <div class="relative h-full group/pinwrap">
+                                <${Tag} ${hrefAttr}
+                                class="flex flex-col p-4 rounded-xl neumorphic-outset-sm transition-all duration-200 group/link h-full relative overflow-hidden ${interactionClasses} ${borderClasses}">
+                                    
+                                    <div class="flex items-start gap-3 mb-2">
+                                        <div class="p-2 rounded-lg bg-[var(--bg-color)] text-[var(--text-secondary)] ${link.url ? 'group-hover/link:text-[var(--accent-color)]' : ''} transition-colors flex-shrink-0 mt-1">
+                                            <i data-lucide="${link.icon || 'external-link'}" class="w-5 h-5"></i>
+                                        </div>
+                                        
+                                        <div class="flex-1 min-w-0">
+                                            <p class="font-semibold text-sm leading-tight mt-1.5">${link.name}</p>
+                                            
+                                            ${link.description && !link.warning ? `<p class="text-[10px] text-[var(--text-secondary)] mt-1 opacity-80">${link.description}</p>` : ''}
+                                            
+                                            ${link.customHtml ? link.customHtml : ''}
+                                        </div>
+                                        
+                                        ${link.url ? `<i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--text-secondary)] opacity-0 group-hover/link:opacity-100 transition-opacity absolute bottom-3 right-3"></i>` : ''}
+                                    </div>
+
+                                    ${link.warning ? `
+                                        <div class="mt-2 p-2 rounded bg-yellow-100 dark:bg-yellow-900/30 border border-yellow-200 dark:border-yellow-700/50">
+                                            <div class="flex gap-2">
+                                                <i data-lucide="alert-circle" class="w-4 h-4 text-yellow-600 dark:text-yellow-500 flex-shrink-0 mt-0.5"></i>
+                                                <p class="text-[10px] font-medium text-yellow-800 dark:text-yellow-200 leading-snug">
+                                                    ${link.warning}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    ` : ''}
+                                </${Tag}>
+                                <div class="absolute top-2 right-2 z-10">${pinBtn(linkPinId)}</div>
+                                </div>
+                            `}).join('')}
+                        </div>
+                    </div>
+                `;
+
+                // Categorias exibidas no menu lateral (todas exceto "Insi")
+                const railCats = linksData.filter(c => c.category !== 'Insi');
+                // "Insi" permanece visível como bloco abaixo
+                const insiCat = linksData.find(c => c.category === 'Insi');
+                const activeCat = railCats.find(c => c.category === activeLinksCategory) || railCats[0];
+
+                const htmlContent = `
+                    <div class="animate-fade-in space-y-6 max-w-6xl mx-auto pb-8">
                         <div class="text-center mb-8">
                             <h2 class="text-2xl font-bold text-[var(--accent-color)]">Central de Links Úteis</h2>
                             <p class="text-[var(--text-secondary)]">Acesso rápido às ferramentas do dia a dia</p>
                         </div>
+
+                        ${activeCat ? renderCategoryCard(activeCat) : ''}
+                        ${insiCat ? renderCategoryCard(insiCat) : ''}
+                    </div>
                 `;
-
-                // Loop pelas categorias
-                linksData.forEach(category => {
-                    htmlContent += `
-                        <div class="content-card p-6 rounded-2xl relative overflow-hidden group hover:border-[var(--accent-color)] transition-colors duration-300">
-                            <div class="flex items-center gap-4 mb-6 border-b border-[var(--border-color)] pb-4">
-                                <div class="p-3 rounded-xl bg-[var(--bg-color)] text-[var(--accent-color)] shadow-sm">
-                                    <i data-lucide="${category.icon || 'folder'}" class="w-6 h-6"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-xl font-bold">${category.category}</h3>
-                                    ${category.description ? `<p class="text-xs text-[var(--text-secondary)]">${category.description}</p>` : ''}
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                                ${category.items.map(link => {
-                        // Define se é um link clicável (a) ou apenas informativo (div)
-                        const Tag = link.url ? 'a' : 'div';
-                        const hrefAttr = link.url ? `href="${link.url}" target="_blank" rel="noopener noreferrer"` : '';
-
-                        // Classes de interação apenas se tiver URL
-                        const interactionClasses = link.url
-                            ? 'hover:scale-[1.02] active:scale-95 cursor-pointer hover:shadow-lg'
-                            : 'cursor-default opacity-100';
-
-                        // Borda de aviso
-                        const borderClasses = link.warning ? 'border-yellow-400 dark:border-yellow-600' : '';
-
-                        const linkPinId = pinIdLink(category.category, link);
-                        return `
-                                    <div class="relative h-full group/pinwrap">
-                                    <${Tag} ${hrefAttr}
-                                    class="flex flex-col p-4 rounded-xl neumorphic-outset-sm transition-all duration-200 group/link h-full relative overflow-hidden ${interactionClasses} ${borderClasses}">
-                                        
-                                        <div class="flex items-start gap-3 mb-2">
-                                            <div class="p-2 rounded-lg bg-[var(--bg-color)] text-[var(--text-secondary)] ${link.url ? 'group-hover/link:text-[var(--accent-color)]' : ''} transition-colors flex-shrink-0 mt-1">
-                                                <i data-lucide="${link.icon || 'external-link'}" class="w-5 h-5"></i>
-                                            </div>
-                                            
-                                            <div class="flex-1 min-w-0">
-                                                <p class="font-semibold text-sm leading-tight mt-1.5">${link.name}</p>
-                                                
-                                                ${link.description && !link.warning ? `<p class="text-[10px] text-[var(--text-secondary)] mt-1 opacity-80">${link.description}</p>` : ''}
-                                                
-                                                ${link.customHtml ? link.customHtml : ''}
-                                            </div>
-                                            
-                                            ${link.url ? `<i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--text-secondary)] opacity-0 group-hover/link:opacity-100 transition-opacity absolute bottom-3 right-3"></i>` : ''}
-                                        </div>
-
-                                        ${link.warning ? `
-                                            <div class="mt-2 p-2 rounded bg-yellow-100 dark:bg-yellow-900/30 border border-yellow-200 dark:border-yellow-700/50">
-                                                <div class="flex gap-2">
-                                                    <i data-lucide="alert-circle" class="w-4 h-4 text-yellow-600 dark:text-yellow-500 flex-shrink-0 mt-0.5"></i>
-                                                    <p class="text-[10px] font-medium text-yellow-800 dark:text-yellow-200 leading-snug">
-                                                        ${link.warning}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        ` : ''}
-                                    </${Tag}>
-                                    <div class="absolute top-2 right-2 z-10">${pinBtn(linkPinId)}</div>
-                                    </div>
-                                `}).join('')}
-                            </div>
-                        </div>
-                    `;
-                });
-
-                htmlContent += `</div>`;
 
                 container.innerHTML = htmlContent;
                 safeCreateIcons();
@@ -4776,10 +4805,36 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, '0')).join('');
             }
 
+            // Conteúdo padrão do modal "Créditos e Uso" (totalmente editável no painel admin).
+            const DEFAULT_CREDITS = {
+                title: 'Créditos e Uso',
+                developerLabel: 'Desenvolvido por:',
+                developer: 'Wellington Juan Dutra Oliveira',
+                collaboratorsLabel: 'Com colaboração de:',
+                collaborators: [
+                    { name: 'Gabriel Artur Lopes Feltes', role: 'Coordenador de BPO' },
+                    { name: 'Mauricio Gabriel Freiberger Konig', role: 'Líder de BPO' },
+                    { name: 'Erika Mendonça Figueira', role: 'Assistente de BPO' },
+                    { name: 'Bruno Corrêa Alves', role: 'Assistente de BPO' }
+                ],
+                reminderLabel: 'Lembrete de Uso:',
+                reminder: 'Esta ferramenta é de uso exclusivo para colaboradores em serviço do Sicoob. É proibida a cópia, distribuição ou uso fora do âmbito profissional designado.',
+                copyright: '© 2025 Wellington Juan Dutra Oliveira e colaboradores. Todos os direitos reservados.'
+            };
+
+            // Devolve os créditos efetivos (config salva por cima dos padrões, sem perder a lista).
+            function getCredits() {
+                const c = (appConfig && appConfig.credits) || {};
+                const merged = Object.assign({}, deepClone(DEFAULT_CREDITS), c);
+                if (!Array.isArray(c.collaborators)) merged.collaborators = deepClone(DEFAULT_CREDITS.collaborators);
+                return merged;
+            }
+
             function getDefaultConfig() {
                 return {
                     version: CONFIG_VERSION,
                     site: deepClone(typeof DEFAULT_SITE_CONFIG !== 'undefined' ? DEFAULT_SITE_CONFIG : {}),
+                    credits: deepClone(DEFAULT_CREDITS),
                     content: {},
                     pareceres: typeof pareceresDataCorrigido !== 'undefined' ? deepClone(pareceresDataCorrigido) : {},
                     links: typeof linksData !== 'undefined' ? deepClone(linksData) : [],
@@ -4823,6 +4878,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
             function applyAppConfig(cfg) {
                 if (!cfg || typeof cfg !== 'object') return;
                 appConfig = cfg;
+                if (!appConfig.credits) appConfig.credits = deepClone(DEFAULT_CREDITS);
                 siteConfig = Object.assign({}, (typeof DEFAULT_SITE_CONFIG !== 'undefined' ? DEFAULT_SITE_CONFIG : {}), cfg.site || {});
                 if (cfg.pareceres && typeof pareceresDataCorrigido !== 'undefined') {
                     for (const key in pareceresDataCorrigido) delete pareceresDataCorrigido[key];
@@ -4840,6 +4896,34 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 if (typeof juntasData !== 'undefined') replaceArray(juntasData, cfg.juntas);
                 applySiteConfig();
                 applyContentConfig();
+                renderInfoCredits();
+            }
+
+            // Monta o modal "Créditos e Uso" a partir da configuração (editável no admin).
+            function renderInfoCredits() {
+                const el = document.getElementById('info-credits');
+                if (!el) return;
+                const c = getCredits();
+                const collabs = (c.collaborators || []).filter(p => (p && (p.name || p.role)));
+                const collabBlock = collabs.length
+                    ? `<p><strong>${escapeHtml(c.collaboratorsLabel)}</strong></p>
+                        <ul class="list-disc list-inside pl-4 text-[var(--text-secondary)]">
+                            ${collabs.map(p => `<li>${escapeHtml(p.name || '')}${p.role ? ` (${escapeHtml(p.role)})` : ''}</li>`).join('')}
+                        </ul>`
+                    : '';
+                const reminderBlock = c.reminder
+                    ? `<p><strong>${escapeHtml(c.reminderLabel)}</strong></p>
+                        <p class="text-[var(--text-secondary)]">${escapeHtml(c.reminder)}</p>`
+                    : '';
+                el.innerHTML = `
+                    <h2 class="text-2xl font-bold mb-4 text-[var(--accent-color)]">${escapeHtml(c.title)}</h2>
+                    <div class="text-sm space-y-3">
+                        <p><strong>${escapeHtml(c.developerLabel)}</strong> ${escapeHtml(c.developer || '')}</p>
+                        ${collabBlock}
+                        ${reminderBlock}
+                        <p class="text-xs text-center text-[var(--text-secondary)] pt-4 mt-4 border-t border-[var(--border-color)]">${escapeHtml(c.copyright || '')}</p>
+                    </div>`;
+                if (typeof safeCreateIcons === 'function') safeCreateIcons();
             }
 
             function saveAppConfig() {
@@ -4953,10 +5037,17 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 publishConfigNow();
             }
 
-            async function publishConfigNow() {
+            async function publishConfigNow(options) {
+                const manual = !!(options && options.manual);
                 const hash = adminPasswordHash;
                 const cfg = appConfig;
                 if (!hash || !cfg) return;
+                publishDirty = false;
+                const btn = document.getElementById('admin-publish-btn');
+                if (manual && btn) {
+                    btn.disabled = true;
+                    btn.classList.add('opacity-60', 'cursor-wait');
+                }
                 setAdminStatus('Publicando…');
                 try {
                     const res = await fetch(PUBLISH_ENDPOINT, {
@@ -4971,9 +5062,15 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                     setAdminStatus(msg);
                     showToast(msg);
                 } catch (e) {
+                    publishDirty = true;
                     setAdminStatus('Salvo localmente (publicação indisponível)');
                     showToast('Salvo localmente (publicação indisponível)');
                     console.warn('Publicação indisponível:', e);
+                } finally {
+                    if (manual && btn) {
+                        btn.disabled = false;
+                        btn.classList.remove('opacity-60', 'cursor-wait');
+                    }
                 }
             }
 
@@ -5137,6 +5234,9 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                             <p id="admin-header-status" class="text-xs text-[var(--text-secondary)] mt-1 h-4">Alterações são salvas automaticamente</p>
                         </div>
                         <div class="flex items-center gap-2 flex-shrink-0">
+                            <button id="admin-publish-btn" class="p-2 px-3 rounded-full primary-btn text-sm flex items-center gap-2" title="Enviar as alterações para todos">
+                                <i data-lucide="upload-cloud" class="w-4 h-4"></i> Publicar agora
+                            </button>
                             <button id="admin-logout-btn" class="p-2 px-3 rounded-full secondary-btn text-sm flex items-center gap-2">
                                 <i data-lucide="log-out" class="w-4 h-4"></i> Sair
                             </button>
@@ -5156,6 +5256,8 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 if (closeBtn) closeBtn.addEventListener('click', closeAdminModal);
                 const logoutBtn = document.getElementById('admin-logout-btn');
                 if (logoutBtn) logoutBtn.addEventListener('click', adminLogout);
+                const publishBtn = document.getElementById('admin-publish-btn');
+                if (publishBtn) publishBtn.addEventListener('click', () => publishConfigNow({ manual: true }));
 
                 content.querySelectorAll('[data-admin-tab]').forEach(btn => {
                     btn.addEventListener('click', () => {
@@ -5388,15 +5490,33 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 }
             }
 
-            // ---- Aba: Textos do site (campos por chave) ----
+            // ---- Aba: Textos do site (créditos + campos de texto com rótulos amigáveis) ----
+            const TEXT_FIELD_LABELS = {
+                'terms.title': 'Título dos Termos',
+                'terms.version': 'Versão / data dos Termos',
+                'terms.intro': 'Texto de introdução',
+                'terms.acceptLabel': 'Texto do aceite',
+                'terms.acceptButton': 'Texto do botão de aceite'
+            };
+            const TEXT_MULTILINE_KEYS = ['terms.intro', 'terms.acceptLabel', 'terms.title'];
+            const DOCK_MODULE_NAMES = {
+                inicio: 'Início', faturamento: 'Renda PJ', rendaPf: 'Renda PF', rendaAgro: 'Renda Agro',
+                regras: 'Regras IRPF', links: 'Links Úteis', parecer: 'Pareceres', documentos: 'Documentos',
+                juntas: 'Juntas Comerciais', contador: 'Contador', verificador: 'Assinaturas'
+            };
+
+            function textFieldLabel(key) {
+                if (TEXT_FIELD_LABELS[key]) return TEXT_FIELD_LABELS[key];
+                const m = /^dock\.([^.]+)\.label$/.exec(key);
+                if (m) return `Menu — ${DOCK_MODULE_NAMES[m[1]] || m[1]}`;
+                return key;
+            }
+
             function renderTextosTab() {
                 const container = document.getElementById('admin-tab-content');
                 const map = (appConfig && appConfig.content) || {};
+                const credits = getCredits();
                 const els = Array.from(document.querySelectorAll('[data-content-key]'));
-                if (els.length === 0) {
-                    container.innerHTML = `<p class="text-center py-8 text-[var(--text-secondary)]">Nenhum texto editável marcado no site.</p>`;
-                    return;
-                }
                 const groups = {};
                 const order = [];
                 els.forEach(el => {
@@ -5410,36 +5530,115 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                     groups[group].push({ key, value: (current || '').trim() });
                 });
 
+                const collabRow = (p) => `<div class="ct-collab-row flex gap-2 items-center">
+                        <input class="ct-collab-name p-2 form-input flex-1" placeholder="Nome" value="${escapeHtml((p && p.name) || '')}">
+                        <input class="ct-collab-role p-2 form-input flex-1" placeholder="Cargo" value="${escapeHtml((p && p.role) || '')}">
+                        <button type="button" class="ct-collab-del p-2 secondary-btn" title="Remover colaborador"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>`;
+
                 let html = `<div class="admin-section-head">
                         <h3>Textos do site</h3>
-                        <p>Edite os textos da interface (menu, termos e créditos).</p>
+                        <p>Edite os créditos e os textos da interface.</p>
                     </div>
-                    ${adminSearchHtml('Buscar texto por chave ou conteúdo...')}
-                    <div id="admin-textos-editor" class="space-y-4">`;
+                    <div id="admin-textos-wrap" class="space-y-4">
+                        <div class="content-card p-4">
+                            <h3 class="font-bold mb-3">Créditos e Uso</h3>
+                            <div class="space-y-3">
+                                <div class="ct-field flex flex-col gap-1">
+                                    <label class="text-xs text-[var(--text-secondary)]">Título</label>
+                                    <input class="ct-input p-2 form-input" data-credit="title" value="${escapeHtml(credits.title)}">
+                                </div>
+                                <div class="ct-field grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="flex flex-col gap-1">
+                                        <label class="text-xs text-[var(--text-secondary)]">Rótulo do desenvolvedor</label>
+                                        <input class="ct-input p-2 form-input" data-credit="developerLabel" value="${escapeHtml(credits.developerLabel)}">
+                                    </div>
+                                    <div class="flex flex-col gap-1">
+                                        <label class="text-xs text-[var(--text-secondary)]">Desenvolvido por</label>
+                                        <input class="ct-input p-2 form-input" data-credit="developer" value="${escapeHtml(credits.developer)}">
+                                    </div>
+                                </div>
+                                <div class="ct-field flex flex-col gap-1">
+                                    <label class="text-xs text-[var(--text-secondary)]">Rótulo dos colaboradores</label>
+                                    <input class="ct-input p-2 form-input" data-credit="collaboratorsLabel" value="${escapeHtml(credits.collaboratorsLabel)}">
+                                </div>
+                                <div class="ct-field flex flex-col gap-1">
+                                    <label class="text-xs text-[var(--text-secondary)]">Colaboradores</label>
+                                    <div id="ct-collab-list" class="space-y-2">${(credits.collaborators || []).map(collabRow).join('')}</div>
+                                    <button type="button" id="ct-add-collab" class="mt-1 p-2 text-sm secondary-btn w-full">+ Adicionar colaborador</button>
+                                </div>
+                                <div class="ct-field flex flex-col gap-1">
+                                    <label class="text-xs text-[var(--text-secondary)]">Rótulo do lembrete</label>
+                                    <input class="ct-input p-2 form-input" data-credit="reminderLabel" value="${escapeHtml(credits.reminderLabel)}">
+                                </div>
+                                <div class="ct-field flex flex-col gap-1">
+                                    <label class="text-xs text-[var(--text-secondary)]">Lembrete de uso</label>
+                                    <textarea class="ct-input p-2 form-input" rows="3" data-credit="reminder">${escapeHtml(credits.reminder)}</textarea>
+                                </div>
+                                <div class="ct-field flex flex-col gap-1">
+                                    <label class="text-xs text-[var(--text-secondary)]">Rodapé / copyright</label>
+                                    <input class="ct-input p-2 form-input" data-credit="copyright" value="${escapeHtml(credits.copyright)}">
+                                </div>
+                            </div>
+                        </div>
+                        ${adminSearchHtml('Buscar texto por rótulo ou conteúdo...')}
+                        <div id="admin-textos-editor" class="space-y-4">`;
+
+                if (els.length === 0) {
+                    html += `<p class="text-center py-8 text-[var(--text-secondary)]">Nenhum texto editável marcado no site.</p>`;
+                }
                 order.forEach(group => {
                     html += `<div class="content-card p-4">
                         <h3 class="font-bold mb-3">${escapeHtml(group)}</h3>
                         <div class="space-y-3">`;
                     groups[group].forEach(f => {
                         const fieldId = 'ct-' + f.key.replace(/[^a-zA-Z0-9]/g, '-');
+                        const label = textFieldLabel(f.key);
+                        const control = TEXT_MULTILINE_KEYS.includes(f.key)
+                            ? `<textarea id="${fieldId}" class="ct-input p-2 form-input" rows="3" data-ct-key="${escapeHtml(f.key)}">${escapeHtml(f.value)}</textarea>`
+                            : `<input id="${fieldId}" class="ct-input p-2 form-input" data-ct-key="${escapeHtml(f.key)}" value="${escapeHtml(f.value)}">`;
                         html += `<div class="ct-field flex flex-col gap-1">
-                            <label class="text-xs text-[var(--text-secondary)]" for="${fieldId}">${escapeHtml(f.key)}</label>
-                            <input id="${fieldId}" class="ct-input p-2 form-input" data-ct-key="${escapeHtml(f.key)}" value="${escapeHtml(f.value)}">
+                            <label class="text-xs text-[var(--text-secondary)]" for="${fieldId}">${escapeHtml(label)}</label>
+                            ${control}
                         </div>`;
                     });
                     html += `</div></div>`;
                 });
-                html += `</div>`;
+                html += `</div></div>`;
                 container.innerHTML = html;
 
-                const editor = document.getElementById('admin-textos-editor');
-                editor.addEventListener('input', debounce(() => {
+                const wrap = document.getElementById('admin-textos-wrap');
+                const listEl = document.getElementById('ct-collab-list');
+
+                const collectAndSave = () => {
                     const next = {};
-                    editor.querySelectorAll('.ct-input').forEach(inp => { next[inp.dataset.ctKey] = inp.value; });
-                    appConfig.content = next;
+                    wrap.querySelectorAll('.ct-input[data-ct-key]').forEach(inp => { next[inp.dataset.ctKey] = inp.value; });
+                    if (Object.keys(next).length) appConfig.content = next;
+                    const c = Object.assign({}, getCredits());
+                    wrap.querySelectorAll('.ct-input[data-credit]').forEach(inp => { c[inp.dataset.credit] = inp.value; });
+                    c.collaborators = Array.from(listEl.querySelectorAll('.ct-collab-row')).map(row => ({
+                        name: row.querySelector('.ct-collab-name').value.trim(),
+                        role: row.querySelector('.ct-collab-role').value.trim()
+                    })).filter(p => p.name || p.role);
+                    appConfig.credits = c;
                     persistAndApply();
                     showAutosaveStatus('admin-autosave-status');
-                }, 500));
+                };
+
+                wrap.addEventListener('input', debounce(collectAndSave, 500));
+                wrap.addEventListener('click', (e) => {
+                    if (e.target.closest('#ct-add-collab')) {
+                        listEl.insertAdjacentHTML('beforeend', collabRow({ name: '', role: '' }));
+                        safeCreateIcons();
+                        collectAndSave();
+                        return;
+                    }
+                    const del = e.target.closest('.ct-collab-del');
+                    if (del) {
+                        del.closest('.ct-collab-row').remove();
+                        collectAndSave();
+                    }
+                });
                 setupAdminSearch('#admin-textos-editor', '.ct-field');
                 safeCreateIcons();
             }
@@ -6002,6 +6201,10 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                         button.classList.add('active');
                         switchModule(button.dataset.target, button.dataset.title);
                     });
+                });
+                // Sub-itens do menu lateral: categorias do módulo Links
+                document.querySelectorAll('.sidebar-subitem').forEach(item => {
+                    item.addEventListener('click', () => openLinksCategory(item.dataset.linksCat));
                 });
                 setupModals();
             }
