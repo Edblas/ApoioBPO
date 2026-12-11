@@ -660,6 +660,30 @@
                 condicional: { label: 'Condicional', cls: 'doc-badge-cond' },
                 procedimento: { label: 'Procedimento', cls: 'doc-badge-proc' }
             };
+            // Links de um documento: aceita a lista "links" e o campo legado "link".
+            // Cada link é normalizado em { name, url }; links em texto puro viram { name: '', url }.
+            const normDocLink = (value) => {
+                if (value && typeof value === 'object') {
+                    const url = String(value.url || value.link || '').trim();
+                    const name = String(value.name || value.label || '').trim();
+                    return url ? { name, url } : null;
+                }
+                const url = String(value || '').trim();
+                return url ? { name: '', url } : null;
+            };
+            const docLinks = (doc) => {
+                if (!doc) return [];
+                const list = [];
+                const push = (value) => {
+                    const item = normDocLink(value);
+                    if (!item) return;
+                    if (list.some(x => x.url === item.url)) return;
+                    list.push(item);
+                };
+                if (Array.isArray(doc.links)) doc.links.forEach(push);
+                push(doc.link);
+                return list;
+            };
             const SEARCH_SECTIONS = ['Documentos', 'Links', 'Regras IRPF', 'Pareceres', 'Juntas'];
             const SEARCH_SECTION_LABEL = {
                 'Documentos': 'Documentos',
@@ -688,7 +712,7 @@
                         push({
                             id: 'doc:' + normText(nome), type: 'Documentos', icon: 'file-check-2',
                             title: nome, subtitle: doc.grupo || '', text: doc.obs || '',
-                            badge: normDocStatus(doc.aceito), url: (doc.link || '').trim(),
+                            badge: normDocStatus(doc.aceito), url: ((docLinks(doc)[0] || {}).url || ''),
                             module: 'documentos-module', moduleTitle: 'Documentos Aceitos'
                         });
                     });
@@ -2941,27 +2965,20 @@
             }
 
             // ---- Módulo: Documentos aceitos e regras de negócio ----
+            // Estado do módulo Documentos: preserva a navegação entre segmentos ao re-renderizar
+            let docsModuleState = { segment: null, query: '', status: '' };
+
             function initDocumentosModule(container) {
                 const docs = (typeof documentosData !== 'undefined' && Array.isArray(documentosData)) ? documentosData : [];
 
-                const normStatus = (value) => {
-                    const v = String(value || '').trim().toLowerCase();
-                    if (v === 'sim' || v === 'aceito' || v === 'aceita') return 'sim';
-                    if (v === 'condicional' || v === 'cond.' || v === 'condicionalmente') return 'condicional';
-                    if (v === 'procedimento' || v === 'procedimentos' || v === 'proc') return 'procedimento';
-                    return 'nao';
-                };
-                const statusMeta = {
-                    sim: { label: 'Aceito', cls: 'doc-badge-sim' },
-                    nao: { label: 'Não aceito', cls: 'doc-badge-nao' },
-                    condicional: { label: 'Condicional', cls: 'doc-badge-cond' },
-                    procedimento: { label: 'Procedimento', cls: 'doc-badge-proc' }
-                };
+                const normStatus = normDocStatus;
+                const statusMeta = DOC_STATUS_META;
+                const SEGMENT_NONE = 'Sem segmento';
 
                 container.innerHTML = `
                     <div class="flex flex-col sm:flex-row gap-3 mb-5">
                         <div class="relative flex-grow">
-                            <input type="text" id="docs-search-input" placeholder="Pesquisar documento, grupo ou observação..." class="w-full p-3 pr-10 form-input">
+                            <input type="text" id="docs-search-input" placeholder="Pesquisar documento, segmento ou observação..." class="w-full p-3 pr-10 form-input">
                             <i data-lucide="search" class="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--text-secondary)]"></i>
                         </div>
                         <select id="docs-filter-status" class="p-3 form-input min-w-[180px]">
@@ -2978,81 +2995,186 @@
                 const searchEl = container.querySelector('#docs-search-input');
                 const filterEl = container.querySelector('#docs-filter-status');
 
+                searchEl.value = docsModuleState.query || '';
+                filterEl.value = docsModuleState.status || '';
+
+                const segNameOf = (doc) => ((doc && doc.grupo ? String(doc.grupo).trim() : '') || SEGMENT_NONE);
+                const matchDoc = (doc, q, filter) => {
+                    if (filter && normStatus(doc && doc.aceito) !== filter) return false;
+                    if (!q) return true;
+                    const hay = [doc && doc.nome, doc && doc.grupo, doc && doc.obs].filter(Boolean).join(' ');
+                    return removeAccents(hay.toLowerCase()).includes(q);
+                };
+
+                // Cartão de um documento: um botão "Ver no manual" por link (+ admin "Adicionar link")
+                const docCard = (doc) => {
+                    const meta = statusMeta[normStatus(doc.aceito)];
+                    const obs = doc.obs ? `<p class="text-sm mt-1" style="color:var(--text-secondary);">${escapeHtml(doc.obs)}</p>` : '';
+                    const links = docLinks(doc);
+                    const idx = docs.indexOf(doc);
+                    const linkBtns = links.map((l, li) => {
+                        const label = l.name || (`Ver no manual${links.length > 1 ? ' ' + (li + 1) : ''}`);
+                        const delBtn = isAdmin
+                            ? `<button type="button" class="secondary-btn docs-link-del inline-flex items-center px-2 py-2 text-sm" title="Remover link" data-doc-idx="${idx}" data-link="${escapeHtml(l.url)}">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>`
+                            : '';
+                        return `
+                            <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="secondary-btn inline-flex items-center gap-2 px-3 py-2 text-sm">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> ${escapeHtml(label)}
+                            </a>
+                            <button type="button" class="secondary-btn docs-copy inline-flex items-center px-2 py-2 text-sm" title="Copiar link" data-link="${escapeHtml(l.url)}">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>${delBtn}`;
+                    }).join('');
+                    const addBtn = isAdmin
+                        ? `<button type="button" class="secondary-btn docs-add-link inline-flex items-center gap-2 px-3 py-2 text-sm" data-doc-idx="${idx}">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Adicionar link
+                            </button>`
+                        : '';
+                    const emptyHint = (!links.length && !isAdmin)
+                        ? `<span class="text-xs" style="color:var(--text-secondary);">Sem link cadastrado.</span>`
+                        : '';
+                    return `
+                        <div class="content-card p-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <p class="font-semibold leading-snug">${escapeHtml(doc.nome || 'Documento sem nome')}</p>
+                                <div class="flex items-center gap-2 flex-shrink-0">
+                                    <span class="doc-badge ${meta.cls}">${meta.label}</span>
+                                    ${pinBtn(pinIdDoc(doc))}
+                                </div>
+                            </div>
+                            ${obs}
+                            <div class="flex flex-wrap items-center gap-2 mt-3">${linkBtns}${emptyHint}${addBtn}</div>
+                        </div>`;
+                };
+
                 const renderList = () => {
                     const q = removeAccents((searchEl.value || '').trim().toLowerCase());
                     const filter = filterEl.value;
-                    const filtered = docs.filter(doc => {
-                        if (filter && normStatus(doc && doc.aceito) !== filter) return false;
-                        if (!q) return true;
-                        const hay = [doc && doc.nome, doc && doc.grupo, doc && doc.obs].filter(Boolean).join(' ');
-                        return removeAccents(hay.toLowerCase()).includes(q);
-                    });
+                    const filtered = docs.filter(doc => matchDoc(doc, q, filter));
+                    const open = docsModuleState.segment;
 
-                    if (filtered.length === 0) {
-                        listEl.innerHTML = `<p class="text-center py-10 text-[var(--text-secondary)]">Nenhum documento encontrado.</p>`;
+                    // Vista interna: documentos de um segmento específico
+                    if (open) {
+                        const segDocs = filtered.filter(doc => segNameOf(doc) === open);
+                        listEl.innerHTML = `
+                            <button type="button" class="docs-back secondary-btn inline-flex items-center gap-2 px-3 py-2 text-sm mb-3">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar aos segmentos
+                            </button>
+                            <h3 class="text-sm font-bold uppercase tracking-wide mb-3" style="color:var(--text-secondary);">${escapeHtml(open)}</h3>
+                            ${segDocs.length
+                                ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${segDocs.map(docCard).join('')}</div>`
+                                : `<p class="text-center py-10 text-[var(--text-secondary)]">Nenhum documento encontrado neste segmento.</p>`}`;
+                        safeCreateIcons();
                         return;
                     }
 
+                    // Vista inicial: segmentos em blocos
                     const groups = {};
                     const order = [];
                     filtered.forEach(doc => {
-                        const g = (doc && doc.grupo ? String(doc.grupo).trim() : '') || 'Sem grupo';
+                        const g = segNameOf(doc);
                         if (!groups[g]) { groups[g] = []; order.push(g); }
                         groups[g].push(doc);
                     });
 
-                    listEl.innerHTML = order.map(groupName => {
-                        const items = groups[groupName].map(doc => {
-                            const meta = statusMeta[normStatus(doc.aceito)];
-                            const obs = doc.obs ? `<p class="text-sm mt-1" style="color:var(--text-secondary);">${escapeHtml(doc.obs)}</p>` : '';
-                            const link = (doc.link || '').trim();
-                            const action = link
-                                ? `<div class="flex flex-wrap items-center gap-2 mt-3">
-                                        <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="secondary-btn inline-flex items-center gap-2 px-3 py-2 text-sm">
-                                            <i data-lucide="external-link" class="w-4 h-4"></i> Ver no manual
-                                        </a>
-                                        <button type="button" class="secondary-btn docs-copy inline-flex items-center gap-2 px-3 py-2 text-sm" data-link="${escapeHtml(link)}">
-                                            <i data-lucide="copy" class="w-4 h-4"></i> Copiar link
-                                        </button>
-                                    </div>`
-                                : `<p class="text-xs mt-3" style="color:var(--text-secondary);">Sem link cadastrado.</p>`;
-                            return `
-                                <div class="content-card p-4">
-                                    <div class="flex items-start justify-between gap-3">
-                                        <p class="font-semibold leading-snug">${escapeHtml(doc.nome || 'Documento sem nome')}</p>
-                                        <div class="flex items-center gap-2 flex-shrink-0">
-                                            <span class="doc-badge ${meta.cls}">${meta.label}</span>
-                                            ${pinBtn(pinIdDoc(doc))}
-                                        </div>
-                                    </div>
-                                    ${obs}
-                                    ${action}
-                                </div>`;
+                    if (order.length === 0) {
+                        listEl.innerHTML = `<p class="text-center py-10 text-[var(--text-secondary)]">Nenhum documento encontrado.</p>`;
+                        return;
+                    }
+
+                    listEl.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${order.map(g => {
+                        const segDocs = groups[g];
+                        const counts = {};
+                        segDocs.forEach(doc => { const s = normStatus(doc.aceito); counts[s] = (counts[s] || 0) + 1; });
+                        const badges = Object.keys(counts).map(s => {
+                            const m = statusMeta[s];
+                            return `<span class="doc-badge ${m.cls}">${m.label}: ${counts[s]}</span>`;
                         }).join('');
                         return `
-                            <div>
-                                <h3 class="text-sm font-bold uppercase tracking-wide mb-2" style="color:var(--text-secondary);">${escapeHtml(groupName)}</h3>
-                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${items}</div>
-                            </div>`;
-                    }).join('');
-
+                            <button type="button" class="content-card p-4 text-left rounded-2xl transition-colors duration-200 hover:border-[var(--accent-color)] docs-segment" data-segment="${escapeHtml(g)}">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-semibold leading-snug">${escapeHtml(g)}</span>
+                                    <i data-lucide="chevron-right" class="w-5 h-5 flex-shrink-0" style="color:var(--text-secondary);"></i>
+                                </div>
+                                <p class="text-sm mt-1" style="color:var(--text-secondary);">${segDocs.length} documento${segDocs.length === 1 ? '' : 's'}</p>
+                                <div class="flex flex-wrap gap-1 mt-3">${badges}</div>
+                            </button>`;
+                    }).join('')}</div>`;
                     safeCreateIcons();
                 };
 
-                searchEl.addEventListener('input', debounce(renderList, 150));
-                filterEl.addEventListener('change', renderList);
+                searchEl.addEventListener('input', debounce(() => {
+                    docsModuleState.query = searchEl.value;
+                    renderList();
+                }, 150));
+                filterEl.addEventListener('change', () => {
+                    docsModuleState.status = filterEl.value;
+                    renderList();
+                });
+
                 listEl.addEventListener('click', (event) => {
+                    const back = event.target.closest('.docs-back');
+                    if (back) {
+                        docsModuleState.segment = null;
+                        renderList();
+                        return;
+                    }
+                    const seg = event.target.closest('.docs-segment');
+                    if (seg) {
+                        docsModuleState.segment = seg.dataset.segment;
+                        renderList();
+                        return;
+                    }
+                    const add = event.target.closest('.docs-add-link');
+                    if (add) {
+                        const url = (window.prompt('Informe a URL do link (https://...):') || '').trim();
+                        if (!url) return;
+                        const name = (window.prompt('Nome do link (opcional):') || '').trim();
+                        addDocumentoLink(Number(add.dataset.docIdx), name, url);
+                        return;
+                    }
+                    const del = event.target.closest('.docs-link-del');
+                    if (del) {
+                        if (!window.confirm('Remover este link?')) return;
+                        removeDocumentoLink(Number(del.dataset.docIdx), del.dataset.link);
+                        return;
+                    }
                     const btn = event.target.closest('.docs-copy');
                     if (!btn || !navigator.clipboard) return;
                     navigator.clipboard.writeText(btn.dataset.link || '').then(() => {
                         const original = btn.innerHTML;
-                        btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> Copiado!';
+                        btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i>';
                         safeCreateIcons();
                         setTimeout(() => { btn.innerHTML = original; safeCreateIcons(); }, 1500);
                     }).catch(() => {});
                 });
 
                 renderList();
+            }
+
+            // Adiciona um novo link nomeado a um documento (somente para o admin logado)
+            function addDocumentoLink(idx, name, url) {
+                const list = (appConfig && Array.isArray(appConfig.documentos)) ? appConfig.documentos : null;
+                if (!list || !list[idx]) return;
+                const doc = list[idx];
+                const links = docLinks(doc);
+                if (links.some(l => l.url === url)) return;
+                links.push({ name: name || '', url });
+                doc.links = links;
+                delete doc.link;
+                persistAndApply();
+            }
+
+            // Remove um link de um documento (somente para o admin logado)
+            function removeDocumentoLink(idx, url) {
+                const list = (appConfig && Array.isArray(appConfig.documentos)) ? appConfig.documentos : null;
+                if (!list || !list[idx]) return;
+                const doc = list[idx];
+                doc.links = docLinks(doc).filter(l => l.url !== url);
+                delete doc.link;
+                persistAndApply();
             }
 
             // Categoria ativa do módulo Links (definida pelos sub-itens do menu lateral)
@@ -5781,7 +5903,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 container.innerHTML = `
                     <div class="admin-section-head">
                         <h3>Documentos e Regras de Negócio</h3>
-                        <p>Cadastre cada documento, o status de aceitação (Aceito/Não aceito/Condicional/Procedimento), a observação e o link do manual.</p>
+                        <p>Cadastre cada documento, o segmento (grupo), o status de aceitação (Aceito/Não aceito/Condicional/Procedimento), a observação e um ou mais links do manual.</p>
                     </div>
                     ${adminSearchHtml('Buscar documento por nome, grupo ou observação...')}
                     <div id="admin-docs-editor" class="space-y-3"></div>
@@ -5792,16 +5914,37 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
 
                 document.getElementById('admin-add-doc').addEventListener('click', () => {
                     const model = collectDocumentosFromEditor();
-                    model.push({ nome: '', grupo: '', aceito: 'sim', obs: '', link: '' });
+                    model.push({ nome: '', grupo: '', aceito: 'sim', obs: '', links: [] });
                     applyDocumentosStructure(model);
                 });
                 const editor = document.getElementById('admin-docs-editor');
                 editor.addEventListener('click', (e) => {
                     const del = e.target.closest('.dc-del');
-                    if (!del) return;
-                    const model = collectDocumentosFromEditor();
-                    model.splice(Number(del.closest('[data-row]').dataset.row), 1);
-                    applyDocumentosStructure(model);
+                    if (del) {
+                        const model = collectDocumentosFromEditor();
+                        model.splice(Number(del.closest('[data-row]').dataset.row), 1);
+                        applyDocumentosStructure(model);
+                        return;
+                    }
+                    const linkDel = e.target.closest('.dc-link-del');
+                    if (linkDel) {
+                        linkDel.closest('.dc-link-row').remove();
+                        saveDocumentos(collectDocumentosFromEditor());
+                        return;
+                    }
+                    const linkAdd = e.target.closest('.dc-link-add');
+                    if (linkAdd) {
+                        const wrap = linkAdd.closest('[data-row]').querySelector('.dc-links');
+                        const div = document.createElement('div');
+                        div.className = 'flex gap-2 dc-link-row';
+                        div.innerHTML = `<input class="dc-link-name p-2 form-input sm:w-48" value="" placeholder="Nome do link (opcional)">
+                            <input class="dc-link-url p-2 form-input flex-grow" value="" placeholder="Link do manual (https://...)">
+                            <button type="button" class="dc-link-del p-2 secondary-btn" title="Remover link"><i data-lucide="x" class="w-4 h-4"></i></button>`;
+                        wrap.appendChild(div);
+                        safeCreateIcons();
+                        div.querySelector('.dc-link-url').focus();
+                        return;
+                    }
                 });
                 editor.addEventListener('input', debounce(() => {
                     saveDocumentos(collectDocumentosFromEditor());
@@ -5832,19 +5975,20 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                     return;
                 }
                 const statusOptions = (current) => {
-                    const normStatus = (val) => {
-                        const v = String(val || '').trim().toLowerCase();
-                        if (v === 'sim' || v === 'aceito' || v === 'aceita') return 'sim';
-                        if (v === 'condicional' || v === 'cond.' || v === 'condicionalmente') return 'condicional';
-                        if (v === 'procedimento' || v === 'procedimentos' || v === 'proc') return 'procedimento';
-                        return 'nao';
-                    };
-                    const cur = normStatus(current);
+                    const cur = normDocStatus(current);
                     const opt = (value, label) => `<option value="${value}" ${cur === value ? 'selected' : ''}>${label}</option>`;
                     return opt('sim', 'Aceito') + opt('nao', 'Não aceito') + opt('condicional', 'Condicional') + opt('procedimento', 'Procedimento');
                 };
                 let html = '';
                 model.forEach((doc, ri) => {
+                    const linkRows = docLinks(doc).map(l => `
+                        <div class="flex gap-2 dc-link-row">
+                            <input class="dc-link-name p-2 form-input sm:w-48" value="${escapeHtml(l.name)}" placeholder="Nome do link (opcional)">
+                            <input class="dc-link-url p-2 form-input flex-grow" value="${escapeHtml(l.url)}" placeholder="Link do manual (https://...)">
+                            <button type="button" class="dc-link-del p-2 secondary-btn" title="Remover link">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>`).join('');
                     html += `
                         <div class="content-card p-3" data-row="${ri}">
                             <div class="flex flex-col sm:flex-row gap-2 mb-2">
@@ -5854,11 +5998,12 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                                 </button>
                             </div>
-                            <div class="flex flex-col sm:flex-row gap-2 mb-2">
-                                <input class="dc-grupo p-2 form-input sm:w-56" value="${escapeHtml(doc.grupo || '')}" placeholder="Grupo (ex: Pessoa Física)">
-                                <input class="dc-link p-2 form-input flex-grow" value="${escapeHtml(doc.link || '')}" placeholder="Link do manual (https://...)">
-                            </div>
-                            <input class="dc-obs w-full p-2 form-input" value="${escapeHtml(doc.obs || '')}" placeholder="Observação / condição">
+                            <input class="dc-grupo w-full p-2 form-input mb-2" value="${escapeHtml(doc.grupo || '')}" placeholder="Segmento (ex: Pessoa Física)">
+                            <input class="dc-obs w-full p-2 form-input mb-2" value="${escapeHtml(doc.obs || '')}" placeholder="Observação / condição">
+                            <div class="dc-links space-y-2">${linkRows}</div>
+                            <button type="button" class="dc-link-add mt-2 secondary-btn inline-flex items-center gap-2 px-3 py-2 text-sm">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Adicionar link
+                            </button>
                         </div>`;
                 });
                 editor.innerHTML = html;
@@ -5871,12 +6016,18 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 const result = [];
                 if (!editor) return result;
                 editor.querySelectorAll(':scope > [data-row]').forEach(rowEl => {
+                    const links = [];
+                    rowEl.querySelectorAll('.dc-link-row').forEach(linkEl => {
+                        const url = (linkEl.querySelector('.dc-link-url').value || '').trim();
+                        if (!url) return;
+                        links.push({ name: (linkEl.querySelector('.dc-link-name').value || '').trim(), url });
+                    });
                     result.push({
                         nome: (rowEl.querySelector('.dc-nome').value || '').trim(),
                         grupo: (rowEl.querySelector('.dc-grupo').value || '').trim(),
                         aceito: rowEl.querySelector('.dc-aceito').value,
                         obs: (rowEl.querySelector('.dc-obs').value || '').trim(),
-                        link: (rowEl.querySelector('.dc-link').value || '').trim()
+                        links
                     });
                 });
                 return result;
