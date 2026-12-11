@@ -496,6 +496,11 @@
                 <div id="documentos-module" class="module-content hidden"></div>
                 </div>
             </main>
+
+            <!-- PAINEL ADMINISTRATIVO (tela cheia dentro da área de conteúdo) -->
+            <section id="admin-modal" class="app-admin-view hidden">
+                <div id="admin-modal-content" class="admin-view-inner"></div>
+            </section>
         </div>
     </div>
 
@@ -531,14 +536,6 @@
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
             <div id="info-credits"></div>
-        </div>
-    </div>
-
-    <!-- MODAL DO MODO ADMINISTRADOR -->
-    <div id="admin-modal" class="fixed inset-0 z-[70] flex items-center justify-center p-4 hidden">
-        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="admin-modal-overlay"></div>
-        <div id="admin-modal-content"
-            class="relative w-full max-w-md max-h-[90vh] flex flex-col p-6 rounded-2xl bg-[var(--card-bg-color)] shadow-xl animate-fade-in overflow-hidden">
         </div>
     </div>
 
@@ -1209,6 +1206,9 @@
 
             // --- NAVEGAÇÃO PRINCIPAL E CARREGAMENTO DE MÓDULOS ---
             function switchModule(targetModuleId, targetTitle) {
+                // Se o painel administrativo estiver aberto, volta para a área de conteúdo.
+                const adminView = document.getElementById('admin-modal');
+                if (adminView && !adminView.classList.contains('hidden')) closeAdminModal();
                 if (targetModuleId === currentModuleId) return;
                 currentModuleId = targetModuleId;
                 moduleTitle.textContent = targetTitle;
@@ -5207,23 +5207,28 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
             function setupAdmin() {
                 const btn = document.getElementById('admin-btn');
                 if (btn) btn.addEventListener('click', openAdminModal);
-                const overlay = document.getElementById('admin-modal-overlay');
-                if (overlay) overlay.addEventListener('click', closeAdminModal);
                 isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
                 syncAdminButton();
             }
 
+            // Mostra/esconde o painel em tela cheia no lugar da área de conteúdo.
+            function setAdminViewVisible(visible) {
+                const view = document.getElementById('admin-modal');
+                const workspace = document.querySelector('.app-workspace');
+                document.body.classList.toggle('admin-active', visible);
+                if (view) view.classList.toggle('hidden', !visible);
+                if (workspace) workspace.classList.toggle('hidden', visible);
+            }
+
             function openAdminModal() {
                 if (!appConfig) appConfig = getDefaultConfig();
-                adminActiveTab = 'devolucoes';
-                const modal = document.getElementById('admin-modal');
-                if (modal) modal.classList.remove('hidden');
+                if (!isAdmin) adminActiveTab = 'devolucoes';
+                setAdminViewVisible(true);
                 renderAdmin();
             }
 
             function closeAdminModal() {
-                const modal = document.getElementById('admin-modal');
-                if (modal) modal.classList.add('hidden');
+                setAdminViewVisible(false);
                 flushPublish();
             }
 
@@ -5231,28 +5236,30 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 const content = document.getElementById('admin-modal-content');
                 if (!content) return;
                 if (!isAdmin) {
-                    content.className = 'relative w-full max-w-md max-h-[90vh] flex flex-col p-6 rounded-2xl bg-[var(--card-bg-color)] shadow-xl animate-fade-in overflow-hidden';
+                    content.className = 'admin-view-inner admin-login-wrap';
                     content.innerHTML = `
-                        <div class="flex items-center justify-between mb-6">
-                            <h2 class="text-2xl font-bold text-[var(--accent-color)] flex items-center gap-2">
-                                <i data-lucide="shield"></i> Modo Administrador
-                            </h2>
-                            <button id="admin-close-btn" class="p-2 rounded-full secondary-btn">
-                                <i data-lucide="x" class="w-5 h-5"></i>
-                            </button>
-                        </div>
-                        <p class="text-sm text-[var(--text-secondary)] mb-4">
-                            Informe a senha de administrador para editar os dados e as configurações do site.
-                        </p>
-                        <form id="admin-login-form" class="space-y-4">
-                            <input type="password" id="admin-password-input" autocomplete="current-password"
-                                class="w-full p-3 form-input" placeholder="Senha de administrador">
-                            <p id="admin-login-error" class="text-sm text-red-500 hidden"></p>
-                            <button type="submit" class="w-full p-3 primary-btn">Entrar</button>
-                        </form>
-                        <p class="text-xs text-[var(--text-secondary)] mt-4">
-                            A senha padrão é definida em <code>data/config.js</code> (armazenada como hash SHA-256).
-                        </p>`;
+                        <div class="admin-login-card">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="text-2xl font-bold text-[var(--accent-color)] flex items-center gap-2">
+                                    <i data-lucide="shield"></i> Modo Administrador
+                                </h2>
+                                <button id="admin-close-btn" class="p-2 rounded-full secondary-btn">
+                                    <i data-lucide="x" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                            <p class="text-sm text-[var(--text-secondary)] mb-4">
+                                Informe a senha de administrador para editar os dados e as configurações do site.
+                            </p>
+                            <form id="admin-login-form" class="space-y-4">
+                                <input type="password" id="admin-password-input" autocomplete="current-password"
+                                    class="w-full p-3 form-input" placeholder="Senha de administrador">
+                                <p id="admin-login-error" class="text-sm text-red-500 hidden"></p>
+                                <button type="submit" class="w-full p-3 primary-btn">Entrar</button>
+                            </form>
+                            <p class="text-xs text-[var(--text-secondary)] mt-4">
+                                A senha padrão é definida em <code>data/config.js</code> (armazenada como hash SHA-256).
+                            </p>
+                        </div>`;
                     const closeBtn = document.getElementById('admin-close-btn');
                     if (closeBtn) closeBtn.addEventListener('click', closeAdminModal);
                     const form = document.getElementById('admin-login-form');
@@ -5329,11 +5336,12 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
 
             function renderAdminDashboard() {
                 const content = document.getElementById('admin-modal-content');
-                content.className = 'relative w-full max-w-6xl h-[90vh] flex flex-col p-6 rounded-2xl bg-[var(--card-bg-color)] shadow-xl animate-fade-in overflow-hidden';
+                if (!content) return;
+                content.className = 'admin-view-inner';
                 const counts = adminNavCounts();
                 let navHtml = '';
                 ADMIN_NAV.forEach(group => {
-                    navHtml += `<p class="admin-nav-group-title hidden sm:block">${escapeHtml(group.group)}</p>`;
+                    navHtml += `<p class="admin-nav-group-title">${escapeHtml(group.group)}</p>`;
                     group.items.forEach(item => {
                         const count = counts[item.id];
                         const badge = (typeof count === 'number') ? `<span class="admin-nav-badge">${count}</span>` : '';
@@ -5345,36 +5353,29 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                             </button>`;
                     });
                 });
+                const activeItem = ADMIN_NAV.reduce((found, g) => found || g.items.find(i => i.id === adminActiveTab), null);
 
                 content.innerHTML = `
-                    <div class="flex items-start justify-between pb-4 mb-4 border-b border-[var(--border-color)] flex-shrink-0 gap-3">
-                        <div class="min-w-0">
-                            <h2 class="text-2xl font-bold text-[var(--accent-color)] flex items-center gap-2">
-                                <i data-lucide="shield-check"></i> Painel Administrativo
-                            </h2>
-                            <p id="admin-header-status" class="text-xs text-[var(--text-secondary)] mt-1 h-4">Alterações são salvas automaticamente</p>
+                    <div class="admin-full">
+                        <header class="admin-fullbar">
+                            <div class="min-w-0">
+                                <p class="admin-overline">Administração</p>
+                                <h2 class="admin-h2" id="admin-section-title">${escapeHtml(activeItem ? activeItem.label : 'Painel')}</h2>
+                            </div>
+                            <div class="admin-actions">
+                                <span class="admin-savestate"><span class="dot"></span><span id="admin-header-status">Alterações salvas</span></span>
+                                <button id="admin-logout-btn" class="secondary-btn admin-action-btn">Sair</button>
+                                <button id="admin-publish-btn" class="primary-btn admin-action-btn" title="Enviar as alterações para todos">Publicar agora</button>
+                            </div>
+                        </header>
+                        <div class="admin-body">
+                            <nav class="admin-rail">${navHtml}</nav>
+                            <div class="admin-sheet-wrap">
+                                <div id="admin-tab-content" class="admin-sheet"></div>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-2 flex-shrink-0">
-                            <button id="admin-publish-btn" class="p-2 px-3 rounded-full primary-btn text-sm flex items-center gap-2" title="Enviar as alterações para todos">
-                                <i data-lucide="upload-cloud" class="w-4 h-4"></i> Publicar agora
-                            </button>
-                            <button id="admin-logout-btn" class="p-2 px-3 rounded-full secondary-btn text-sm flex items-center gap-2">
-                                <i data-lucide="log-out" class="w-4 h-4"></i> Sair
-                            </button>
-                            <button id="admin-close-btn" class="p-2 rounded-full secondary-btn">
-                                <i data-lucide="x" class="w-5 h-5"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-6 flex-grow min-h-0">
-                        <aside class="sm:w-56 flex-shrink-0 flex flex-row sm:flex-col gap-1 overflow-x-auto sm:overflow-x-hidden sm:overflow-y-auto custom-scrollbar pb-2">
-                            ${navHtml}
-                        </aside>
-                        <div id="admin-tab-content" class="flex-grow min-w-0 min-h-0 overflow-auto custom-scrollbar pr-1"></div>
                     </div>`;
 
-                const closeBtn = document.getElementById('admin-close-btn');
-                if (closeBtn) closeBtn.addEventListener('click', closeAdminModal);
                 const logoutBtn = document.getElementById('admin-logout-btn');
                 if (logoutBtn) logoutBtn.addEventListener('click', adminLogout);
                 const publishBtn = document.getElementById('admin-publish-btn');
@@ -5416,7 +5417,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                     </div>
                     ${adminSearchHtml('Buscar parecer por texto...')}
                     <div id="admin-pareceres-editor" class="space-y-4"></div>
-                    <div class="mt-6">
+                    <div class="admin-add-row">
                         <button id="admin-add-category" class="p-3 secondary-btn w-full">+ Categoria</button>
                     </div>`;
                 renderDevolucoesEditor((appConfig && appConfig.pareceres) || {});
@@ -5776,7 +5777,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                     </div>
                     ${adminSearchHtml('Buscar link por nome ou URL...')}
                     <div id="admin-links-editor" class="space-y-4"></div>
-                    <div class="mt-6">
+                    <div class="admin-add-row">
                         <button id="admin-add-link-cat" class="p-3 secondary-btn w-full">+ Categoria</button>
                     </div>`;
                 pendingLinksModel = deepClone((appConfig && appConfig.links) || []);
@@ -5907,7 +5908,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                     </div>
                     ${adminSearchHtml('Buscar documento por nome, grupo ou observação...')}
                     <div id="admin-docs-editor" class="space-y-3"></div>
-                    <div class="mt-6">
+                    <div class="admin-add-row">
                         <button id="admin-add-doc" class="p-3 secondary-btn w-full">+ Documento</button>
                     </div>`;
                 renderDocumentosEditor((appConfig && appConfig.documentos) || []);
@@ -6043,7 +6044,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                     </div>
                     ${adminSearchHtml('Buscar regra por descrição...')}
                     <div id="admin-regras-editor" class="space-y-2"></div>
-                    <div class="mt-6">
+                    <div class="admin-add-row">
                         <button id="admin-add-regra" class="p-3 secondary-btn w-full">+ Regra</button>
                     </div>`;
                 renderRegrasEditor((appConfig && appConfig.regras) || []);
@@ -6127,7 +6128,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                     </div>
                     ${adminSearchHtml('Buscar estado ou link...')}
                     <div id="admin-juntas-editor" class="space-y-2"></div>
-                    <div class="mt-6">
+                    <div class="admin-add-row">
                         <button id="admin-add-junta" class="p-3 secondary-btn w-full">+ Estado</button>
                     </div>`;
                 renderJuntasEditor((appConfig && appConfig.juntas) || []);
@@ -6342,7 +6343,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
             }
 
             function adminSearchHtml(placeholder) {
-                return `<input id="admin-search" class="admin-search p-2 form-input w-full" placeholder="${escapeHtml(placeholder)}">`;
+                return `<div class="admin-search"><i data-lucide="search" class="w-4 h-4 flex-shrink-0"></i><input id="admin-search" placeholder="${escapeHtml(placeholder)}"></div>`;
             }
 
             // --- CONFIGURAÇÃO DE EVENT LISTENERS GERAIS ---

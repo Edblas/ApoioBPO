@@ -405,71 +405,192 @@ html.dark .checklist-list-item:has(.checklist-item-checkbox:checked) { backgroun
     cursor: grabbing;
 }
 
-/* ===================== PAINEL ADMINISTRATIVO ===================== */
-.admin-nav-group-title {
-    font-size: 0.6875rem;
+/* ===================== PAINEL ADMINISTRATIVO (tela cheia) ===================== */
+.app-admin-view {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px;
+}
+/* Painel aberto: substitui a área de conteúdo (vence o layout da home) */
+body.admin-active .app-shell { height: 100vh; min-height: 0; overflow: hidden; }
+body.admin-active .app-main { min-height: 0; }
+body.admin-active .app-workspace { display: none !important; }
+.admin-view-inner { max-width: 1180px; margin: 0 auto; }
+
+/* Cabeçalho fino do painel */
+.admin-fullbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-color);
+}
+.admin-overline {
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    margin: 0 0 5px;
+}
+.admin-h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); margin: 0; }
+.admin-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.admin-savestate {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-right: 4px;
+    white-space: nowrap;
+}
+.admin-savestate .dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+.admin-action-btn { padding: 9px 16px; font-size: 0.83rem; }
+
+/* Corpo: rail de seções + folha de conteúdo */
+.admin-body { display: grid; grid-template-columns: 208px minmax(0, 1fr); align-items: start; min-height: 0; }
+.admin-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 14px 14px 30px 0;
+    border-right: 1px solid var(--border-color);
+    align-self: stretch;
+}
+.admin-sheet-wrap { padding: 24px 4px 44px 28px; min-width: 0; }
+.admin-sheet { background: var(--card-bg-color); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; }
+
+/* Itens do rail (texto + contagem discreta, sem pills) */
+.admin-nav-group-title {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
     color: var(--text-secondary);
     font-weight: 700;
-    padding: 0 0.75rem;
-    margin: 1rem 0 0.4rem;
+    padding: 18px 10px 6px;
+    margin: 0;
 }
-.admin-nav-group-title:first-child { margin-top: 0; }
-
+.admin-nav-group-title:first-child { padding-top: 0; }
 .admin-nav-item {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
-    padding: 0.55rem 0.75rem;
-    border-radius: 10px;
+    gap: 10px;
+    padding: 7px 10px;
+    margin-left: -2px;
+    border: 0;
+    border-left: 2px solid transparent;
+    border-radius: 0 8px 8px 0;
     color: var(--text-secondary);
     font-size: 0.875rem;
     font-weight: 500;
     text-align: left;
     white-space: nowrap;
-    border: 1px solid transparent;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
     transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
-.admin-nav-item:hover {
-    background-color: var(--bg-color);
-    color: var(--text-primary);
-}
+.admin-nav-item:hover { background-color: var(--bg-color); color: var(--text-primary); }
 .admin-nav-item.active {
-    background-color: var(--bg-color);
+    background-color: transparent;
     color: var(--accent-color);
-    border-color: var(--border-color);
+    border-left-color: var(--accent-color);
     font-weight: 600;
 }
 .admin-nav-badge {
     margin-left: auto;
-    font-size: 0.6875rem;
-    line-height: 1.5;
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
     color: var(--text-secondary);
-    background-color: var(--bg-color);
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    padding: 0 0.45rem;
-    min-width: 1.5rem;
-    text-align: center;
+    opacity: 0.55;
 }
-.admin-nav-item.active .admin-nav-badge {
-    color: var(--accent-color);
-    border-color: var(--accent-color);
+.admin-nav-item.active .admin-nav-badge { opacity: 0.85; color: var(--accent-color); }
+
+/* Cabeçalho e busca dentro da folha */
+.admin-section-head {
+    padding: 18px 24px;
+    margin: 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.admin-section-head h3 { font-size: 1rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.01em; }
+.admin-section-head p { font-size: 0.8rem; color: var(--text-secondary); margin-top: 3px; }
+.admin-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 24px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--bg-color);
+}
+.admin-search input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--text-primary);
+    font-size: 0.82rem;
+    font-family: inherit;
+    padding: 0;
+}
+.admin-search input:focus { outline: none; box-shadow: none; }
+
+/* Conteúdo das abas: linhas hairline no lugar de cards + campos flat.
+   Escopo por ID (#admin-tab-content) para vencer os utilitários do Tailwind. */
+#admin-tab-content .content-card {
+    background-color: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 0;
+    padding: 16px 24px;
+}
+#admin-tab-content .content-card:last-child { border-bottom: 0; }
+#admin-tab-content .space-y-2 > * + *,
+#admin-tab-content .space-y-3 > * + *,
+#admin-tab-content .space-y-4 > * + * { margin-top: 0; }
+#admin-tab-content .form-input {
+    background-color: transparent;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    border-radius: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+#admin-tab-content .form-input:hover { border-bottom-color: var(--border-color); }
+#admin-tab-content .form-input:focus { border-bottom-color: var(--accent-color); box-shadow: none; }
+#admin-tab-content .admin-add-row { margin: 20px 24px; }
+
+/* Login do modo administrador */
+.admin-login-wrap { display: flex; justify-content: center; padding-top: 8vh; }
+.admin-login-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 28px;
 }
 
-.admin-section-head { margin-bottom: 1rem; }
-.admin-section-head h3 {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--text-primary);
+@media (max-width: 900px) {
+    .admin-fullbar { flex-direction: column; align-items: stretch; }
+    .admin-actions { justify-content: space-between; }
+    .admin-body { grid-template-columns: 1fr; }
+    .admin-rail {
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--border-color);
+        padding: 10px 0;
+    }
+    .admin-nav-group-title { display: none; }
+    .admin-nav-item { border-left: 0; border-bottom: 2px solid transparent; border-radius: 8px 8px 0 0; margin-left: 0; }
+    .admin-nav-item.active { border-left-color: transparent; border-bottom-color: var(--accent-color); }
+    .admin-sheet-wrap { padding: 16px 0 40px; }
 }
-.admin-section-head p {
-    font-size: 0.8125rem;
-    color: var(--text-secondary);
-    margin-top: 0.15rem;
-}
-.admin-search { margin-bottom: 1rem; }
 
 .admin-toast-container {
     position: fixed;
