@@ -392,24 +392,22 @@
                     <i data-lucide="book-marked" class="icon"></i>
                     <span class="label" data-content-key="dock.regras.label" data-content-group="Menu inferior">Regras IRPF</span>
                 </button>
-                <button class="dock-item" data-target="links-module" data-title="Links Úteis" data-content-key="dock.links.title" data-content-attr="data-title" data-content-group="Menu inferior">
-                    <i data-lucide="link" class="icon"></i>
-                    <span class="label" data-content-key="dock.links.label" data-content-group="Menu inferior">Links Úteis</span>
+                <button class="dock-item" data-links-cat="Links Insi">
+                    <i data-lucide="building-2" class="icon"></i>
+                    <span class="label">Links Insi</span>
                 </button>
-                <div class="sidebar-subnav" id="links-subnav">
-                    <button type="button" class="sidebar-subitem" data-links-cat="Regramento">
-                        <i data-lucide="album" class="icon"></i>
-                        <span class="label">Regramento</span>
-                    </button>
-                    <button type="button" class="sidebar-subitem" data-links-cat="SICOOB / Operacional">
-                        <i data-lucide="landmark" class="icon"></i>
-                        <span class="label">SICOOB / Operacional</span>
-                    </button>
-                    <button type="button" class="sidebar-subitem" data-links-cat="Suporte &amp; Infraestrutura">
-                        <i data-lucide="headset" class="icon"></i>
-                        <span class="label">Suporte &amp; Infraestrutura</span>
-                    </button>
-                </div>
+                <button class="dock-item" data-links-cat="Regramento">
+                    <i data-lucide="album" class="icon"></i>
+                    <span class="label">Regramento</span>
+                </button>
+                <button class="dock-item" data-links-cat="SICOOB / Operacional">
+                    <i data-lucide="landmark" class="icon"></i>
+                    <span class="label">SICOOB / Operacional</span>
+                </button>
+                <button class="dock-item" data-links-cat="Suporte &amp; Infraestrutura">
+                    <i data-lucide="headset" class="icon"></i>
+                    <span class="label">Suporte &amp; Infraestrutura</span>
+                </button>
                 <button class="dock-item" data-target="parecer-module" data-title="Pareceres" data-content-key="dock.parecer.title" data-content-attr="data-title" data-content-group="Menu inferior">
                     <i data-lucide="message-square-quote" class="icon"></i>
                     <span class="label" data-content-key="dock.parecer.label" data-content-group="Menu inferior">Pareceres</span>
@@ -653,12 +651,14 @@
                 const v = String(value || '').trim().toLowerCase();
                 if (v === 'sim' || v === 'aceito' || v === 'aceita') return 'sim';
                 if (v === 'condicional' || v === 'cond.' || v === 'condicionalmente') return 'condicional';
+                if (v === 'procedimento' || v === 'procedimentos' || v === 'proc') return 'procedimento';
                 return 'nao';
             };
             const DOC_STATUS_META = {
                 sim: { label: 'Aceito', cls: 'doc-badge-sim' },
                 nao: { label: 'Não aceito', cls: 'doc-badge-nao' },
-                condicional: { label: 'Condicional', cls: 'doc-badge-cond' }
+                condicional: { label: 'Condicional', cls: 'doc-badge-cond' },
+                procedimento: { label: 'Procedimento', cls: 'doc-badge-proc' }
             };
             const SEARCH_SECTIONS = ['Documentos', 'Links', 'Regras IRPF', 'Pareceres', 'Juntas'];
             const SEARCH_SECTION_LABEL = {
@@ -2948,12 +2948,14 @@
                     const v = String(value || '').trim().toLowerCase();
                     if (v === 'sim' || v === 'aceito' || v === 'aceita') return 'sim';
                     if (v === 'condicional' || v === 'cond.' || v === 'condicionalmente') return 'condicional';
+                    if (v === 'procedimento' || v === 'procedimentos' || v === 'proc') return 'procedimento';
                     return 'nao';
                 };
                 const statusMeta = {
                     sim: { label: 'Aceito', cls: 'doc-badge-sim' },
                     nao: { label: 'Não aceito', cls: 'doc-badge-nao' },
-                    condicional: { label: 'Condicional', cls: 'doc-badge-cond' }
+                    condicional: { label: 'Condicional', cls: 'doc-badge-cond' },
+                    procedimento: { label: 'Procedimento', cls: 'doc-badge-proc' }
                 };
 
                 container.innerHTML = `
@@ -2967,6 +2969,7 @@
                             <option value="sim">Aceitos</option>
                             <option value="nao">Não aceitos</option>
                             <option value="condicional">Condicionais</option>
+                            <option value="procedimento">Procedimentos</option>
                         </select>
                     </div>
                     <div id="docs-list" class="space-y-5"></div>`;
@@ -3053,11 +3056,11 @@
             }
 
             // Categoria ativa do módulo Links (definida pelos sub-itens do menu lateral)
-            let activeLinksCategory = 'Regramento';
+            let activeLinksCategory = 'Links Insi';
 
-            // Sincroniza o destaque dos sub-itens do menu lateral
+            // Sincroniza o destaque das categorias do módulo Links na barra lateral
             function updateLinksSubnav() {
-                document.querySelectorAll('.sidebar-subitem').forEach(el => {
+                document.querySelectorAll('.dock-item[data-links-cat]').forEach(el => {
                     el.classList.toggle('active', currentModuleId === 'links-module' && el.dataset.linksCat === activeLinksCategory);
                 });
             }
@@ -3161,11 +3164,8 @@
                     </div>
                 `;
 
-                // Categorias exibidas no menu lateral (todas exceto "Insi")
-                const railCats = linksData.filter(c => c.category !== 'Insi');
-                // "Insi" permanece visível como bloco abaixo
-                const insiCat = linksData.find(c => c.category === 'Insi');
-                const activeCat = railCats.find(c => c.category === activeLinksCategory) || railCats[0];
+                // Exibe somente a categoria ativa escolhida na barra lateral
+                const activeCat = linksData.find(c => c.category === activeLinksCategory) || linksData[0];
 
                 const htmlContent = `
                     <div class="animate-fade-in space-y-6 max-w-6xl mx-auto pb-8">
@@ -3175,7 +3175,6 @@
                         </div>
 
                         ${activeCat ? renderCategoryCard(activeCat) : ''}
-                        ${insiCat ? renderCategoryCard(insiCat) : ''}
                     </div>
                 `;
 
@@ -5782,7 +5781,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 container.innerHTML = `
                     <div class="admin-section-head">
                         <h3>Documentos e Regras de Negócio</h3>
-                        <p>Cadastre cada documento, o status de aceitação (Sim/Não/Condicional), a observação e o link do manual.</p>
+                        <p>Cadastre cada documento, o status de aceitação (Aceito/Não aceito/Condicional/Procedimento), a observação e o link do manual.</p>
                     </div>
                     ${adminSearchHtml('Buscar documento por nome, grupo ou observação...')}
                     <div id="admin-docs-editor" class="space-y-3"></div>
@@ -5833,13 +5832,16 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                     return;
                 }
                 const statusOptions = (current) => {
-                    const norm = String(current || '').trim().toLowerCase();
-                    const isSim = (norm === 'sim' || norm === 'aceito' || norm === 'aceita');
-                    const isCond = (norm === 'condicional' || norm === 'cond.');
-                    return `
-                        <option value="sim" ${isSim ? 'selected' : ''}>Aceito</option>
-                        <option value="nao" ${(!isSim && !isCond) ? 'selected' : ''}>Não aceito</option>
-                        <option value="condicional" ${isCond ? 'selected' : ''}>Condicional</option>`;
+                    const normStatus = (val) => {
+                        const v = String(val || '').trim().toLowerCase();
+                        if (v === 'sim' || v === 'aceito' || v === 'aceita') return 'sim';
+                        if (v === 'condicional' || v === 'cond.' || v === 'condicionalmente') return 'condicional';
+                        if (v === 'procedimento' || v === 'procedimentos' || v === 'proc') return 'procedimento';
+                        return 'nao';
+                    };
+                    const cur = normStatus(current);
+                    const opt = (value, label) => `<option value="${value}" ${cur === value ? 'selected' : ''}>${label}</option>`;
+                    return opt('sim', 'Aceito') + opt('nao', 'Não aceito') + opt('condicional', 'Condicional') + opt('procedimento', 'Procedimento');
                 };
                 let html = '';
                 model.forEach((doc, ri) => {
@@ -6198,13 +6200,14 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 dockButtons.forEach(button => {
                     button.addEventListener('click', () => {
                         dockButtons.forEach(btn => btn.classList.remove('active'));
+                        // Itens de categoria do módulo Links
+                        if (button.dataset.linksCat) {
+                            openLinksCategory(button.dataset.linksCat);
+                            return;
+                        }
                         button.classList.add('active');
                         switchModule(button.dataset.target, button.dataset.title);
                     });
-                });
-                // Sub-itens do menu lateral: categorias do módulo Links
-                document.querySelectorAll('.sidebar-subitem').forEach(item => {
-                    item.addEventListener('click', () => openLinksCategory(item.dataset.linksCat));
                 });
                 setupModals();
             }

@@ -2,7 +2,7 @@
 
 const linksData = [
     {
-        category: "Insi",
+        category: "Links Insi",
         icon: "building-2",
         description: "Ferramentas corporativas e RH",
         items: [

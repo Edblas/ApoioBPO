@@ -73,32 +73,6 @@ body {
     transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-/* Itens das categorias do módulo Links (mesmo nível dos demais itens do menu) */
-.sidebar-subnav {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-.sidebar-subitem {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 9px 10px;
-    border-radius: 10px;
-    color: var(--text-secondary);
-    background-color: transparent;
-    border: none;
-    font-family: inherit;
-    text-align: left;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-.sidebar-subitem .icon { width: 20px; height: 20px; flex-shrink: 0; }
-.sidebar-subitem .label { font-size: 0.85rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sidebar-subitem:hover { background-color: var(--bg-color); color: var(--text-primary); }
-.sidebar-subitem.active { color: var(--accent-color); background-color: var(--bg-color); }
-
 /* Estilo para Inputs e Selects */
 .form-input {
     background-color: var(--bg-color);
@@ -311,8 +285,6 @@ select option {
 .app-sidebar.is-collapsed .sidebar-counter-title { display: none; }
 .app-sidebar.is-collapsed .sidebar-brand { justify-content: center; }
 .app-sidebar.is-collapsed .dock-item { justify-content: center; padding: 9px; }
-.app-sidebar.is-collapsed .sidebar-subitem .label { display: none; }
-.app-sidebar.is-collapsed .sidebar-subitem { justify-content: center; padding: 9px; }
 .app-sidebar.is-collapsed .sidebar-counter-row { flex-direction: column; gap: 8px; }
 .app-sidebar.is-collapsed .sidebar-counter { padding: 10px 6px; align-items: center; }
 .app-sidebar.is-collapsed .sidebar-foot { flex-direction: column; }
@@ -566,9 +538,11 @@ html.dark .checklist-list-item:has(.checklist-item-checkbox:checked) { backgroun
 .doc-badge-sim { background: rgba(34, 197, 94, 0.14); color: #16a34a; border-color: rgba(34, 197, 94, 0.35); }
 .doc-badge-nao { background: rgba(239, 68, 68, 0.14); color: #dc2626; border-color: rgba(239, 68, 68, 0.35); }
 .doc-badge-cond { background: rgba(234, 179, 8, 0.16); color: #ca8a04; border-color: rgba(234, 179, 8, 0.38); }
+.doc-badge-proc { background: rgba(37, 99, 235, 0.14); color: #2563eb; border-color: rgba(37, 99, 235, 0.35); }
 html.dark .doc-badge-sim { color: #4ade80; }
 html.dark .doc-badge-nao { color: #f87171; }
 html.dark .doc-badge-cond { color: #facc15; }
+html.dark .doc-badge-proc { color: #60a5fa; }
 
 /* ===================== FIXADOS (favoritos) + ESTRELA ===================== */
 .pin-btn {

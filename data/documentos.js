@@ -1,6 +1,6 @@
 // Arquivo: data/documentos.js
 // Documentos aceitos e regras de negócio.
-// Cada item: nome, grupo, aceito ("sim" | "nao" | "condicional"), obs e link do manual.
+// Cada item: nome, grupo, aceito ("sim" | "nao" | "condicional" | "procedimento"), obs e link do manual.
 const documentosData = [
     {
         nome: "Exemplo: Comprovante de residência",
