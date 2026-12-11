@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Insi Apoio">
+  <!-- Mark geométrico isométrico nas cores Insi: roxo (#5b2a86) + magenta (#e6007e) -->
+  <!-- Face superior -->
+  <polygon points="100,30 170,65 100,100 30,65" fill="#7a3fa8"/>
+  <!-- Face esquerda (magenta) -->
+  <polygon points="30,65 100,100 100,170 30,135" fill="#e6007e"/>
+  <!-- Face direita (roxo Insi) -->
+  <polygon points="170,65 100,100 100,170 170,135" fill="#5b2a86"/>
+</svg>

@@ -1,21 +1,28 @@
 :root {
-    --bg-color: #f0f2f5;
+    --bg-color: #f5f3fa;
     --card-bg-color: #ffffff;
-    --text-primary: #1f2937;
-    --text-secondary: #6b7280;
-    --border-color: #e5e7eb;
-    --accent-color: #0ea5e9; /* Azul ciano */
-    --accent-color-dark: #0284c7;
+    --text-primary: #241a3a;
+    --text-secondary: #6b6478;
+    --border-color: #e6e2ee;
+    --brand: #5b2a86; /* Roxo Insi (base) */
+    --accent-color: var(--brand);
+    --accent-color-dark: color-mix(in srgb, var(--brand) 85%, #000);
+    --accent-rgb: 91, 42, 134;
+    --cta-color: #e6007e; /* Magenta Insi (CTA) */
+    --cta-color-dark: #c20069;
 }
 
 html.dark {
-    --bg-color: #111827;
-    --card-bg-color: #1f2937;
-    --text-primary: #f9fafb;
-    --text-secondary: #9ca3af;
-    --border-color: #374151;
-    --accent-color: #38bdf8;
-    --accent-color-dark: #0ea5e9;
+    --bg-color: #14101f;
+    --card-bg-color: #1c1629;
+    --text-primary: #f3eff9;
+    --text-secondary: #a89fbb;
+    --border-color: #312945;
+    --accent-color: color-mix(in srgb, var(--brand) 60%, #ffffff);
+    --accent-color-dark: color-mix(in srgb, var(--brand) 45%, #ffffff);
+    --accent-rgb: 179, 136, 232;
+    --cta-color: #f0509f;
+    --cta-color-dark: #e6007e;
 }
 
 body {
@@ -30,6 +37,25 @@ body {
 .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
 .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #9ca3af; border-radius: 20px; }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover { background-color: #6b7280; }
+
+/* Barras de rolagem do shell no tema do site (sidebar + área principal + home) */
+.app-sidebar, .sidebar-nav, .app-workspace, .home-scroll { scrollbar-width: thin; scrollbar-color: var(--border-color) transparent; }
+.app-sidebar::-webkit-scrollbar,
+.sidebar-nav::-webkit-scrollbar,
+.app-workspace::-webkit-scrollbar,
+.home-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.app-sidebar::-webkit-scrollbar-track,
+.sidebar-nav::-webkit-scrollbar-track,
+.app-workspace::-webkit-scrollbar-track,
+.home-scroll::-webkit-scrollbar-track { background: transparent; }
+.app-sidebar::-webkit-scrollbar-thumb,
+.sidebar-nav::-webkit-scrollbar-thumb,
+.app-workspace::-webkit-scrollbar-thumb,
+.home-scroll::-webkit-scrollbar-thumb { background-color: var(--border-color); border-radius: 20px; }
+.app-sidebar::-webkit-scrollbar-thumb:hover,
+.sidebar-nav::-webkit-scrollbar-thumb:hover,
+.app-workspace::-webkit-scrollbar-thumb:hover,
+.home-scroll::-webkit-scrollbar-thumb:hover { background-color: var(--text-secondary); }
 
 /* Estilo Principal dos Módulos */
 .main-module-card {
@@ -67,13 +93,13 @@ select option {
 
 /* Estilo para Botões */
 .primary-btn {
-    background-color: var(--accent-color);
+    background-color: var(--cta-color);
     color: white;
     border-radius: 0.75rem;
     font-weight: 600;
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
-.primary-btn:hover { background-color: var(--accent-color-dark); }
+.primary-btn:hover { background-color: var(--cta-color-dark); }
 .primary-btn:active { transform: scale(0.97); }
 .primary-btn:disabled { background-color: var(--text-secondary); opacity: 0.7; cursor: not-allowed; }
 
@@ -588,8 +614,16 @@ body.compact-mode .dock-item { padding-top: 6px; padding-bottom: 6px; }
 body.compact-mode .sidebar-pin { padding-top: 5px; padding-bottom: 5px; }
 
 /* ===================== HOME (layout de busca estilo assistente) ===================== */
-.home-shell { display: flex; flex-direction: column; min-height: 100%; }
-.home-scroll { flex: 1; }
+/* A Home ocupa toda a altura da área de trabalho: apenas a região de conteúdo rola,
+   deixando a barra de busca sempre visível e fixa no rodapé. */
+body.home-active .app-shell { height: 100vh; min-height: 0; overflow: hidden; }
+body.home-active .app-main { min-height: 0; }
+body.home-active .app-workspace { display: flex; flex-direction: column; overflow: hidden; }
+body.home-active #module-container { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+body.home-active #home-module { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+.home-shell { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.home-scroll { flex: 1; min-height: 0; overflow-y: auto; }
 .home-wrap { max-width: 780px; margin: 0 auto; }
 
 .home-hero { text-align: center; padding: 5vh 0 4px; }
@@ -663,12 +697,11 @@ body.compact-mode .sidebar-pin { padding-top: 5px; padding-bottom: 5px; }
 /* Faixa de fixados dentro da home */
 .home-pins-strip { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
 
-/* Composer de busca fixo no rodapé */
+/* Composer de busca fixo no rodapé (fora da área de rolagem, sempre visível) */
 .home-composer {
-    position: sticky;
-    bottom: 0;
-    margin-top: 24px;
-    padding: 14px 0 4px;
+    flex-shrink: 0;
+    margin-top: 16px;
+    padding: 12px 0 4px;
     background-color: var(--card-bg-color);
 }
 .home-composer-inner {
@@ -716,10 +749,10 @@ body.compact-mode .sidebar-pin { padding-top: 5px; padding-bottom: 5px; }
     justify-content: center;
     border: none;
     border-radius: 12px;
-    background-color: var(--accent-color);
+    background-color: var(--cta-color);
     color: #fff;
     cursor: pointer;
     transition: background-color 0.15s ease;
 }
-.home-composer-send:hover { background-color: var(--accent-color-dark); }
+.home-composer-send:hover { background-color: var(--cta-color-dark); }
 .home-composer-hint { max-width: 780px; margin: 8px auto 0; text-align: center; font-size: 0.7rem; color: var(--text-secondary); }

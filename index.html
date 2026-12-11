@@ -14,8 +14,8 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ApoioBPO - Sistema de Apoio BPO</title>
-    <link rel="icon" type="image/png" href="./images/logo/logo_apoiobpo_solo_semfundo.png">
+    <title>Insi Apoio - Sistema de Apoio BPO</title>
+    <link rel="icon" type="image/svg+xml" href="./images/logo/insiapoio_mark.svg">
     <script src="https://cdn.tailwindcss.com"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -256,12 +256,12 @@
     <div id="terms-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
         <div class="absolute inset-0 bg-[var(--bg-color)] opacity-90"></div>
         <div class="relative w-full max-w-2xl p-6 sm:p-8 rounded-2xl neumorphic-outset animate-fade-in">
-            <h2 class="text-2xl font-bold mb-2 text-[var(--accent-color)]" data-content-key="terms.title" data-content-group="Termos de uso">Termos e Condições de Uso — ApoioBPO</h2>
+            <h2 class="text-2xl font-bold mb-2 text-[var(--accent-color)]" data-content-key="terms.title" data-content-group="Termos de uso">Termos e Condições de Uso — Insi Apoio</h2>
             <p class="text-xs text-[var(--text-secondary)] mb-4" data-content-key="terms.version" data-content-group="Termos de uso">Versão 1.7.0 — Setembro de 2025</p>
 
             <div
                 class="max-h-[60vh] overflow-y-auto custom-scrollbar pr-4 text-sm space-y-4 text-[var(--text-secondary)]">
-                <p data-content-key="terms.intro" data-content-group="Termos de uso">Bem-vindo ao ApoioBPO. Antes de utilizar o sistema, leia atentamente estes termos. Ao clicar em
+                <p data-content-key="terms.intro" data-content-group="Termos de uso">Bem-vindo ao Insi Apoio. Antes de utilizar o sistema, leia atentamente estes termos. Ao clicar em
                     “Aceitar e Continuar”, você declara estar de acordo com as condições estabelecidas.</p>
 
                 <div>
@@ -281,7 +281,7 @@
 
                 <div>
                     <h3 class="font-semibold text-base mt-4 mb-2 text-[var(--text-primary)]">2. Finalidade de Uso</h3>
-                    <p>O ApoioBPO destina-se exclusivamente ao uso interno e profissional da equipe da Insi, no âmbito dos serviços de BPO prestados ao Banco Cooperativo Sicoob S.A.</p>
+                    <p>O Insi Apoio destina-se exclusivamente ao uso interno e profissional da equipe da Insi, no âmbito dos serviços de BPO prestados ao Banco Cooperativo Sicoob S.A.</p>
                     <p class="mt-2">Principais funcionalidades:</p>
                     <ul class="list-disc list-inside pl-4">
                         <li>Cálculo de renda para pessoas físicas (PF) e jurídicas (PJ);</li>
@@ -355,9 +355,9 @@
         <!-- MENU LATERAL -->
         <aside id="app-sidebar" class="app-sidebar">
             <div class="sidebar-brand">
-                <img src="./images/logo/logo_apoiobpo_solo_semfundo.png" alt="ApoioBPO Logo" class="sidebar-logo">
+                <img src="./images/logo/insiapoio_mark.svg" alt="Insi Apoio Logo" class="sidebar-logo">
                 <div class="sidebar-brand-text">
-                    <span id="site-name" class="sidebar-brand-name">ApoioBPO</span>
+                    <span id="site-name" class="sidebar-brand-name">Insi Apoio</span>
                     <span class="sidebar-brand-sub">Assistente de análise</span>
                 </div>
             </div>
@@ -1192,6 +1192,8 @@
                 if (targetModuleId === currentModuleId) return;
                 currentModuleId = targetModuleId;
                 moduleTitle.textContent = targetTitle;
+                // Home usa layout de altura total (barra de busca fixa no rodapé)
+                document.body.classList.toggle('home-active', targetModuleId === 'home-module');
 
                 // Sincroniza o destaque do dock (inclui a navegação vinda da tela inicial)
                 dockButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.target === targetModuleId));
@@ -1370,6 +1372,9 @@
                     heroEl.classList.toggle('hidden', searching);
                     recentEl.classList.toggle('hidden', searching);
                     resultsEl.classList.toggle('hidden', !searching);
+                    // Volta a rolagem ao topo ao trocar de visão (a barra permanece fixa)
+                    const scroller = container.querySelector('.home-scroll');
+                    if (scroller) scroller.scrollTop = 0;
                 }
 
                 function renderSearch(query) {
@@ -4804,8 +4809,13 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
                 const nameEl = document.getElementById('site-name');
                 if (nameEl && siteConfig.siteName) nameEl.textContent = siteConfig.siteName;
                 if (siteConfig.accentColor) {
-                    document.documentElement.style.setProperty('--accent-color', siteConfig.accentColor);
-                    document.documentElement.style.setProperty('--accent-color-dark', siteConfig.accentColor);
+                    const hex = siteConfig.accentColor.trim();
+                    document.documentElement.style.setProperty('--brand', hex);
+                    const m = /^#?([0-9a-f]{6})$/i.exec(hex);
+                    if (m) {
+                        const n = parseInt(m[1], 16);
+                        document.documentElement.style.setProperty('--accent-rgb', `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`);
+                    }
                 }
                 if (siteConfig.siteName) document.title = `${siteConfig.siteName} - Sistema de Apoio BPO`;
             }
@@ -5842,7 +5852,7 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
             // ---- Aba: Aparência ----
             function renderAparenciaTab() {
                 const container = document.getElementById('admin-tab-content');
-                const accent = siteConfig.accentColor || '#0ea5e9';
+                const accent = siteConfig.accentColor || '#5b2a86';
                 container.innerHTML = `
                     <div class="space-y-5">
                         <div class="admin-section-head">
@@ -5876,8 +5886,8 @@ ${escapeHtml(JSON.stringify(res.raw, null, 2))}
 
                 const saveAppearance = debounce(() => {
                     appConfig.site = {
-                        siteName: siteNameInput.value.trim() || 'ApoioBPO',
-                        accentColor: hexInput.value.trim() || '#0ea5e9',
+                        siteName: siteNameInput.value.trim() || 'Insi Apoio',
+                        accentColor: hexInput.value.trim() || '#5b2a86',
                         defaultTheme: themeSelect.value
                     };
                     persistAndApply();

@@ -15,8 +15,8 @@ const REMOTE_CONFIG_URL = "https://cdn.jsdelivr.net/gh/Edblas/ApoioBPO@main/app-
 
 // Configurações visuais padrão (editáveis pelo modo admin)
 const DEFAULT_SITE_CONFIG = {
-    siteName: "ApoioBPO",
-    accentColor: "#0ea5e9",
+    siteName: "Insi Apoio",
+    accentColor: "#5b2a86",
     defaultTheme: "light"
 };
 
