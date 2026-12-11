@@ -380,7 +380,7 @@
     {
       "nome": "Renda Ponderada",
       "grupo": "Renda PF",
-      "aceito": "sim",
+      "aceito": "condicional",
       "obs": "Durante a análise de processos de fonte de renda PF dos seguintes tipos:   Salário;   Pró-labore;   Aposentadoria;   Outros;   Prestação de serviço;   Aplicação;   Declaração de renda;   Mesada.",
       "link": "https://insiglobal.sharepoint.com/sites/Sicoob-BPO/_layouts/15/Doc.aspx?sourcedoc={3a424fa1-b5b5-4f6b-aae8-993a80054099}&action=view&wd=target%28RENDA%20PF.one%7C1a2b15d8-7ed5-439a-a3a7-4150ec93d259%2FRenda%20Ponderada%7C78cbda70-ea86-4722-9876-ead774e9720c%2F%29&wdorigin=NavigationUrl"
     }
