@@ -1,14 +1,41 @@
 {
   "version": 1,
   "site": {
-    "siteName": "AssistBpo - Insi",
-    "accentColor": "#0d6ce7",
+    "siteName": "ApoioBPO",
+    "accentColor": "#0ea5e9",
     "defaultTheme": "light"
+  },
+  "credits": {
+    "title": "Créditos e Uso",
+    "developerLabel": "Desenvolvido por:",
+    "developer": "Adílio dos Santos",
+    "collaboratorsLabel": "Com colaboração de:",
+    "collaborators": [
+      {
+        "name": "Gabriel Artur Lopes Feltes",
+        "role": "Coordenador de BPO"
+      },
+      {
+        "name": "Mauricio Gabriel Freiberger Konig",
+        "role": "Líder de BPO"
+      },
+      {
+        "name": "Erika Mendonça Figueira",
+        "role": "Assistente de BPO"
+      },
+      {
+        "name": "Bruno Corrêa Alves",
+        "role": "Assistente de BPO"
+      }
+    ],
+    "reminderLabel": "Lembrete de Uso:",
+    "reminder": "Esta ferramenta é de uso exclusivo para colaboradores em serviço do Sicoob. É proibida a cópia, distribuição ou uso fora do âmbito profissional designado.",
+    "copyright": "© 2026 Adílio dos Santos e colaboradores. Todos os direitos reservados."
   },
   "content": {
     "terms.title": "Termos e Condições de Uso — Insi Apoio",
-    "terms.version": "Versão 2.0.0 — Dezembro de 2026",
-    "terms.intro": "Bem-vindo ao Insi Apoio. Antes de utilizar o sistema, leia atentamente estes termos. Ao clicar em                    “Aceitar e Continuar”, você declara estar de acordo com as condições estabelecidas.",
+    "terms.version": "Versão 1.7.0 — Setembro de 2025",
+    "terms.intro": "Bem-vindo ao Insi Apoio. Antes de utilizar o sistema, leia atentamente estes termos. Ao clicar em\n                    “Aceitar e Continuar”, você declara estar de acordo com as condições estabelecidas.",
     "terms.acceptLabel": "Declaro que li, compreendi e aceito todos os termos e condições de uso descritos acima",
     "terms.acceptButton": "Aceitar e Continuar",
     "dock.inicio.title": "Início",
@@ -32,10 +59,7 @@
     "dock.contador.title": "Contador",
     "dock.contador.label": "Contador",
     "dock.verificador.title": "Verificador de Assinaturas",
-    "dock.verificador.label": "Assinaturas",
-    "info.title": "Créditos e Uso",
-    "info.reminder": "Esta ferramenta é de uso exclusivo para colaboradores da Insi                    Serviços em Informática S.A. a serviço do Sicoob. É proibida a cópia, distribuição ou uso fora do                    âmbito profissional designado.",
-    "info.copyright": "© 2026 Adílio dos Santos e colaboradores. Todos os direitos reservados."
+    "dock.verificador.label": "Assinaturas"
   },
   "pareceres": {
     "Pareceres Gerais": {
@@ -213,8 +237,8 @@
           "icon": "mail"
         },
         {
-          "name": "Site da Insi",
-          "url": "https://insi.com/br",
+          "name": "Site da Meta",
+          "url": "https://meta.com.br/",
           "icon": "globe"
         },
         {
@@ -231,82 +255,78 @@
       "items": [
         {
           "name": "Renda PF",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgChT0I6tbVrT6romTqABUCZAUifqxZoL4tRMXpCaU1HPDI?e=x4PNqg",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgChT0I6tbVrT6romTqABUCZAUifqxZoL4tRMXpCaU1HPDI?e=wNsJeo",
           "icon": "Wallet"
         },
         {
           "name": "Renda PJ",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgAkqU0L57UETIiaFQjsP6U3AT7XA76o4MezrA9fgkEt7ac?e=VdX6Jq",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgAkqU0L57UETIiaFQjsP6U3AT7XA76o4MezrA9fgkEt7ac?e=bvYreP",
           "icon": "Briefcase"
         },
         {
           "name": "Renda AGRO",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgAMviYoI5vSTaJx0jSdqMzHAWfz3LCKRJHL18TlZ99xygk?e=Ut3Sdv",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgAMviYoI5vSTaJx0jSdqMzHAWfz3LCKRJHL18TlZ99xygk?e=czYpUK",
           "icon": "Sprout"
         },
         {
           "name": "Relacionamento PF",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgAVvdvp-12nSbBTUJOQCjmkAS4u6e8FhEPAeEee_x7yuh4?e=8KMhhq",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgAVvdvp-12nSbBTUJOQCjmkAS4u6e8FhEPAeEee_x7yuh4?e=QSM3ly",
           "icon": "Contact2"
         },
         {
           "name": "Relacionamento PJ",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgDjUIEJR6XOSZBpG7PUmOx3AadAC8EBxHaNLZ4FBKoHT1w?e=9NoMwA",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgACT-IPrcqGRYKD1LKa5lEbAXNshtvdloR_LINLwMD2z3w?e=JEsDgG",
           "icon": "Handshake"
         },
         {
           "name": "Recursos Gerais",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgDED5ZvrU-mQ6LqbZYpkymhAXohsy3UpSigObIVQ7U4WAg?e=B3G5iZ",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgDED5ZvrU-mQ6LqbZYpkymhAXohsy3UpSigObIVQ7U4WAg?e=jK1oMH",
           "icon": "Package"
         },
         {
           "name": "Produtor",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgDTXbIoQSuZT6stbpJzjM6mAZ6Uaxp1xQ8mDA0UQCO1UUk?e=a4yb6G",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgDTXbIoQSuZT6stbpJzjM6mAZ6Uaxp1xQ8mDA0UQCO1UUk?e=8vImCT",
           "icon": "Wheat"
         },
         {
           "name": "Produtividade",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgDMv_xCUsInTIG0v5IzHYOiAS4bLhCmwly1tvFSZW7AuRw?e=Kbr2w6",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgDMv_xCUsInTIG0v5IzHYOiAS4bLhCmwly1tvFSZW7AuRw?e=36qM9Y",
           "icon": "Zap"
         },
         {
           "name": "Pessoa PF",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgANWWVb1AY5So2tb2pN1u5qAS1rRYaRkgUTixdwbx-THOY?e=fDedZo",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgANWWVb1AY5So2tb2pN1u5qAS1rRYaRkgUTixdwbx-THOY?e=K1reoT",
           "icon": "User"
         },
         {
           "name": "Pessoa PJ",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgAjlqoGgY8fQ7bOV4jKOF4oActjJc-AETggHqOogsBKYy0?e=h2BmJH",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgAjlqoGgY8fQ7bOV4jKOF4oActjJc-AETggHqOogsBKYy0?e=oN1VHr",
           "icon": "Building2"
         },
         {
           "name": "Imposto de Renda",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgBPKfiZz5psT421ICPnfcWjARRsuGKgvCdAhqI-IpUEkIM?e=ZHPaFf",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgBPKfiZz5psT421ICPnfcWjARRsuGKgvCdAhqI-IpUEkIM?e=qhtz4Q",
           "icon": "Landmark"
         },
         {
           "name": "Endereço",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgDpRR3GJSqFSoyIb3SXMt7jARnEuj8Z0xIHU2tByCY42lA?e=iQNgpQ",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgDpRR3GJSqFSoyIb3SXMt7jARnEuj8Z0xIHU2tByCY42lA?e=P8DDr9",
           "icon": "Signpost"
         },
         {
           "name": "Certidão",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgCZJXDmNvZaRJlgWSnJuJAMAWp0UlNgcel8nKfhkuhvjZA?e=drV3F4",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgCZJXDmNvZaRJlgWSnJuJAMAWp0UlNgcel8nKfhkuhvjZA?e=iWzBqj",
           "icon": "Scroll"
         },
         {
           "name": "Bem Novo",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgCwJJoVlhqMT7k4-jys_QzIAW_B0_9zpNHZj3Lkw-h-EOo?e=vNDzCF",
+          "url": "https://grupometa.sharepoint.com/:o:/s/Sicoob-BPO/IgCwJJoVlhqMT7k4-jys_QzIAW_B0_9zpNHZj3Lkw-h-EOo?e=AnuQSu",
           "icon": "Home"
         },
         {
           "name": "Tributação",
-          "url": "https://insiglobal.sharepoint.com/:o:/s/Sicoob-BPO/IgCuZAnmOONNSrHAPUATHKNFAV8M4YA_wRCZMGW81ztIr80?e=8cxr8R",
+          "url": "https://grupometa.sharepoint.com/sites/Sicoob-BPO/_layouts/15/Doc.aspx?sourcedoc={e60964ae-e338-4a4d-b1c0-3d40131ca345}&action=view&wd=target%28TRIBUTA%C3%87%C3%83O.one%7Cf0f5f848-dddc-4dc9-9c9e-eac5823f7d43%2FRegras%7Cbd6e377c-1281-4adf-a0b5-0b9e6d55df34%2F%29&wdorigin=NavigationUrl",
           "icon": "Receipt"
-        },
-        {
-          "name": "Orientações Gerais",
-          "url": "https://insiglobal.sharepoint.com/:o:/r/sites/Sicoob-BPO/Documentos%20Compartilhados/01.%20Opera%C3%A7%C3%A3o/07.%20One%20Note/MANUAIS%20FLUXOS/ORIENTA%C3%87%C3%95ES%20GERAIS?d=w52e186951b9a4cbfbd382a703894f053&csf=1&web=1&e=SftLiP"
         }
       ]
     },
@@ -341,12 +361,9 @@
           "icon": "file-text"
         },
         {
-          "name": "Consultar CRC",
-          "url": "https://www3.cfc.org.br/spw/ConsultaNacionalCFC/"
-        },
-        {
-          "name": "Central de devoluções",
-          "url": "https://site-devolucoes.vercel.app/"
+          "name": "Regramento (SharePoint)",
+          "url": "https://grupometa.sharepoint.com/sites/Sicoob-BPO/Documentos%20Compartilhados/Forms/AllItems.aspx?id=%2Fsites%2FSicoob%2DBPO%2FDocumentos%20Compartilhados%2F01%2E%20Opera%C3%A7%C3%A3o%2F07%2E%20One%20Note&viewid=a3c98474%2D18b8%2D4bc7%2Db0f5%2D99c954f6c693&p=true&ct=1775498000138&or=Teams%2DHL",
+          "icon": "book-open"
         }
       ]
     },
@@ -357,7 +374,7 @@
       "items": [
         {
           "name": "Central de Suporte (Telefones)",
-          "url": "",
+          "url": null,
           "icon": "phone",
           "customHtml": "\n                    <div class=\"mt-3 space-y-3 font-mono text-sm\">\n                        <div class=\"flex flex-col\">\n                            <span class=\"font-bold text-[var(--accent-color)] uppercase text-xs\">VIVO</span>\n                            <span>015 61 32178080</span>\n                        </div>\n                        <div class=\"flex flex-col\">\n                            <span class=\"font-bold text-[var(--accent-color)] uppercase text-xs\">CLARO</span>\n                            <span>021 61 32178080</span>\n                        </div>\n                        <div class=\"flex flex-col\">\n                            <span class=\"font-bold text-[var(--accent-color)] uppercase text-xs\">TIM</span>\n                            <span>041 61 32178080</span>\n                        </div>\n                    </div>\n                "
         },
@@ -378,11 +395,11 @@
   ],
   "documentos": [
     {
-      "nome": "Renda Ponderada",
-      "grupo": "Renda PF",
-      "aceito": "condicional",
-      "obs": "Durante a análise de processos de fonte de renda PF dos seguintes tipos:   Salário;   Pró-labore;   Aposentadoria;   Outros;   Prestação de serviço;   Aplicação;   Declaração de renda;   Mesada.",
-      "link": "https://insiglobal.sharepoint.com/sites/Sicoob-BPO/_layouts/15/Doc.aspx?sourcedoc={3a424fa1-b5b5-4f6b-aae8-993a80054099}&action=view&wd=target%28RENDA%20PF.one%7C1a2b15d8-7ed5-439a-a3a7-4150ec93d259%2FRenda%20Ponderada%7C78cbda70-ea86-4722-9876-ead774e9720c%2F%29&wdorigin=NavigationUrl"
+      "nome": "Notas fiscais",
+      "grupo": "Renda PJ",
+      "aceito": "sim",
+      "obs": "Últimos 90 dias, em nome do associado. Substitua este item pelos documentos reais no painel admin.",
+      "link": "https://insiglobal.sharepoint.com/sites/Sicoob-BPO/_layouts/15/Doc.aspx?sourcedoc={0b4da924-b5e7-4c04-889a-1508ec3fa537}&action=view&wd=target%28RENDA%20PJ.one%7C12361420-7a37-41e0-950d-97ea5c687924%2FNotas%20fiscais%20%2B%20Regras%7C1f8454d3-6b4e-4327-8971-3cf5b2a68a5f%2F%29&wdorigin=NavigationUrl"
     }
   ],
   "regras": [
